@@ -4,6 +4,7 @@ Arquivos de instalação publicados na página https://thgestor.thiagoinformatic
 
 | Arquivo | Versão | SHA-256 |
 |---|---|---|
+| pdv-windows/THGestor-PDV-Windows-1.0.15.exe | 1.0.15 | ver `.sha256` ao lado |
 | pdv-windows/THGestor-PDV-Windows-1.0.14.exe | 1.0.14 | ver `.sha256` ao lado |
 | pdv-windows/THGestor-PDV-Windows-1.0.13.exe | 1.0.13 | 2ff45f868380f10e8c02b10b74a9c86e528ee99b20d174d5215561571919c2c9 |
 | pdv-windows/THGestor-PDV-Windows-1.0.11.exe | 1.0.11 | ver `.sha256` ao lado |
