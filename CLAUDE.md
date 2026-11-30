@@ -47,6 +47,11 @@ do sistema THGestor, para a Central de Ajuda dos clientes.
   `bash tutoriais/lote-videos.sh <ids>`). Antes de gravar cadastro, renomear na Demonstração o que o teste criou (nome igual
   bloqueia o Cadastrar). Faltam: entrada-nfe (Thiago Informática + estorno), emitir-nota, os só-mostrar e os do Super Admin.
   Os vídeos entrar-no-sistema e esqueci-a-senha no repositório foram gravados no teste (não publicados): regravar.
+- PROPAGANDA DO SISTEMA DE PONTO (pedido do dono, 30/11/2026): `promo-ponto-status` (animação em `tutoriais/animacoes/promo-ponto-status.html`,
+  falas em `promo-ponto-falas.json`, durações em `promo-ponto-dur.json`). Produto revendido pela Thiago Informática (iDFace da Control iD),
+  NÃO é tela do THGestor. Só afirmar o que está no modelo de proposta (`base44/shared/propostaProduto.js`). A frase "Conforme a Portaria
+  MTP 671/2021" e a "escala 5x2/qualquer escala" dependem do equipamento/software vendido: o dono confirma antes de postar; se mudar a
+  fala, o `falar` só gera de novo a frase alterada.
 - Vídeos ligados ao Thiaguinho (manda os vídeos para clientes/grupos) e ao TH Atende: publicar sempre com `publicar-video.js`.
 
 ## REGRA PERMANENTE: o sistema mudou → conferir os tutoriais (pedido do dono)

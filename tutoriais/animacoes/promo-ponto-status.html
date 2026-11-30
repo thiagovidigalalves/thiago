@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Thiago Informática · Propaganda do Sistema de Ponto (status)</title>
+<meta name="tamanho" content="1080x1920">
+<!-- Propaganda em pé (1080x1920, ~83 s) para o status, na voz do Thiago (pedido do dono, 30/11/2026): Sistema de Ponto
+     Inteligente (produto da Thiago Informática, revenda do iDFace). Só diz o que está no modelo de proposta do Super Admin
+     (facial, geolocalização, relógios do mercado, relatórios, nuvem, implantação e suporte) + o que o dono pediu
+     (fechamento do mês, Portaria 671, escala). Falas em promo-ponto-falas.json, durações em promo-ponto-dur.json.
+     Gravar: node tutoriais/animar.js promo-ponto-status -->
+<style>
+  :root{--azul-0:#020823;--azul-1:#04103a;--azul-2:#0c2a7a;--azul-3:#1f56c8;--ciano:#38bdf8;--vermelho:#ef4444;--verde:#22c55e;--ouro:#fbbf24;--roxo:#8b5cf6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--azul-0);font-family:"Inter",system-ui,sans-serif;color:#fff}
+  #fundo{position:fixed;inset:0;background:radial-gradient(1200px 1400px at 40% 30%,#123a9c 0%,#071a55 45%,var(--azul-0) 100%)}
+  #part{position:fixed;inset:0}
+  .cena{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .cena.ativa{opacity:1}
+  .cena.saindo{animation:sai .55s cubic-bezier(.6,0,.9,.4) forwards}
+  @keyframes sai{to{opacity:0;transform:scale(1.18);filter:blur(14px)}}
+  .cam{position:absolute;inset:0;transform-origin:50% 45%}
+  .ativa .cam{animation:foco 1s cubic-bezier(.2,.8,.2,1) both, dolly 9s 1s linear both}
+  @keyframes foco{from{filter:blur(18px) brightness(1.4);transform:scale(1.2)}to{filter:none;transform:scale(1.02)}}
+  @keyframes dolly{from{transform:scale(1.02)}to{transform:scale(1.07)}}
+  @keyframes sobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+  @keyframes glitch{0%{opacity:0;transform:scale(1.3);filter:blur(20px)}30%{opacity:1;transform:translateX(-12px);text-shadow:6px 0 var(--vermelho),-6px 0 var(--ciano)}45%{transform:translateX(10px)}60%{transform:none;text-shadow:3px 0 var(--vermelho),-3px 0 var(--ciano)}100%{opacity:1;transform:none;filter:none;text-shadow:0 10px 40px rgba(0,0,0,.5)}}
+  @keyframes pisca{50%{opacity:.25}}
+  /* Overlays de cinema */
+  #vinheta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);z-index:50}
+  #grao{position:fixed;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:51;opacity:.07;mix-blend-mode:overlay}
+  #luz{position:fixed;inset:-20%;pointer-events:none;z-index:49;background:linear-gradient(100deg,transparent 35%,rgba(120,180,255,.18) 45%,rgba(255,220,160,.14) 50%,transparent 60%);transform:translateX(-100%)}
+  #luz.passa{animation:luz 1.6s ease-in-out}
+  @keyframes luz{to{transform:translateX(100%)}}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:60;pointer-events:none}
+  #flash.on{animation:flash .45s ease-out}
+  @keyframes flash{0%{opacity:.8}100%{opacity:0}}
+  #marca{position:fixed;left:44px;top:46px;z-index:56;display:flex;align-items:center;gap:16px;opacity:0;transition:opacity .6s}
+  #marca img{height:64px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.55))}
+  #marca span{font:700 21px/1.2 "Inter";opacity:.9;border-left:2px solid rgba(255,255,255,.3);padding-left:16px}
+  #marca.on{opacity:1}
+  #progresso{position:fixed;left:0;bottom:0;height:6px;width:0;background:linear-gradient(90deg,var(--azul-3),var(--ciano),var(--ouro));z-index:57}
+  /* Títulos */
+  .so{opacity:0}
+  .tag{display:inline-flex;align-items:center;gap:12px;font:800 26px/1 "Inter";letter-spacing:.14em;text-transform:uppercase;color:var(--ciano);background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.45);padding:12px 22px;border-radius:999px}
+  .tag i{width:12px;height:12px;border-radius:50%;background:var(--ciano);box-shadow:0 0 14px var(--ciano)}
+  .tag.verm{color:#fca5a5;background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.55)}.tag.verm i{background:var(--vermelho);box-shadow:0 0 14px var(--vermelho)}
+  .tag.verde{color:#86efac;background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.55)}.tag.verde i{background:var(--verde);box-shadow:0 0 14px var(--verde)}
+  h2{font:900 84px/1.04 "Inter";letter-spacing:-.02em;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+  h2 em{font-style:normal;background:linear-gradient(90deg,var(--ouro),#fff3c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2 em.v{background:linear-gradient(90deg,#f87171,#fecaca);-webkit-background-clip:text;background-clip:text}
+  h2 em.c{background:linear-gradient(90deg,#38bdf8,#e0f2fe);-webkit-background-clip:text;background-clip:text}
+  .titulo{position:absolute;left:80px;right:80px;top:170px;z-index:10}
+  .titulo>*{opacity:0}
+  .ativa .titulo>*{animation:sobe .7s cubic-bezier(.2,1.2,.4,1) forwards}
+  .ativa .titulo>*:nth-child(2){animation-delay:.2s}
+  .titulo h2{margin-top:24px}
+  .vidro{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.22);border-radius:40px;backdrop-filter:blur(8px);box-shadow:0 40px 100px rgba(0,0,0,.45)}
+
+  /* Cena 0: logo */
+  #c0{background:#01040f}
+  #c0 .logo{position:absolute;left:140px;top:700px;width:800px;opacity:0;filter:drop-shadow(0 14px 40px rgba(0,0,0,.7))}
+  .ativa#c0 .logo{animation:logoEntra 1.6s .2s cubic-bezier(.2,1.2,.3,1) forwards}
+  @keyframes logoEntra{0%{opacity:0;transform:scale(2.2);filter:blur(30px) brightness(3)}60%{opacity:1;filter:blur(0) brightness(1.6) drop-shadow(0 0 60px rgba(56,189,248,.9))}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 14px 40px rgba(0,0,0,.7))}}
+  #c0 .anel{position:absolute;left:540px;top:900px;width:20px;height:20px;margin:-10px;border-radius:50%;border:4px solid var(--ciano);opacity:0}
+  .ativa#c0 .anel{animation:anel 1.6s .9s ease-out forwards}
+  @keyframes anel{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(90)}}
+  #c0 .apr{position:absolute;left:0;right:0;top:1190px;text-align:center;font:700 34px/1 "Inter";letter-spacing:.5em;text-transform:uppercase;color:#cbd5e1;opacity:0}
+  .ativa#c0 .apr{animation:sobe .8s 1.6s forwards}
+
+  /* Cena 1: papel */
+  .folhas{position:absolute;left:70px;right:70px;top:640px;display:flex;flex-direction:column;gap:34px}
+  .folha{position:relative;display:flex;align-items:center;gap:30px;padding:34px 40px;border-radius:30px;background:#f8fafc;color:#0f172a;box-shadow:0 30px 70px rgba(0,0,0,.5);opacity:0;transform:translateX(-120%) rotate(-3deg)}
+  .folha:nth-child(2){transform:translateX(120%) rotate(3deg)}
+  .folha.on{animation:entra .6s cubic-bezier(.2,1.2,.4,1) forwards}
+  @keyframes entra{to{opacity:1;transform:none}}
+  .folha .ic{font-size:92px;line-height:1}
+  .folha b{display:block;font:900 50px/1.1 "Inter"}.folha small{display:block;font:600 30px/1.3 "Inter";color:#64748b;margin-top:6px}
+  .folha u{position:absolute;right:30px;top:50%;margin-top:-52px;width:104px;height:104px;border-radius:50%;background:var(--vermelho);color:#fff;text-decoration:none;font:900 70px/104px "Inter";text-align:center;transform:scale(0);box-shadow:0 10px 30px rgba(239,68,68,.6)}
+  .folha.on u{animation:pop .45s .45s cubic-bezier(.2,1.8,.4,1) forwards}
+  .alerta{position:absolute;left:70px;right:70px;top:1500px;padding:34px;border-radius:30px;background:linear-gradient(90deg,#b91c1c,#ef4444);font:900 62px/1.1 "Inter";text-align:center;box-shadow:0 20px 70px rgba(239,68,68,.55);opacity:0}
+  .alerta.on{animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards,tremor .5s .5s 2}
+  @keyframes tremor{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+  /* Cena 2: apresentação */
+  #c2 .relogio{position:absolute;left:190px;top:600px;width:700px;height:700px;opacity:0;filter:drop-shadow(0 30px 80px rgba(56,189,248,.45))}
+  .ativa#c2 .relogio{animation:pop .9s .3s cubic-bezier(.2,1.4,.4,1) forwards}
+  #c2 .anelrel{stroke-dasharray:1100;stroke-dashoffset:1100}
+  .ativa#c2 .anelrel{animation:tracar 2s .8s ease-out forwards}
+  @keyframes tracar{to{stroke-dashoffset:0}}
+  #c2 .ph{transform-origin:200px 200px;animation:gira 6s linear infinite}#c2 .pm{transform-origin:200px 200px;animation:gira 1.4s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  #c2 .ok{transform-origin:310px 310px;transform:scale(0)}
+  #c2 .ok.on{animation:pop .5s cubic-bezier(.2,1.8,.4,1) forwards;transform:none}
+  .chips{position:absolute;left:60px;right:60px;display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+  .chip{padding:22px 36px;border-radius:999px;font:900 40px/1 "Inter";background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);opacity:0}
+  .chip.on{animation:pop .5s cubic-bezier(.2,1.8,.4,1) forwards}
+  .chip.v{background:linear-gradient(90deg,#16a34a,#22c55e);border-color:transparent}
+
+  /* Cena 3: facial */
+  .terminal{position:absolute;left:190px;top:520px;width:700px;height:960px;border-radius:70px;background:linear-gradient(160deg,#1e293b,#0b1220);padding:36px;box-shadow:0 60px 140px rgba(0,0,0,.65),0 0 0 3px rgba(255,255,255,.18),0 0 90px rgba(56,189,248,.35);opacity:0}
+  .ativa .terminal{animation:pop .8s cubic-bezier(.2,1.3,.4,1) forwards}
+  .terminal .tela{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#12305f,#050b1a)}
+  .terminal .camera{position:absolute;left:50%;top:14px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#020617;box-shadow:0 0 0 4px #1e293b,0 0 12px rgba(56,189,248,.8);z-index:5}
+  .rosto{position:absolute;left:100px;top:140px;width:440px;height:560px}
+  .mira{position:absolute;left:80px;top:120px;width:480px;height:600px;opacity:0}
+  .mira i{position:absolute;width:70px;height:70px;border:8px solid var(--ciano);filter:drop-shadow(0 0 12px var(--ciano))}
+  .mira i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:24px 0 0 0}.mira i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 24px 0 0}
+  .mira i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 24px}.mira i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 24px 0}
+  .mira.on{animation:pop .5s forwards}
+  .scan{position:absolute;left:70px;right:70px;top:140px;height:8px;border-radius:8px;background:linear-gradient(90deg,transparent,#7dd3fc,transparent);box-shadow:0 0 40px 14px rgba(56,189,248,.65);opacity:0}
+  .scan.on{animation:varre 1.5s 2 ease-in-out}
+  @keyframes varre{0%{opacity:1;top:140px}50%{opacity:1;top:700px}100%{opacity:1;top:140px}}
+  .malha{opacity:0}.malha.on{animation:pop .6s forwards}
+  .registrado{position:absolute;left:30px;right:30px;bottom:34px;padding:26px;border-radius:30px;background:linear-gradient(90deg,#15803d,#22c55e);font:900 42px/1.15 "Inter";text-align:center;box-shadow:0 20px 60px rgba(34,197,94,.5);opacity:0;transform:translateY(60px)}
+  .registrado small{display:block;font:700 28px/1.2 "Inter";opacity:.95;margin-top:6px}
+  .registrado.on{animation:sobe .6s cubic-bezier(.2,1.3,.4,1) forwards}
+  .nao{position:absolute;left:50px;right:50px;top:1530px;display:flex;justify-content:space-between}
+  .nao div{position:relative;width:300px;padding:26px 10px;border-radius:30px;text-align:center;font:800 32px/1.2 "Inter";background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);opacity:0}
+  .nao div b{display:block;font-size:80px;margin-bottom:6px}
+  .nao div.on{animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+  .nao div::after{content:"";position:absolute;left:14px;right:14px;top:50%;height:10px;border-radius:6px;background:var(--vermelho);transform:rotate(-14deg) scaleX(0);box-shadow:0 0 20px rgba(239,68,68,.8)}
+  .nao div.on::after{transition:transform .35s .5s;transform:rotate(-14deg) scaleX(1)}
+
+  /* Cena 4: dispositivos */
+  .disp{position:absolute;left:70px;right:70px;top:560px;display:flex;flex-direction:column;gap:34px}
+  .disp .item{display:flex;align-items:center;gap:36px;padding:30px 40px;border-radius:36px;opacity:0;transform:scale(.6)}
+  .disp .item.on{animation:pop .55s cubic-bezier(.2,1.5,.4,1) forwards}
+  .disp .item svg{flex:0 0 200px;height:200px}
+  .disp .item b{display:block;font:900 56px/1.1 "Inter"}.disp .item small{display:block;font:600 32px/1.3 "Inter";color:#bfdbfe;margin-top:8px}
+  .disp .item.luz{box-shadow:0 0 0 4px var(--ciano),0 0 70px rgba(56,189,248,.6)}
+  .voce{position:absolute;left:0;right:0;top:1600px;text-align:center;font:900 60px/1.15 "Inter";opacity:0}
+  .voce.on{animation:sobe .6s forwards}
+
+  /* Cena 5: geolocalização */
+  .mapa{position:absolute;left:70px;right:70px;top:540px;height:880px;border-radius:44px;overflow:hidden;background:#0b1d3f;box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.22);opacity:0}
+  .ativa .mapa{animation:pop .8s cubic-bezier(.2,1.2,.4,1) forwards}
+  .mapa svg{position:absolute;inset:0;width:100%;height:100%}
+  .cerca{position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-220px;border-radius:50%;border:6px dashed rgba(56,189,248,.9);background:rgba(56,189,248,.14);opacity:0;transform:scale(.2)}
+  .cerca.on{animation:cercaOn .9s cubic-bezier(.2,1.3,.4,1) forwards}
+  @keyframes cercaOn{to{opacity:1;transform:scale(1)}}
+  .mapa .pino{inset:auto;left:50%;top:50%;width:170px;height:220px;margin:-290px 0 0 -85px;opacity:0;filter:drop-shadow(0 20px 20px rgba(0,0,0,.6))}
+  .pino.on{animation:cai .8s cubic-bezier(.3,1.5,.5,1) forwards}
+  @keyframes cai{0%{opacity:0;transform:translateY(-500px)}100%{opacity:1;transform:none}}
+  .pulso{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:6px solid var(--ciano);opacity:0}
+  .pulso.on{animation:pulsa 1.6s ease-out 2}
+  @keyframes pulsa{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(8)}}
+  .local{position:absolute;left:70px;right:70px;top:1470px;padding:34px 40px;border-radius:36px;font:800 44px/1.25 "Inter";opacity:0}
+  .local small{display:block;font:600 32px/1.3 "Inter";color:#bfdbfe}
+  .local.on{animation:sobe .6s forwards}
+
+  /* Cena 6: fechamento do mês */
+  .folha-ponto{position:absolute;left:70px;right:70px;top:520px;border-radius:36px;background:#f8fafc;color:#0f172a;padding:34px 40px;box-shadow:0 50px 110px rgba(0,0,0,.55);opacity:0}
+  .ativa .folha-ponto{animation:pop .8s cubic-bezier(.2,1.2,.4,1) forwards}
+  .folha-ponto .cab{display:flex;justify-content:space-between;font:900 36px/1 "Inter";padding-bottom:20px;border-bottom:3px solid #e2e8f0}
+  .folha-ponto .cab span{color:#64748b;font-weight:700}
+  .folha-ponto table{width:100%;border-collapse:collapse;font:700 31px/1 "Inter";margin-top:8px}
+  .folha-ponto td{padding:15px 6px;border-bottom:2px solid #eef2f7}.folha-ponto td:last-child{text-align:right;color:#16a34a;font-weight:900}
+  .folha-ponto tr{opacity:0}.folha-ponto tr.on{animation:sobe .35s forwards}
+  .tiles{position:absolute;left:70px;right:70px;top:1060px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .tile{padding:30px;border-radius:34px;opacity:0}
+  .tile small{display:block;font:800 30px/1 "Inter";letter-spacing:.04em;color:#bfdbfe;margin-bottom:14px}
+  .tile b{display:block;font:900 80px/1 "Inter"}
+  .tile.on{animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+  .tile.verde b{color:#4ade80}.tile.ouro b{color:var(--ouro)}.tile.vm b{color:#f87171}.tile.az b{color:#7dd3fc}
+  .carimbo{position:absolute;left:150px;right:150px;top:1560px;padding:26px;text-align:center;font:900 52px/1.1 "Inter";border:8px solid var(--verde);color:#4ade80;border-radius:24px;transform:rotate(-5deg) scale(2.4);opacity:0;background:rgba(2,8,35,.6);letter-spacing:.04em}
+  .carimbo.on{animation:carimba .5s cubic-bezier(.2,1.2,.4,1) forwards}
+  @keyframes carimba{to{opacity:1;transform:rotate(-5deg) scale(1)}}
+
+  /* Cena 7: gestor na nuvem */
+  .nuvem{position:absolute;left:0;right:0;top:500px;text-align:center;font-size:150px;opacity:0;filter:drop-shadow(0 20px 40px rgba(56,189,248,.6))}
+  .ativa .nuvem{animation:pop .7s .2s forwards,flutua 3s 1s ease-in-out infinite alternate}
+  @keyframes flutua{to{transform:translateY(-18px)}}
+  .painel{position:absolute;left:70px;right:70px;top:720px;padding:30px 36px;border-radius:40px;opacity:0}
+  .ativa .painel{animation:pop .8s .3s cubic-bezier(.2,1.2,.4,1) forwards}
+  .painel .cab{font:800 30px/1 "Inter";letter-spacing:.1em;color:#bfdbfe;padding-bottom:20px;border-bottom:2px solid rgba(255,255,255,.2)}
+  .pessoa{display:flex;align-items:center;gap:26px;padding:28px 6px;border-bottom:2px solid rgba(255,255,255,.12);opacity:0}
+  .pessoa.on{animation:sobe .45s forwards}
+  .pessoa .av{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;font:900 48px/1 "Inter";flex:0 0 100px}
+  .pessoa b{flex:1;font:800 46px/1.1 "Inter"}.pessoa small{display:block;font:600 28px/1.2 "Inter";color:#bfdbfe;margin-top:6px}
+  .pessoa em{font-style:normal;padding:16px 28px;border-radius:999px;font:900 34px/1 "Inter"}
+  .st-ok em{background:#15803d}.st-at em{background:#b45309}.st-fa em{background:#b91c1c}
+  .st-ok .av{background:#2563eb}.st-at .av{background:#7c3aed}.st-fa .av{background:#0891b2}
+
+  /* Cena 8: Portaria */
+  .escudo{position:absolute;left:240px;top:560px;width:600px;height:700px;opacity:0;filter:drop-shadow(0 30px 80px rgba(56,189,248,.5))}
+  .ativa .escudo{animation:pop .9s .2s cubic-bezier(.2,1.4,.4,1) forwards}
+  #c8 .vistoE{stroke-dasharray:260;stroke-dashoffset:260}
+  .ativa#c8 .vistoE{animation:tracar2 .8s 1.2s ease-out forwards}
+  @keyframes tracar2{to{stroke-dashoffset:0}}
+  .selo-lei{position:absolute;left:90px;right:90px;top:1330px;padding:36px;border-radius:36px;text-align:center;font:900 54px/1.15 "Inter";opacity:0}
+  .selo-lei small{display:block;font:700 32px/1.3 "Inter";color:#bfdbfe;margin-top:12px}
+  .selo-lei.on{animation:pop .6s cubic-bezier(.2,1.5,.4,1) forwards}
+  .rodape{position:absolute;left:70px;right:70px;top:1660px;font:900 56px/1.2 "Inter";text-align:center;opacity:0}
+  .rodape.on{animation:sobe .6s forwards}
+
+  /* Cena 9: escala */
+  .semana{position:absolute;left:50px;right:50px;top:620px;display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+  .dia{padding:34px 0;border-radius:26px;text-align:center;font:900 34px/1.2 "Inter";background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);color:#94a3b8;transition:all .35s;opacity:0}
+  .dia small{display:block;font:700 22px/1 "Inter";margin-top:14px;letter-spacing:.05em}
+  .ativa .dia{animation:sobe .5s forwards}
+  .dia.t{background:linear-gradient(160deg,#16a34a,#22c55e);border-color:transparent;color:#fff;box-shadow:0 14px 40px rgba(34,197,94,.45)}
+  .escala{position:absolute;left:0;right:0;top:960px;text-align:center;font:900 250px/1 "Inter";letter-spacing:-.03em;text-shadow:0 20px 70px rgba(56,189,248,.6);opacity:0}
+  .escala.on{opacity:1}.escala.troca{animation:glitch .7s forwards}
+  .escala-sub{position:absolute;left:0;right:0;top:1280px;text-align:center;font:800 48px/1.2 "Inter";color:#bfdbfe;opacity:0}
+  .escala-sub.on{animation:sobe .5s forwards}
+  .acomp{position:absolute;left:90px;right:90px;top:1500px;padding:36px;border-radius:36px;text-align:center;font:900 56px/1.15 "Inter";background:linear-gradient(90deg,#15803d,#22c55e);box-shadow:0 20px 70px rgba(34,197,94,.5);opacity:0}
+  .acomp.on{animation:pop .6s cubic-bezier(.2,1.5,.4,1) forwards}
+
+  /* Cena 10: final */
+  #c10 .cam{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;text-align:center;padding:0 70px}
+  #c10 .logo{width:780px;opacity:0;filter:drop-shadow(0 14px 40px rgba(0,0,0,.6))}
+  .ativa#c10 .logo{animation:pop 1s .1s cubic-bezier(.2,1.4,.4,1) forwards}
+  #c10 .frase{font:900 84px/1.1 "Inter";opacity:0}
+  #c10 .frase em{font-style:normal;color:var(--ouro)}
+  .ativa#c10 .frase{animation:sobe .7s .9s forwards}
+  #c10 .sub{font:700 42px/1.3 "Inter";color:#bfdbfe;opacity:0}
+  .ativa#c10 .sub{animation:sobe .7s 1.7s forwards}
+  #c10 .fone{display:flex;align-items:center;gap:26px;background:linear-gradient(90deg,#1d4ed8,#38bdf8);border-radius:999px;padding:22px 56px 22px 26px;box-shadow:0 20px 60px rgba(56,189,248,.45);opacity:0}
+  #c10 .fone i{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:56px;font-style:normal}
+  #c10 .fone b{font:900 66px/1 "Inter"}#c10 .fone small{display:block;font:700 26px/1 "Inter";margin-bottom:8px;opacity:.95}
+  .ativa#c10 .fone{animation:sobe .7s 2.5s cubic-bezier(.2,1.3,.4,1) forwards,pulsa2 1.6s 3.4s ease-out infinite}
+  @keyframes pulsa2{0%{box-shadow:0 0 0 0 rgba(56,189,248,.7)}100%{box-shadow:0 0 0 50px rgba(56,189,248,0)}}
+</style>
+</head>
+<body>
+<div id="fundo"></div><canvas id="part" width="1080" height="1920"></canvas>
+
+<section class="cena" id="c0">
+  <div class="anel"></div>
+  <img class="logo" src="logo.png" alt="Thiago Informática Sistemas">
+  <div class="apr">apresenta</div>
+</section>
+
+<!-- 1: papel -->
+<section class="cena" id="c1"><div class="cam">
+  <div class="titulo"><div class="tag verm"><i></i>Risco</div><h2>Ponto no papel?<br><em class="v">Cuidado.</em></h2></div>
+  <div class="folhas">
+    <div class="folha" id="f1"><span class="ic">📄</span><div><b>Folha rasurada</b><small>horas que ninguém confere</small></div><u>✕</u></div>
+    <div class="folha" id="f2"><span class="ic">✍️</span><div><b>Assinatura copiada</b><small>o famoso ponto amigo</small></div><u>✕</u></div>
+    <div class="folha" id="f3"><span class="ic">⚖️</span><div><b>Processo trabalhista</b><small>horas extras cobradas na Justiça</small></div><u>✕</u></div>
+  </div>
+  <div class="alerta" id="al1">⚠️ Risco pra sua empresa</div>
+</div></section>
+
+<!-- 2: apresentação -->
+<section class="cena" id="c2"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Novo</div><h2>Sistema de Ponto <em class="c">Inteligente</em></h2></div>
+  <svg class="relogio" viewBox="0 0 400 400">
+    <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+    <circle cx="200" cy="200" r="190" fill="#0b1d4a" stroke="rgba(255,255,255,.2)" stroke-width="3"/>
+    <circle class="anelrel" cx="200" cy="200" r="176" fill="none" stroke="url(#gr)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 200 200)"/>
+    <g stroke="#e0f2fe" stroke-width="6" stroke-linecap="round">
+      <line x1="200" y1="40" x2="200" y2="62"/><line x1="360" y1="200" x2="338" y2="200"/><line x1="200" y1="360" x2="200" y2="338"/><line x1="40" y1="200" x2="62" y2="200"/>
+    </g>
+    <g class="ph"><line x1="200" y1="200" x2="200" y2="118" stroke="#fff" stroke-width="14" stroke-linecap="round"/></g>
+    <g class="pm"><line x1="200" y1="200" x2="200" y2="70" stroke="#38bdf8" stroke-width="9" stroke-linecap="round"/></g>
+    <circle cx="200" cy="200" r="14" fill="#fff"/>
+    <g class="ok" id="ok2"><circle cx="310" cy="310" r="58" fill="#22c55e" stroke="#fff" stroke-width="8"/><path d="M282 312l20 20 38-44" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>
+  <div class="chips" style="top:1400px"><span class="chip" id="p2a">Simples</span><span class="chip" id="p2b">Seguro</span><span class="chip v" id="p2c">Dentro da lei</span></div>
+</div></section>
+
+<!-- 3: reconhecimento facial -->
+<section class="cena" id="c3"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Reconhecimento facial</div><h2>Olhou, <em>bateu.</em></h2></div>
+  <div class="terminal"><div class="tela"><span class="camera"></span>
+    <svg class="rosto" viewBox="0 0 440 560">
+      <path d="M40 560c0-90 70-130 180-130s180 40 180 130z" fill="#2563eb"/>
+      <rect x="185" y="360" width="70" height="90" rx="20" fill="#e8b08a"/>
+      <ellipse cx="220" cy="230" rx="130" ry="165" fill="#f2c19b"/>
+      <path d="M90 220c-10-120 70-170 130-170s140 50 130 170c-20-60-60-90-130-90s-110 30-130 90z" fill="#3b2314"/>
+      <ellipse cx="170" cy="240" rx="16" ry="20" fill="#fff"/><ellipse cx="270" cy="240" rx="16" ry="20" fill="#fff"/>
+      <circle cx="172" cy="244" r="9" fill="#1e293b"/><circle cx="268" cy="244" r="9" fill="#1e293b"/>
+      <path d="M218 255q-12 40 0 52q10 4 18-2" stroke="rgba(0,0,0,.25)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M180 345q40 28 80 0" stroke="#9f1239" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g class="malha" id="malha3" stroke="#7dd3fc" stroke-width="3" fill="#7dd3fc" opacity=".9">
+        <path d="M130 200L170 240L220 190L270 240L310 200M170 240L180 345L220 330L260 345L270 240M220 190L220 300M130 200L120 280L180 345M310 200L320 280L260 345" fill="none"/>
+        <circle cx="130" cy="200" r="7"/><circle cx="170" cy="240" r="7"/><circle cx="220" cy="190" r="7"/><circle cx="270" cy="240" r="7"/><circle cx="310" cy="200" r="7"/>
+        <circle cx="120" cy="280" r="7"/><circle cx="320" cy="280" r="7"/><circle cx="180" cy="345" r="7"/><circle cx="260" cy="345" r="7"/><circle cx="220" cy="300" r="7"/>
+      </g>
+    </svg>
+    <div class="mira" id="mira3"><i></i><i></i><i></i><i></i></div>
+    <div class="scan" id="scan3"></div>
+    <div class="registrado" id="reg3">✓ Ponto registrado<small>Carlos Mendes · 08:02</small></div>
+  </div></div>
+  <div class="nao">
+    <div id="n3a"><b>💳</b>Sem cartão</div><div id="n3b"><b>🪪</b>Sem crachá</div><div id="n3c"><b>🤝</b>Sem ponto amigo</div>
+  </div>
+</div></section>
+
+<!-- 4: relógio, celular e tablet -->
+<section class="cena" id="c4"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Do seu jeito</div><h2>Relógio, celular <em class="c">ou tablet</em></h2></div>
+  <div class="disp">
+    <div class="item vidro" id="d4a">
+      <svg viewBox="0 0 200 200"><rect x="6" y="10" width="14" height="180" rx="4" fill="#334155"/><rect x="20" y="86" width="26" height="10" fill="#475569"/><rect x="40" y="6" width="130" height="188" rx="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="4"/><rect x="50" y="26" width="110" height="118" rx="8" fill="#0c2a7a"/><circle cx="105" cy="16" r="5" fill="#0f172a"/><circle cx="105" cy="68" r="22" fill="#f2c19b"/><path d="M68 142c0-34 74-34 74 0z" fill="#2563eb"/><path d="M52 52V30h22M158 52V30h-22" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/><text x="105" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="22" fill="#0f172a">iDFace</text></svg>
+      <div><b>Relógio de parede</b><small>com o iDFace, reconhecimento facial</small></div>
+    </div>
+    <div class="item vidro" id="d4b">
+      <svg viewBox="0 0 200 200"><rect x="52" y="10" width="96" height="180" rx="22" fill="#0f172a" stroke="#64748b" stroke-width="5"/><rect x="62" y="30" width="76" height="140" rx="10" fill="#dbeafe"/><circle cx="100" cy="86" r="22" fill="#fb7185"/><path d="M100 74a12 12 0 0 1 12 12c0 10-12 24-12 24s-12-14-12-24a12 12 0 0 1 12-12z" fill="#fff"/><rect x="74" y="128" width="52" height="14" rx="7" fill="#2563eb"/></svg>
+      <div><b>Celular da empresa</b><small>com a localização do registro</small></div>
+    </div>
+    <div class="item vidro" id="d4c">
+      <svg viewBox="0 0 200 200"><rect x="12" y="34" width="176" height="132" rx="18" fill="#0f172a" stroke="#64748b" stroke-width="5"/><rect x="24" y="46" width="152" height="108" rx="8" fill="#0c2a7a"/><circle cx="100" cy="86" r="22" fill="#f2c19b"/><path d="M62 150c0-34 76-34 76 0z" fill="#38bdf8"/><circle cx="18" cy="100" r="3" fill="#475569"/></svg>
+      <div><b>Tablet</b><small>na recepção, na entrada, onde quiser</small></div>
+    </div>
+  </div>
+  <div class="voce" id="v4">Você escolhe. ✅</div>
+</div></section>
+
+<!-- 5: geolocalização -->
+<section class="cena" id="c5"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Geolocalização</div><h2>Equipe na rua? <em class="c">Você sabe onde.</em></h2></div>
+  <div class="mapa">
+    <svg viewBox="0 0 940 880" preserveAspectRatio="none">
+      <rect width="940" height="880" fill="#0e2250"/>
+      <g stroke="#1d3a78" stroke-width="30" stroke-linecap="round"><line x1="0" y1="180" x2="940" y2="260"/><line x1="0" y1="600" x2="940" y2="520"/><line x1="220" y1="0" x2="300" y2="880"/><line x1="680" y1="0" x2="620" y2="880"/></g>
+      <g stroke="#2a4c94" stroke-width="10" stroke-linecap="round"><line x1="0" y1="400" x2="940" y2="420"/><line x1="450" y1="0" x2="470" y2="880"/><line x1="0" y1="780" x2="940" y2="740"/><line x1="860" y1="0" x2="840" y2="880"/></g>
+      <g fill="#16346e"><rect x="60" y="60" width="130" height="90" rx="10"/><rect x="330" y="80" width="90" height="70" rx="10"/><rect x="730" y="60" width="110" height="100" rx="10"/><rect x="70" y="660" width="120" height="90" rx="10"/><rect x="720" y="620" width="110" height="90" rx="10"/><rect x="330" y="650" width="100" height="80" rx="10"/></g>
+    </svg>
+    <div class="cerca" id="cerca5"></div><div class="pulso" id="pul5"></div>
+    <svg class="pino" id="pino5" viewBox="0 0 170 220"><path d="M85 214C85 214 8 128 8 78a77 77 0 0 1 154 0c0 50-77 136-77 136z" fill="#ef4444" stroke="#fff" stroke-width="8"/><circle cx="85" cy="78" r="30" fill="#fff"/></svg>
+  </div>
+  <div class="local vidro" id="loc5">📍 Local registrado<small>Av. Brasil, 1200 · Carlos Mendes · 08:03</small></div>
+</div></section>
+
+<!-- 6: fechamento do mês -->
+<section class="cena" id="c6"><div class="cam">
+  <div class="titulo"><div class="tag verde"><i></i>Fechamento</div><h2>O mês fecha <em>sozinho.</em></h2></div>
+  <div class="folha-ponto">
+    <div class="cab">Carlos Mendes<span>Novembro/2026</span></div>
+    <table>
+      <tr id="r1"><td>seg 03</td><td>08:00 – 17:00</td><td>8h00</td></tr>
+      <tr id="r2"><td>ter 04</td><td>08:00 – 19:30</td><td>10h30</td></tr>
+      <tr id="r3"><td>qua 05</td><td>08:25 – 17:00</td><td>7h35</td></tr>
+      <tr id="r4"><td>qui 06</td><td>08:00 – 17:00</td><td>8h00</td></tr>
+    </table>
+  </div>
+  <div class="tiles">
+    <div class="tile vidro ouro" id="t6a"><small>HORAS EXTRAS</small><b>+12h30</b></div>
+    <div class="tile vidro vm" id="t6b"><small>ATRASOS</small><b>1h15</b></div>
+    <div class="tile vidro verde" id="t6c"><small>FALTAS</small><b>0</b></div>
+    <div class="tile vidro az" id="t6d"><small>BANCO DE HORAS</small><b>+3h00</b></div>
+  </div>
+  <div class="carimbo" id="car6">FECHAMENTO AUTOMÁTICO ✓</div>
+</div></section>
+
+<!-- 7: gestor na nuvem -->
+<section class="cena" id="c7"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Na nuvem</div><h2>Tudo na <em class="c">palma da mão.</em></h2></div>
+  <div class="nuvem">☁️</div>
+  <div class="painel vidro">
+    <div class="cab">HOJE · QUEM CHEGOU</div>
+    <div class="pessoa st-ok" id="pe1"><span class="av">C</span><b>Carlos<small>08:00</small></b><em>✓ Chegou</em></div>
+    <div class="pessoa st-ok" id="pe2"><span class="av">A</span><b>Ana<small>07:58</small></b><em>✓ Chegou</em></div>
+    <div class="pessoa st-at" id="pe3"><span class="av">P</span><b>Pedro<small>08:25</small></b><em>⏰ Atrasou</em></div>
+    <div class="pessoa st-fa" id="pe4"><span class="av">M</span><b>Marta<small>sem registro</small></b><em>✕ Faltou</em></div>
+  </div>
+</div></section>
+
+<!-- 8: Portaria 671 -->
+<section class="cena" id="c8"><div class="cam">
+  <div class="titulo"><div class="tag verde"><i></i>Conformidade</div><h2>Dentro da <em>lei.</em></h2></div>
+  <svg class="escudo" viewBox="0 0 300 350">
+    <defs><linearGradient id="ge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+    <path d="M150 12L274 56v110c0 82-52 146-124 172C78 312 26 248 26 166V56z" fill="url(#ge)" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M150 38L252 72v94c0 68-42 122-102 146C90 288 48 234 48 166V72z" fill="rgba(2,8,35,.35)"/>
+    <path class="vistoE" d="M96 178l40 42 74-88" fill="none" stroke="#4ade80" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="selo-lei vidro" id="sl8">Conforme a Portaria<br>MTP nº 671/2021<small>do Ministério do Trabalho</small></div>
+  <div class="rodape" id="rod8">Mais segurança pra sua empresa</div>
+</div></section>
+
+<!-- 9: escala -->
+<section class="cena" id="c9"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Qualquer escala</div><h2>A jornada <em class="c">muda?</em><br>O ponto acompanha.</h2></div>
+  <div class="semana" id="sem9">
+    <div class="dia" id="dia0">SEG<small>•</small></div><div class="dia" id="dia1">TER<small>•</small></div><div class="dia" id="dia2">QUA<small>•</small></div><div class="dia" id="dia3">QUI<small>•</small></div><div class="dia" id="dia4">SEX<small>•</small></div><div class="dia" id="dia5">SÁB<small>•</small></div><div class="dia" id="dia6">DOM<small>•</small></div>
+  </div>
+  <div class="escala" id="esc9">5 × 2</div>
+  <div class="escala-sub" id="esc9s">cinco dias de trabalho, dois de folga</div>
+  <div class="acomp" id="ac9">✓ O sistema acompanha</div>
+</div></section>
+
+<!-- 10: final -->
+<section class="cena" id="c10"><div class="cam">
+  <img class="logo" src="logo.png" alt="Thiago Informática Sistemas">
+  <div class="frase">Ponto sem papel.<br><em>Sem dor de cabeça.</em></div>
+  <div class="sub">Instalação, treinamento da equipe e suporte</div>
+  <div class="fone"><i>📞</i><div><small>Peça a sua proposta</small><b>(34) 3431-1099</b></div></div>
+</div></section>
+
+<div id="luz"></div><div id="vinheta"></div><canvas id="grao" width="480" height="854"></canvas><div id="flash"></div>
+<div id="marca"><img src="logo.png" alt=""><span>Sistema de Ponto<br>Inteligente</span></div>
+<div id="progresso"></div>
+<script>
+  const F = [
+    "Você ainda fecha o ponto no papel? Isso dá erro, dá dor de cabeça, e ainda pode virar processo trabalhista.",
+    "Conheça o Sistema de Ponto Inteligente, da Thiago Informática. Simples, seguro, e feito pra sua empresa não correr risco.",
+    "O colaborador bate o ponto só olhando pra câmera, com reconhecimento facial. Sem cartão, sem crachá, e sem ponto amigo.",
+    "Funciona no relógio de parede, o ai-di face, e também no celular da empresa ou no tablet. Você escolhe o que cabe melhor.",
+    "Equipe na rua? Com a geolocalização, o sistema registra de onde o colaborador bateu o ponto.",
+    "No fim do mês, o fechamento é automático: horas extras, atrasos, faltas e banco de horas, tudo calculado pra folha.",
+    "E você acompanha de qualquer lugar, na nuvem: quem chegou, quem atrasou, quem faltou.",
+    "Tudo conforme a Portaria 671 do Ministério do Trabalho. Mais segurança pra sua empresa.",
+    "E se a escala mudar, cinco por dois, ou qualquer outra, o sistema acompanha a jornada da sua empresa.",
+    "Sistema de Ponto Inteligente, da Thiago Informática. A gente instala, treina a sua equipe e dá suporte. Chama e peça a sua proposta.",
+  ];
+  const DUR = [7.24, 8.05, 8.12, 7.71, 6.03, 7.89, 5.88, 6.27, 6.35, 8.67];
+  const ini = [3.2]; for (let k = 1; k < DUR.length; k++) ini.push(+(ini[k - 1] + DUR[k - 1] + 0.55).toFixed(2));
+  const CENAS = [['c0', 0], ...ini.map((t, k) => ['c' + (k + 1), t - 0.15])];
+  window.DURACAO = Math.ceil(ini[ini.length - 1] + DUR[DUR.length - 1] + 2.5);
+  window.CAPA = ini[2] + 4.2;
+  window.MUSICA = 'musica-empolgante';
+  window.VOL_MUSICA = 0.5;
+  window.DUCK = true;
+  // efeitos tonais (nada de "sopro"): [atraso em s, som, volume]
+  const efeitos = {
+    0: [[0, 'pop', .5], [3.0, 'impacto', .45]],
+    1: [[.9, 'erro', .45], [2.4, 'erro', .45], [4.1, 'erro', .45], [5.4, 'impacto', .45]],
+    2: [[.4, 'brilho', .6], [1.5, 'fx-ding', .5], [4.2, 'pop', .6], [4.9, 'pop', .6], [5.6, 'fx-ding', .7]],
+    3: [[.5, 'camera', .5], [2.0, 'brilho', .6], [3.4, 'sino', .8], [5.6, 'pop', .6], [6.4, 'pop', .6], [7.2, 'pop', .6]],
+    4: [[.8, 'pop', .6], [2.3, 'pop', .6], [3.8, 'pop', .6], [5.6, 'fx-ding', .7]],
+    5: [[.8, 'impacto', .5], [1.5, 'pop', .6], [3.0, 'sino', .7]],
+    6: [[.8, 'pop', .5], [1.3, 'pop', .5], [1.8, 'pop', .5], [2.3, 'grafico', .7], [3.4, 'pop', .6], [4.6, 'pop', .6], [5.5, 'pop', .6], [6.5, 'sino', .9]],
+    7: [[1.4, 'pop', .6], [2.3, 'pop', .6], [3.4, 'erro', .5]],
+    8: [[.6, 'brilho', .6], [1.5, 'sino', .8], [3.0, 'pop', .6]],
+    9: [[.9, 'pop', .6], [2.1, 'fx-glitch', .6], [3.4, 'fx-glitch', .6], [4.6, 'fx-ding', .7]],
+    10: [[0, 'impacto', .55], [.3, 'sino', .6], [2.6, 'pop', .6]],
+  };
+  window.SONS = [{ t: 0.2, som: 'impacto', vol: .5 }, { t: 1.0, som: 'brilho', vol: .5 }, { t: 1.8, som: 'sino', vol: .4 }];
+  ini.forEach((t, k) => { window.SONS.push({ t, fala: F[k] }); window.SONS.push({ t: Math.max(0, t - .15), som: 'toque', vol: .7 }); (efeitos[k + 1] || efeitos[k] && [] || []).forEach(([d, som, vol]) => window.SONS.push({ t: t + d, som, vol: vol ?? 1 })); });
+  window.SONS.push(...(efeitos[0] || []).map(([d, som, vol]) => ({ t: d, som, vol })));
+
+  const cv = document.getElementById('part'), g = cv.getContext('2d');
+  const P = Array.from({ length: 110 }, () => ({ x: Math.random() * 1080, y: Math.random() * 1920, r: .8 + Math.random() * 2.6, v: .2 + Math.random() * .9, a: .15 + Math.random() * .5 }));
+  const gr = document.getElementById('grao'), gg = gr.getContext('2d'), ruido = gg.createImageData(480, 854);
+  (function quadro() {
+    g.clearRect(0, 0, 1080, 1920);
+    for (const p of P) { p.y -= p.v; if (p.y < -10) { p.y = 1930; p.x = Math.random() * 1080; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = `rgba(160,200,255,${p.a})`; g.fill(); }
+    for (let i = 0; i < ruido.data.length; i += 4) { const v = Math.random() * 255; ruido.data[i] = ruido.data[i + 1] = ruido.data[i + 2] = v; ruido.data[i + 3] = 255; }
+    gg.putImageData(ruido, 0, 0); requestAnimationFrame(quadro);
+  })();
+  const $ = id => document.getElementById(id);
+  const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  const luz = () => { const l = $('luz'); l.classList.remove('passa'); void l.offsetWidth; l.classList.add('passa'); };
+  const on = (id, c = 'on') => $(id).classList.add(c);
+  const dias = (t) => { for (let i = 0; i < 7; i++) { const d = $('dia' + i); d.classList.toggle('t', t.includes(i)); d.querySelector('small').textContent = t.includes(i) ? 'trabalha' : 'folga'; } };
+  function troca(txt, sub) { const e = $('esc9'); e.classList.remove('troca'); void e.offsetWidth; e.textContent = txt; e.classList.add('on', 'troca'); const s = $('esc9s'); s.classList.remove('on'); void s.offsetWidth; s.textContent = sub; s.classList.add('on'); }
+
+  // Ações de cada cena (ms depois que a cena entra). Alinhadas às palavras da fala.
+  const ACOES = {
+    c1: [[900, () => on('f1')], [2400, () => on('f2')], [4000, () => on('f3')], [5300, () => { on('al1'); flash(); }]],
+    c2: [[1700, () => on('ok2')], [4200, () => on('p2a')], [4900, () => on('p2b')], [5600, () => { on('p2c'); flash(); }]],
+    c3: [[600, () => on('mira3')], [1700, () => { on('scan3'); on('malha3'); }], [3400, () => { on('reg3'); flash(); }], [5500, () => on('n3a')], [6300, () => on('n3b')], [7100, () => on('n3c')]],
+    c4: [[700, () => on('d4a')], [2300, () => { $('d4a').classList.remove('luz'); on('d4b'); }], [3800, () => on('d4c')], [5400, () => { ['d4a', 'd4b', 'd4c'].forEach(i => $(i).classList.add('luz')); on('v4'); flash(); }]],
+    c5: [[900, () => on('cerca5')], [1500, () => on('pino5')], [2200, () => { on('pul5'); }], [3000, () => on('loc5')]],
+    c6: [[600, () => on('r1')], [1000, () => on('r2')], [1400, () => on('r3')], [1800, () => on('r4')], [2200, () => on('t6a')], [3400, () => on('t6b')], [4600, () => on('t6c')], [5400, () => on('t6d')], [6400, () => { on('car6'); flash(); }]],
+    c7: [[1500, () => on('pe1')], [2000, () => on('pe2')], [3200, () => on('pe3')], [4300, () => on('pe4')]],
+    c8: [[1500, () => on('sl8')], [3200, () => on('rod8')]],
+    c9: [[400, () => dias([0, 1, 2, 3, 4])], [900, () => troca('5 × 2', 'cinco dias de trabalho, dois de folga')], [3300, () => { dias([0, 1, 2, 3, 4, 5]); troca('6 × 1', 'seis de trabalho, um de folga'); }], [4400, () => { dias([0, 2, 4, 6]); troca('12 × 36', 'doze horas de trabalho, trinta e seis de descanso'); }], [5400, () => { on('ac9'); flash(); }]],
+    c10: [],
+  };
+
+  window.comecar = () => {
+    const t0 = performance.now();
+    (function barra() { const k = Math.min(1, (performance.now() - t0) / (window.DURACAO * 1000)); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
+    CENAS.forEach(([id, t], k) => setTimeout(() => {
+      const anterior = k ? $(CENAS[k - 1][0]) : null;
+      if (anterior) { anterior.classList.add('saindo'); setTimeout(() => anterior.classList.remove('ativa', 'saindo'), 560); }
+      $(id).classList.add('ativa');
+      if (k > 0) { flash(); luz(); }
+      $('marca').classList.toggle('on', k > 1 && id !== 'c10');
+      (ACOES[id] || []).forEach(([ms, fn]) => setTimeout(fn, ms));
+    }, t * 1000));
+  };
+</script>
+</body>
+</html>
