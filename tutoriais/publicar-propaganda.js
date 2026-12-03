@@ -22,6 +22,7 @@ const PROPAGANDAS = {
   'promo-ponto-status': { titulo: 'Propaganda do Sistema de Ponto (status, 1 min 23 s)', palavras: ['propaganda ponto', 'propaganda do ponto', 'sistema de ponto', 'relógio de ponto', 'ponto eletrônico', 'reconhecimento facial'] },
   'promo-liberado-status': { titulo: 'Propaganda: o que está liberado (fiscal, orçamentos e financeiro) (status, 1 min 34 s)', palavras: ['propaganda liberado', 'o que está liberado', 'plano fiscal', 'fiscalzinho', 'nota fiscal', 'orçamento e financeiro'] },
   'tv-consultoria': { titulo: 'Vídeo de TV para consultoria (1920x1080, 1 min 50 s)', palavras: ['tv', 'consultoria', 'vídeo da tv', 'apresentação consultoria', 'ferramentas do sistema'] },
+  'tv-status': { titulo: 'Ferramentas do sistema para consultoria (status, em pé, 1 min 2 s)', palavras: ['tv status', 'consultoria status', 'ferramentas do sistema', 'os por voz'] },
   'promo-status': { titulo: 'Propaganda do THGestor (status, 1 min)', palavras: ['propaganda', 'propaganda do sistema', 'apresentação', 'thgestor'] },
 };
 
