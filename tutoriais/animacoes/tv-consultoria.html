@@ -105,9 +105,9 @@
   .barras2 .b{display:flex;align-items:center;gap:18px;font:800 30px/1 "Inter"}.barras2 .b span{flex:0 0 150px}
   .barras2 .b div{height:38px;border-radius:12px;width:0;transition:width 1.6s cubic-bezier(.2,.9,.3,1)}
   /* Cena 10: diagnóstico */
-  .dicas{position:absolute;left:90px;top:410px;width:880px;display:flex;flex-direction:column;gap:22px}
-  .dica{display:flex;align-items:center;gap:26px;padding:26px 36px;border-radius:30px;font:900 44px/1.1 "Inter";background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.22);opacity:0;transform:translateX(-120px)}
-  .dica span{font-size:60px}.dica small{display:block;font:600 27px/1.2 "Inter";color:#bfdbfe;margin-top:6px}
+  .dicas{position:absolute;left:90px;top:460px;width:880px;display:flex;flex-direction:column;gap:14px}
+  .dica{display:flex;align-items:center;gap:24px;padding:14px 30px;border-radius:28px;font:900 38px/1.1 "Inter";background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.22);opacity:0;transform:translateX(-120px)}
+  .dica span{font-size:50px}.dica small{display:block;font:600 24px/1.2 "Inter";color:#bfdbfe;margin-top:4px}
   .dica.on{animation:entraE .55s cubic-bezier(.2,1.3,.4,1) forwards}@keyframes entraE{to{opacity:1;transform:none}}
   .colagem{position:absolute;left:1010px;top:200px;width:850px;height:700px}
   .colagem .mini{position:absolute;width:640px;height:360px;border-radius:24px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.25);opacity:0}
@@ -125,7 +125,7 @@
 <section class="cena" id="c1">
   <div class="esq"><div class="tag"><i></i>Painel</div><h2>Tudo numa<br><em class="c">tela só.</em></h2>
     <div class="chips"><span class="cp a" id="c1a">📈 Vendas</span><span class="cp o" id="c1b">🎯 Meta do mês</span><span class="cp v" id="c1c">✅ O que fazer hoje</span></div></div>
-  <div class="tela"><img class="im on" src="../.limpo/tv-thiago/passo-1.png"></div>
+  <div class="tela"><img class="im on" src="../.limpo/promo/painel.png"></div>
 </section>
 
 <!-- 2: financeiro -->
@@ -133,7 +133,7 @@
   <div class="esq"><div class="tag v"><i></i>Financeiro</div><h2>O dinheiro <em class="g">sem achismo.</em></h2>
     <div class="grafico" id="g2"><svg viewBox="0 0 620 170" preserveAspectRatio="none"><path class="l" stroke="#4ade80" d="M0 130 C60 110 90 60 150 80 S250 30 310 50 S430 100 490 40 S580 20 620 10"/><path class="l l2" stroke="#f87171" d="M0 150 C70 140 100 120 160 118 S260 90 320 100 S440 120 500 90 S590 80 620 70"/></svg>
       <div class="leg"><span><b style="background:#4ade80"></b>Entrou</span><span><b style="background:#f87171"></b>Saiu</span></div></div></div>
-  <div class="tela"><img class="im on" id="i2a" src="../.limpo/promo-liberado/fluxo.png"><img class="im" id="i2b" src="../.limpo/tv-thiago/passo-2.png"></div>
+  <div class="tela"><img class="im on" id="i2a" src="../.limpo/promo-liberado/fluxo.png"><img class="im" id="i2b" src="../.limpo/tv-thiago-dre/passo-1.png"></div>
   <div class="chips" style="position:absolute;left:90px;top:790px;width:700px"><span class="cp a" id="c2a">📊 Fluxo de caixa</span><span class="cp o" id="c2b">📈 DRE</span></div>
 </section>
 
@@ -143,6 +143,15 @@
     <div class="mic" id="mic3"><div class="bola">🎙️</div><div class="barras" id="bar3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="digita" id="dig3"><span id="txt3"></span><u></u></div></div>
   <div class="tela"><img class="im on" id="i3a" src="../.limpo/tv-demo/passo-1.png"><img class="im" id="i3b" src="../.limpo/tv-demo/passo-2.png"><img class="im" id="i3c" src="../.limpo/tv-demo/passo-3.png"></div>
+</section>
+
+<!-- 4: OS por voz -->
+<section class="cena" id="c4">
+  <div class="esq"><div class="tag"><i></i>OS por voz</div><h2>Falou, <em class="c">abriu.</em></h2>
+    <div class="mic" id="mic4"><div class="bola">🎙️</div><div class="barras" id="bar4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="digita" id="dig4" style="font-size:36px;min-height:170px"><span id="txt4"></span><u style="height:36px"></u></div>
+    <div class="chips" style="margin-top:30px"><span class="cp a" id="c4a">👤 Cliente</span><span class="cp p" id="c4b">💻 Equipamento</span><span class="cp o" id="c4c">🛠️ Defeito</span></div></div>
+  <div class="tela"><img class="im on" id="i4a" style="--op:50% 0%" src="../.limpo/tv-os/passo-1.png"><img class="im" id="i4b" style="--op:50% 0%" src="../.limpo/tv-os/passo-2.png"><img class="im" id="i4c" style="--op:50% 0%" src="../.limpo/tv-os/passo-3.png"><div class="alvo" id="a4"></div></div>
 </section>
 
 <!-- 5: tributação -->
@@ -190,8 +199,8 @@
     <div class="dica" id="d5"><span>🧭</span><div>O que fazer a seguir<small>com as dicas da análise</small></div></div>
   </div>
   <div class="colagem">
-    <div class="mini" id="m10a" style="left:210px;top:0"><img src="../.limpo/tv-thiago/passo-2.png"></div>
-    <div class="mini" id="m10b" style="left:0;top:170px"><img src="../.limpo/tv-whats/passo-4.png"></div>
+    <div class="mini" id="m10a" style="left:210px;top:0"><img src="../.limpo/tv-thiago-dre/passo-1.png"></div>
+    <div class="mini" id="m10b" style="left:0;top:170px"><img src="../.limpo/tv-extra-demo/passo-2.png"></div>
     <div class="mini" id="m10c" style="left:210px;top:340px"><img src="../.limpo/promo-liberado/fluxo.png"></div>
   </div>
 </section>
@@ -204,11 +213,11 @@
 <div id="rodape">Thiago Informática · Sistema de Gestão · imagens com dados fictícios</div>
 <div id="progresso"></div>
 <script>
-  const F = {"abertura": "Pessoal, eu queria mostrar pra vocês algumas ferramentas do sistema da Thiago Informática. De um jeito bem bonito, e funcionando de verdade.", "painel": "Aqui é o painel da empresa: vendas, meta do mês e o que fazer hoje, tudo numa tela só.", "financeiro": "No financeiro, o fluxo de caixa mostra o dinheiro que entrou e saiu de verdade. E o DRE mostra o lucro do mês, sem achismo.", "lancar": "Pra lançar uma conta, você nem precisa digitar: é só falar. Pagar a água amanhã, cento e oitenta reais, e o sistema monta o lançamento. Confirmou, tá lançado.", "tributacao": "Na parte fiscal, cadastrou o produto, o sistema sugere o NCM, o CEST e o CFOP sozinho. Você só confere.", "foto": "Quer cadastrar produto? Tira a foto, e o sistema preenche o cadastro. E a compra sem nota entra por foto ou PDF do pedido.", "whatsapp": "O WhatsApp trabalha por você: cobra com Pix, agradece depois da compra, pede avaliação, chama quem sumiu e dá parabéns no aniversário.", "compensa": "E responde a pergunta de todo dono: esse técnico compensa? Esse vendedor compensa? O sistema soma o custo de cada um, compara com o lucro que ele gerou, e a IA ajuda a explicar o que fazer.", "folha": "A folha também é automática: salário, vale, comissão, décimo terceiro e férias viram contas a pagar e entram no DRE, com recibo pro funcionário.", "consultoria": "Pra consultoria, isso é ouro: os relatórios mostram onde está o lucro, onde o dinheiro vaza, quem deve e o que fazer a seguir. É diagnóstico pronto, com dicas.", "fecho": "Thiago Informática. O sistema que trabalha com você. Chama a gente, e vamos conversar."};
-  const DUR = {"abertura": 8.12, "painel": 5.88, "financeiro": 8.83, "lancar": 10.45, "tributacao": 8.36, "foto": 8.12, "whatsapp": 8.83, "compensa": 12.43, "folha": 10.03, "consultoria": 10.53, "fecho": 5.56};
+  const F = {"abertura": "Pessoal, eu queria mostrar pra vocês algumas ferramentas do sistema da Thiago Informática. De um jeito bem bonito, e funcionando de verdade.", "painel": "Aqui é o painel da empresa: vendas, meta do mês e o que fazer hoje, tudo numa tela só.", "financeiro": "No financeiro, o fluxo de caixa mostra o dinheiro que entrou e saiu de verdade. E o DRE mostra o lucro do mês, sem achismo.", "lancar": "Pra lançar uma conta, você nem precisa digitar: é só falar. Pagar a água amanhã, cento e oitenta reais, e o sistema monta o lançamento. Confirmou, tá lançado.", "os": "E a ordem de serviço também é por voz: você fala o cliente, o equipamento e o defeito, e a IA preenche a OS sozinha.", "tributacao": "Na parte fiscal, cadastrou o produto, o sistema sugere o NCM, o CEST e o CFOP sozinho. Você só confere.", "foto": "Quer cadastrar produto? Tira a foto, e o sistema preenche o cadastro. E a compra sem nota entra por foto ou PDF do pedido.", "whatsapp": "O WhatsApp trabalha por você: cobra com Pix, agradece depois da compra, pede avaliação, chama quem sumiu e dá parabéns no aniversário.", "compensa": "E responde a pergunta de todo dono: esse técnico compensa? Esse vendedor compensa? O sistema soma o custo de cada um, compara com o lucro que ele gerou, e a IA ajuda a explicar o que fazer.", "folha": "A folha também é automática: salário, vale, comissão, décimo terceiro e férias viram contas a pagar e entram no DRE, com recibo pro funcionário.", "consultoria": "Pra consultoria, isso é ouro: os relatórios mostram onde está o lucro, onde o dinheiro vaza, quem deve e o que fazer a seguir. É diagnóstico pronto, com dicas.", "fecho": "Thiago Informática. O sistema que trabalha com você. Chama a gente, e vamos conversar."};
+  const DUR = {"abertura": 8.12, "painel": 5.88, "financeiro": 8.83, "lancar": 10.45, "os": 7.97, "tributacao": 8.36, "foto": 8.12, "whatsapp": 8.83, "compensa": 12.43, "folha": 10.03, "consultoria": 10.53, "fecho": 5.56};
   // Ordem das cenas (as que ainda não estão prontas, como OS por voz e cadastro por foto, entram aqui quando forem gravadas)
-  const ORDEM = [['abertura', 'c0'], ['painel', 'c1'], ['financeiro', 'c2'], ['lancar', 'c3'], ['tributacao', 'c5'], ['whatsapp', 'c7'], ['compensa', 'c8'], ['folha', 'c9'], ['consultoria', 'c10'], ['fecho', 'c11']];
-  const LOGO = { c0: 'P0', c1: 'TL', c2: 'TR', c3: 'BL', c4: 'TR', c5: 'BR', c6: 'TL', c7: 'TR', c8: 'BL', c9: 'TR', c10: 'BR', c11: 'P0' };
+  const ORDEM = [['abertura', 'c0'], ['painel', 'c1'], ['financeiro', 'c2'], ['lancar', 'c3'], ['os', 'c4'], ['tributacao', 'c5'], ['whatsapp', 'c7'], ['compensa', 'c8'], ['folha', 'c9'], ['consultoria', 'c10'], ['fecho', 'c11']];
+  const LOGO = { c0: 'P0', c1: 'TL', c2: 'TR', c3: 'BL', c4: 'TR', c5: 'BR', c6: 'TL', c7: 'TR', c8: 'BR', c9: 'TR', c10: 'TR', c11: 'P0' };
   const FALA_EM = 2.4;                       // a voz começa com a logo já na tela
   const ini = []; let t = FALA_EM;
   ORDEM.forEach(([k], i) => { ini.push(+t.toFixed(2)); t += DUR[k] + (i === 0 ? 0.9 : 0.6); });
@@ -224,6 +233,7 @@
     painel: [[1.9, 'pop', .6], [3.0, 'pop', .6], [4.0, 'pop', .6], [5.0, 'sino', .6]],
     financeiro: [[1.0, 'grafico', .7], [2.4, 'pop', .6], [5.6, 'brilho', .5], [6.5, 'pop', .6], [8.0, 'fx-ding', .6]],
     lancar: [[3.0, 'pop', .6], [7.1, 'zap', .6], [8.9, 'clique', .7], [9.4, 'sino', .8]],
+    os: [[1.2, 'pop', .6], [2.8, 'zap', .5], [5.9, 'sino', .8], [6.3, 'pop', .6], [6.9, 'pop', .6], [7.5, 'fx-ding', .7]],
     tributacao: [[1.2, 'brilho', .5], [4.2, 'pop', .6], [5.0, 'pop', .6], [5.7, 'pop', .6], [7.0, 'fx-ding', .7]],
     whatsapp: [[2.8, 'zap', .7], [4.0, 'zap', .7], [5.4, 'zap', .7], [6.5, 'zap', .7], [7.6, 'zap', .7]],
     compensa: [[4.4, 'sino', .7], [5.0, 'erro', .3], [6.8, 'brilho', .5], [8.8, 'grafico', .6], [10.8, 'fx-ding', .7]],
@@ -259,6 +269,7 @@
     c1: [[1900, () => on('c1a')], [3000, () => on('c1b')], [4000, () => on('c1c')]],
     c2: [[900, () => on('g2')], [2400, () => on('c2a')], [5600, () => troca('i2a', 'i2b')], [6500, () => on('c2b')]],
     c3: [[3000, () => { on('mic3'); $('mic3').classList.add('fala'); ondas('bar3', 4000); }], [4000, () => { on('dig3'); digitar('txt3', 'Pagar a conta de água amanhã, 180 reais', 2800); }], [7000, () => $('mic3').classList.remove('fala')], [7100, () => troca('i3a', 'i3b')], [8700, () => { troca('i3b', 'i3c'); flash(); }]],
+    c4: [[1200, () => on('mic4')], [1600, () => { $('mic4').classList.add('fala'); ondas('bar4', 4400); troca('i4a', 'i4b'); }], [2800, () => { on('dig4'); digitar('txt4', 'Faz uma OS pra Joana Exemplo. Notebook Dell Inspiron que não liga. O cliente deixou o carregador.', 2800); }], [5800, () => { $('mic4').classList.remove('fala'); troca('i4b', 'i4c'); flash(); }], [6200, () => { alvo('a4', 20.5, 36.5, 27.5, 9); on('c4a'); }], [6900, () => { alvo('a4', 22.5, 76, 36.5, 8); on('c4b'); }], [7500, () => { alvo('a4', 22.5, 82.5, 72, 10); on('c4c'); }]],
     c5: [[4200, () => on('c5a')], [5000, () => on('c5b')], [5700, () => on('c5c')], [7000, () => { on('c5d'); flash(); }]],
     c7: [[2800, () => on('b1')], [4000, () => on('b2')], [5400, () => { on('b3'); troca('i7a', 'i7b'); }], [6500, () => { on('b4'); troca('i7b', 'i7c'); }], [7600, () => on('b5')]],
     c8: [[4400, () => on('k8a')], [5000, () => on('k8b')], [6800, () => troca('i8a', 'i8b')], [8600, () => { on('br8'); document.querySelectorAll('#br8 .b div').forEach(d => d.style.width = d.dataset.w + 'px'); }]],
