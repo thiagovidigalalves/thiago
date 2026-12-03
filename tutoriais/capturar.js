@@ -22,7 +22,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const RAIZ = path.resolve(__dirname, '..');
-const PASTA_ROTEIROS = path.join(__dirname, 'roteiros');
+const PASTA_ROTEIROS = process.env.TUTORIAL_ROTEIROS ? path.resolve(process.env.TUTORIAL_ROTEIROS) : path.join(__dirname, 'roteiros'); // TUTORIAL_ROTEIROS: pasta à parte (roteiros só de propaganda, que não entram na Central)
 // TUTORIAL_SAIDA: captura numa pasta separada (usado pelo conferir.js para comparar antes de trocar).
 const PASTA_IMG = process.env.TUTORIAL_SAIDA ? path.resolve(process.env.TUTORIAL_SAIDA) : path.join(RAIZ, 'ajuda', 'img');
 const SESSAO = path.join(__dirname, '.sessao.json');

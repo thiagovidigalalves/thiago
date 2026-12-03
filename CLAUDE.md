@@ -52,6 +52,12 @@ do sistema THGestor, para a Central de Ajuda dos clientes.
   NÃO é tela do THGestor. Só afirmar o que está no modelo de proposta (`base44/shared/propostaProduto.js`). A frase "Conforme a Portaria
   MTP 671/2021" e a "escala 5x2/qualquer escala" dependem do equipamento/software vendido: o dono confirma antes de postar; se mudar a
   fala, o `falar` só gera de novo a frase alterada.
+- PROPAGANDA "O QUE ESTÁ LIBERADO" (pedido do dono, 03/12/2026): `promo-liberado-status` (animação `tutoriais/animacoes/promo-liberado-status.html`, falas em
+  `promo-liberado-falas.json`). Prints: `node tutoriais/capturar.js promo-demo promo-fiscal-thiago-b` com `TUTORIAL_ROTEIROS=tutoriais/promo-roteiros`
+  `TUTORIAL_SAIDA=tutoriais/.limpo` (roteiros de propaganda ficam FORA de `roteiros/` para não entrar na Central). Thiago Informática só LEITURA
+  (nunca venda/nota); a Demonstração faz a venda de R$ 80. Nomes de empresa real NÃO são trocados em tudo (ex.: lista de vendas, contas a pagar com
+  funcionários): usar só recortes sem nome. Cliente do plano "fiscalzinho" (segmento fiscal) NÃO vê orçamentos, financeiro nem relatórios (ModuleGuard
+  bloqueia): para vender esse pacote, a empresa não pode estar no segmento "Somente fiscal".
 - Vídeos ligados ao Thiaguinho (manda os vídeos para clientes/grupos) e ao TH Atende: publicar sempre com `publicar-video.js`.
 
 ## REGRA PERMANENTE: o sistema mudou → conferir os tutoriais (pedido do dono)

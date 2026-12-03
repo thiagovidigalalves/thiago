@@ -20,6 +20,7 @@ const PROPAGANDAS = {
   'promo-autoescola-status': { titulo: 'Propaganda do TH Autoescola (status, 1 min 24 s)', palavras: ['propaganda autoescola', 'th autoescola', 'autoescola', 'propaganda da autoescola'] },
   'promo-adapta-status': { titulo: 'Propaganda: o sistema se adapta à sua empresa (status, 1 min)', palavras: ['propaganda', 'sistema se adapta', 'sob medida', 'suporte', 'propaganda suporte'] },
   'promo-ponto-status': { titulo: 'Propaganda do Sistema de Ponto (status, 1 min 23 s)', palavras: ['propaganda ponto', 'propaganda do ponto', 'sistema de ponto', 'relógio de ponto', 'ponto eletrônico', 'reconhecimento facial'] },
+  'promo-liberado-status': { titulo: 'Propaganda: o que está liberado (fiscal, orçamentos e financeiro) (status, 1 min 34 s)', palavras: ['propaganda liberado', 'o que está liberado', 'plano fiscal', 'fiscalzinho', 'nota fiscal', 'orçamento e financeiro'] },
   'promo-status': { titulo: 'Propaganda do THGestor (status, 1 min)', palavras: ['propaganda', 'propaganda do sistema', 'apresentação', 'thgestor'] },
 };
 

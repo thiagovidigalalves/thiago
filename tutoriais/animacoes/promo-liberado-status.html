@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Thiago Informática · Propaganda "o que está liberado" (status)</title>
+<meta name="tamanho" content="1080x1920">
+<!-- Propaganda em pé (1080x1920, ~93 s) para o status/WhatsApp, na voz do Thiago (pedido do dono, 03/12/2026): o que vai ser liberado para um cliente
+     novo (fiscal: NFC-e e NF-e, orçamentos, financeiro e relatórios) + "tem muitos outros módulos". Telas reais (.limpo/promo-liberado), dados fictícios.
+     Falas em promo-liberado-falas.json, durações em promo-liberado-dur.json. Gravar: node tutoriais/animar.js promo-liberado-status -->
+<style>
+  :root{--azul-0:#020823;--azul-1:#04103a;--azul-2:#0c2a7a;--azul-3:#1f56c8;--ciano:#38bdf8;--vermelho:#ef4444;--verde:#22c55e;--ouro:#fbbf24;--roxo:#8b5cf6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--azul-0);font-family:"Inter",system-ui,sans-serif;color:#fff}
+  #fundo{position:fixed;inset:0;background:radial-gradient(1200px 1400px at 40% 30%,#123a9c 0%,#071a55 45%,var(--azul-0) 100%)}
+  #part{position:fixed;inset:0}
+  .cena{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .cena.ativa{opacity:1}
+  .cena.saindo{animation:sai .55s cubic-bezier(.6,0,.9,.4) forwards}
+  @keyframes sai{to{opacity:0;transform:scale(1.18);filter:blur(14px)}}
+  .cam{position:absolute;inset:0;transform-origin:50% 45%}
+  .ativa .cam{animation:foco 1s cubic-bezier(.2,.8,.2,1) both, dolly 9s 1s linear both}
+  @keyframes foco{from{filter:blur(18px) brightness(1.4);transform:scale(1.2)}to{filter:none;transform:scale(1.02)}}
+  @keyframes dolly{from{transform:scale(1.02)}to{transform:scale(1.07)}}
+  @keyframes sobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+  @keyframes glitch{0%{opacity:0;transform:scale(1.3);filter:blur(20px)}30%{opacity:1;transform:translateX(-12px);text-shadow:6px 0 var(--vermelho),-6px 0 var(--ciano)}45%{transform:translateX(10px)}60%{transform:none;text-shadow:3px 0 var(--vermelho),-3px 0 var(--ciano)}100%{opacity:1;transform:none;filter:none;text-shadow:0 10px 40px rgba(0,0,0,.5)}}
+  @keyframes pisca{50%{opacity:.25}}
+  /* Overlays de cinema */
+  #vinheta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);z-index:50}
+  #grao{position:fixed;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:51;opacity:.07;mix-blend-mode:overlay}
+  #luz{position:fixed;inset:-20%;pointer-events:none;z-index:49;background:linear-gradient(100deg,transparent 35%,rgba(120,180,255,.18) 45%,rgba(255,220,160,.14) 50%,transparent 60%);transform:translateX(-100%)}
+  #luz.passa{animation:luz 1.6s ease-in-out}
+  @keyframes luz{to{transform:translateX(100%)}}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:60;pointer-events:none}
+  #flash.on{animation:flash .45s ease-out}
+  @keyframes flash{0%{opacity:.8}100%{opacity:0}}
+  #marca{position:fixed;left:44px;top:46px;z-index:56;display:flex;align-items:center;gap:16px;opacity:0;transition:opacity .6s}
+  #marca img{height:64px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.55))}
+  #marca span{font:700 21px/1.2 "Inter";opacity:.9;border-left:2px solid rgba(255,255,255,.3);padding-left:16px}
+  #marca.on{opacity:1}
+  #progresso{position:fixed;left:0;bottom:0;height:6px;width:0;background:linear-gradient(90deg,var(--azul-3),var(--ciano),var(--ouro));z-index:57}
+  /* Títulos */
+  .so{opacity:0}
+  .tag{display:inline-flex;align-items:center;gap:12px;font:800 26px/1 "Inter";letter-spacing:.14em;text-transform:uppercase;color:var(--ciano);background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.45);padding:12px 22px;border-radius:999px}
+  .tag i{width:12px;height:12px;border-radius:50%;background:var(--ciano);box-shadow:0 0 14px var(--ciano)}
+  .tag.verm{color:#fca5a5;background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.55)}.tag.verm i{background:var(--vermelho);box-shadow:0 0 14px var(--vermelho)}
+  .tag.verde{color:#86efac;background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.55)}.tag.verde i{background:var(--verde);box-shadow:0 0 14px var(--verde)}
+  h2{font:900 84px/1.04 "Inter";letter-spacing:-.02em;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+  h2 em{font-style:normal;background:linear-gradient(90deg,var(--ouro),#fff3c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2 em.v{background:linear-gradient(90deg,#f87171,#fecaca);-webkit-background-clip:text;background-clip:text}
+  h2 em.c{background:linear-gradient(90deg,#38bdf8,#e0f2fe);-webkit-background-clip:text;background-clip:text}
+  .titulo{position:absolute;left:80px;right:80px;top:170px;z-index:10}
+  .titulo>*{opacity:0}
+  .ativa .titulo>*{animation:sobe .7s cubic-bezier(.2,1.2,.4,1) forwards}
+  .ativa .titulo>*:nth-child(2){animation-delay:.2s}
+  .titulo h2{margin-top:24px}
+  .vidro{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.22);border-radius:40px;backdrop-filter:blur(8px);box-shadow:0 40px 100px rgba(0,0,0,.45)}
+
+  /* Cena 0: logo */
+  #c0{background:#01040f}
+  #c0 .logo{position:absolute;left:140px;top:700px;width:800px;opacity:0;filter:drop-shadow(0 14px 40px rgba(0,0,0,.7))}
+  .ativa#c0 .logo{animation:logoEntra 1.6s .2s cubic-bezier(.2,1.2,.3,1) forwards}
+  @keyframes logoEntra{0%{opacity:0;transform:scale(2.2);filter:blur(30px) brightness(3)}60%{opacity:1;filter:blur(0) brightness(1.6) drop-shadow(0 0 60px rgba(56,189,248,.9))}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 14px 40px rgba(0,0,0,.7))}}
+  #c0 .anel{position:absolute;left:540px;top:900px;width:20px;height:20px;margin:-10px;border-radius:50%;border:4px solid var(--ciano);opacity:0}
+  .ativa#c0 .anel{animation:anel 1.6s .9s ease-out forwards}
+  @keyframes anel{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(90)}}
+  #c0 .apr{position:absolute;left:0;right:0;top:1190px;text-align:center;font:700 34px/1 "Inter";letter-spacing:.5em;text-transform:uppercase;color:#cbd5e1;opacity:0}
+  .ativa#c0 .apr{animation:sobe .8s 1.6s forwards}
+
+  /* Telas reais */
+  .tela{position:absolute;left:60px;right:60px;top:500px;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.25),0 0 80px rgba(56,189,248,.3);opacity:0}
+  .ativa .tela{animation:monitorEntra 1s cubic-bezier(.2,1,.3,1) forwards}
+  @keyframes monitorEntra{from{opacity:0;transform:translateY(140px) scale(.9)}to{opacity:1;transform:none}}
+  .zw{position:relative;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform 6s cubic-bezier(.4,0,.2,1)}
+  .zw img{display:block;width:100%}
+  .tela.zoom .zw{transform:scale(var(--z,1.18))}
+  .alvo{position:absolute;border:6px solid var(--ouro);border-radius:16px;box-shadow:0 0 0 4000px rgba(2,8,35,.45),0 0 40px rgba(251,191,36,.95);opacity:0;pointer-events:none;transition:all .5s cubic-bezier(.3,1.2,.4,1)}
+  .alvo.on{opacity:1}
+  .tela.b{opacity:0}.ativa .tela.b{animation:none}.tela.b.on{animation:monitorEntra .7s cubic-bezier(.2,1,.3,1) forwards}
+  .lista{position:absolute;left:70px;right:70px;display:flex;flex-direction:column;gap:22px}
+  .pil{display:flex;align-items:center;gap:26px;padding:26px 34px;border-radius:30px;font:900 46px/1.1 "Inter";opacity:0;transform:translateX(-80px);background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25)}
+  .pil small{display:block;font:600 28px/1.2 "Inter";color:#bfdbfe;margin-top:6px}
+  .pil .n{flex:0 0 76px;height:76px;border-radius:20px;display:grid;place-items:center;font:900 46px/1 "Inter";background:#2563eb}
+  .pil .n.v{background:#16a34a}.pil .n.r{background:#7c3aed}.pil .n.o{background:#f59e0b;color:#1c1917}
+  .pil.on{animation:entra2 .5s cubic-bezier(.2,1.3,.4,1) forwards}
+  @keyframes entra2{to{opacity:1;transform:none}}
+  .pil.luz{box-shadow:0 0 0 4px var(--ouro),0 0 50px rgba(251,191,36,.55);background:rgba(251,191,36,.14)}
+  .fila{position:absolute;left:60px;right:60px;display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+  .cp{padding:24px 38px;border-radius:999px;font:900 40px/1 "Inter";background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);opacity:0;transform:scale(.5)}
+  .cp.on{animation:pop .5s cubic-bezier(.2,1.7,.4,1) forwards}
+  .cp.v{background:linear-gradient(90deg,#16a34a,#22c55e);border-color:transparent}.cp.a{background:linear-gradient(90deg,#2563eb,#38bdf8);border-color:transparent}.cp.o{background:linear-gradient(90deg,#f59e0b,#fbbf24);border-color:transparent;color:#1c1917}
+  .nota{position:absolute;left:80px;right:80px;text-align:center;font:900 68px/1.15 "Inter";opacity:0}
+  .nota em{font-style:normal;color:var(--ouro)}
+  .nota.on{animation:sobe .6s forwards}
+  /* Cena 1: o que está liberado */
+  #c1 .check{position:absolute;left:70px;right:70px;top:560px;display:flex;flex-direction:column;gap:26px}
+  #c1 .it{display:flex;align-items:center;gap:30px;padding:32px 40px;border-radius:34px;font:900 52px/1.1 "Inter";opacity:0;transform:translateX(120px)}
+  #c1 .it i{flex:0 0 84px;height:84px;border-radius:50%;background:#16a34a;display:grid;place-items:center;font:900 54px/1 "Inter";font-style:normal;box-shadow:0 10px 30px rgba(34,197,94,.5)}
+  #c1 .it small{display:block;font:600 29px/1.2 "Inter";color:#bfdbfe;margin-top:6px}
+  #c1 .it.on{animation:entra2 .55s cubic-bezier(.2,1.3,.4,1) forwards}
+  .selo-lib{position:absolute;left:150px;right:150px;top:1640px;padding:30px;text-align:center;font:900 62px/1.1 "Inter";border:8px solid var(--verde);color:#4ade80;border-radius:26px;transform:rotate(-4deg) scale(2.4);opacity:0;background:rgba(2,8,35,.6);letter-spacing:.06em}
+  .selo-lib.on{animation:carimba .5s cubic-bezier(.2,1.2,.4,1) forwards}
+  @keyframes carimba{to{opacity:1;transform:rotate(-4deg) scale(1)}}
+  /* Cena 9: mais módulos */
+  #c9 .grade{position:absolute;left:60px;right:60px;top:560px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  #c9 .mod{padding:36px 28px;border-radius:34px;text-align:center;font:900 40px/1.15 "Inter";opacity:0;transform:scale(.4)}
+  #c9 .mod b{display:block;font-size:96px;line-height:1.1;margin-bottom:12px}
+  #c9 .mod.on{animation:pop .55s cubic-bezier(.2,1.7,.4,1) forwards}
+  #c9 .mais{grid-column:1/3;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:34px;padding:34px;text-align:center;font:900 54px/1.1 "Inter";opacity:0;transform:scale(.4)}
+  #c9 .mais.on{animation:pop .55s cubic-bezier(.2,1.7,.4,1) forwards}
+  /* Cena 10: final */
+  #c10 .cam{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;text-align:center;padding:0 70px}
+  #c10 .logo{width:780px;opacity:0;filter:drop-shadow(0 14px 40px rgba(0,0,0,.6))}
+  .ativa#c10 .logo{animation:pop 1s .1s cubic-bezier(.2,1.4,.4,1) forwards}
+  #c10 .frase{font:900 80px/1.1 "Inter";opacity:0}
+  #c10 .frase em{font-style:normal;color:var(--ouro)}
+  .ativa#c10 .frase{animation:sobe .7s .9s forwards}
+  #c10 .sub{font:700 42px/1.3 "Inter";color:#bfdbfe;opacity:0}
+  .ativa#c10 .sub{animation:sobe .7s 1.7s forwards}
+  #c10 .fone{display:flex;align-items:center;gap:26px;background:linear-gradient(90deg,#1d4ed8,#38bdf8);border-radius:999px;padding:22px 56px 22px 26px;box-shadow:0 20px 60px rgba(56,189,248,.45);opacity:0}
+  #c10 .fone i{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:56px;font-style:normal}
+  #c10 .fone b{font:900 66px/1 "Inter"}#c10 .fone small{display:block;font:700 26px/1 "Inter";margin-bottom:8px;opacity:.95}
+  .ativa#c10 .fone{animation:sobe .7s 2.5s cubic-bezier(.2,1.3,.4,1) forwards,pulsa2 1.6s 3.4s ease-out infinite}
+  @keyframes pulsa2{0%{box-shadow:0 0 0 0 rgba(56,189,248,.7)}100%{box-shadow:0 0 0 50px rgba(56,189,248,0)}}
+</style>
+</head>
+<body>
+<div id="fundo"></div><canvas id="part" width="1080" height="1920"></canvas>
+
+<section class="cena" id="c0">
+  <div class="anel"></div>
+  <img class="logo" src="logo.png" alt="Thiago Informática Sistemas">
+  <div class="apr">apresenta</div>
+</section>
+
+<!-- 1: o que está liberado -->
+<section class="cena" id="c1"><div class="cam">
+  <div class="titulo"><div class="tag verde"><i></i>Seu plano</div><h2>Liberado <em>pra você</em></h2></div>
+  <div class="check">
+    <div class="it vidro" id="k1"><i>✓</i><div>Notas fiscais<small>cupom fiscal (NFC-e) e nota fiscal (NF-e)</small></div></div>
+    <div class="it vidro" id="k2"><i>✓</i><div>Vendas no caixa<small>já com a emissão da nota</small></div></div>
+    <div class="it vidro" id="k3"><i>✓</i><div>Orçamentos<small>do pedido até a venda</small></div></div>
+    <div class="it vidro" id="k4"><i>✓</i><div>Financeiro<small>contas a pagar e a receber</small></div></div>
+    <div class="it vidro" id="k5"><i>✓</i><div>Relatórios<small>fluxo de caixa, DRE e vendas</small></div></div>
+  </div>
+  <div class="selo-lib" id="sl1">LIBERADO ✓</div>
+</div></section>
+
+<!-- 2: escolher o documento -->
+<section class="cena" id="c2"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Vendas com nota</div><h2>Escolheu, <em class="c">emitiu.</em></h2></div>
+  <div class="tela" id="t2" style="--ox:50%;--oy:45%;--z:1.12"><div class="zw"><img src="../.limpo/promo-liberado/documento.png"><div class="alvo" id="a2"></div></div></div>
+  <div class="lista" style="top:1190px">
+    <div class="pil" id="q1"><span class="n">1</span><div>Cupom fiscal<small>NFC-e, na hora</small></div></div>
+    <div class="pil" id="q2"><span class="n r">2</span><div>Nota fiscal<small>NF-e, na hora</small></div></div>
+    <div class="pil" id="q3"><span class="n v">3</span><div>Venda sem nota<small>quando não precisa emitir</small></div></div>
+  </div>
+</div></section>
+
+<!-- 3: emitir depois -->
+<section class="cena" id="c3"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Esqueceu?</div><h2>Emita <em class="c">depois.</em></h2></div>
+  <div class="tela" id="t3" style="--ox:60%;--oy:96%;--z:1.9"><div class="zw"><img src="../.limpo/promo-liberado/vendas.png"><div class="alvo" id="a3"></div></div></div>
+  <div class="fila" style="top:1120px"><span class="cp a" id="c3a">NFC-e</span><span class="cp o" id="c3b">NF-e</span></div>
+  <div class="nota" style="top:1330px" id="n3">Na linha da venda,<br>é só clicar e <em>emitir</em>.</div>
+</div></section>
+
+<!-- 4: notas emitidas -->
+<section class="cena" id="c4"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Notas emitidas</div><h2>Tudo <em class="c">organizado.</em></h2></div>
+  <div class="tela" id="t4" style="--ox:50%;--oy:40%;--z:1.06"><div class="zw"><img src="../.limpo/promo-liberado/notas.png"><div class="alvo" id="a4"></div></div></div>
+  <div class="fila" style="top:1240px"><span class="cp a" id="c4a">🔎 Consulta</span><span class="cp a" id="c4b">🖨️ Imprime</span><span class="cp a" id="c4c">📄 Baixa o XML</span><span class="cp v" id="c4d">📲 Manda pro cliente</span></div>
+  <div class="nota" style="top:1540px" id="n4">Deu erro? O sistema<br>mostra o que <em>corrigir</em>.</div>
+</div></section>
+
+<!-- 5: contador -->
+<section class="cena" id="c5"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Contador</div><h2>Seu contador <em class="c">agradece.</em></h2></div>
+  <div class="tela" id="t5" style="--ox:50%;--oy:60%;--z:1.06"><div class="zw"><img src="../.limpo/promo-liberado/xml.png"><div class="alvo" id="a5"></div></div></div>
+  <div class="fila" style="top:1190px"><span class="cp o" id="c5a">📦 Pacote do mês</span><span class="cp v" id="c5b">✓ Tudo pronto</span></div>
+  <div class="nota" style="top:1400px" id="n5">Sem você <em>correr atrás</em>.</div>
+</div></section>
+
+<!-- 6: orçamentos -->
+<section class="cena" id="c6"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Orçamentos</div><h2>Orçamento em <em class="c">segundos.</em></h2></div>
+  <div class="tela" id="t6" style="--ox:50%;--oy:60%;--z:1.05"><div class="zw"><img src="../.limpo/promo-liberado/orcamento.png"><div class="alvo" id="a6"></div></div></div>
+  <div class="fila" style="top:1180px"><span class="cp a" id="c6a">🖨️ A4 · PDF · 80mm</span><span class="cp v" id="c6b">💬 WhatsApp</span><span class="cp o" id="c6c">🛒 Vira venda no caixa</span></div>
+  <div class="nota" style="top:1500px" id="n6">Do orçamento <em>à venda</em>,<br>sem digitar de novo.</div>
+</div></section>
+
+<!-- 7: financeiro -->
+<section class="cena" id="c7"><div class="cam">
+  <div class="titulo"><div class="tag verde"><i></i>Financeiro</div><h2>Contas a pagar <em>e a receber.</em></h2></div>
+  <div class="tela" id="t7" style="--ox:50%;--oy:20%;--z:1.12"><div class="zw"><img src="../.limpo/promo-liberado/pagar.png"><div class="alvo" id="a7"></div></div></div>
+  <div class="tela b" id="t7b" style="--ox:50%;--oy:20%;--z:1.12"><div class="zw"><img src="../.limpo/promo-liberado/receber.png"><div class="alvo" id="a7b"></div></div></div>
+  <div class="fila" style="top:1240px"><span class="cp a" id="c7a">📆 Parcelas e vencimentos</span><span class="cp v" id="c7b">✅ Baixa</span><span class="cp o" id="c7c">💰 Tudo organizado</span></div>
+  <div class="nota" style="top:1560px" id="n7">Você sabe o que <em>pagar</em><br>e o que <em>receber</em>.</div>
+</div></section>
+
+<!-- 8: relatórios -->
+<section class="cena" id="c8"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Relatórios</div><h2>O que entra, sai <em class="c">e sobra.</em></h2></div>
+  <div class="tela" id="t8" style="--ox:50%;--oy:45%;--z:1.12"><div class="zw"><img src="../.limpo/promo-liberado/fluxo.png"><div class="alvo" id="a8"></div></div></div>
+  <div class="tela b" id="t8b" style="--ox:50%;--oy:45%;--z:1.12"><div class="zw"><img src="../.limpo/promo-liberado/bi.png"><div class="alvo" id="a8b"></div></div></div>
+  <div class="fila" style="top:1150px"><span class="cp a" id="c8a">📊 Fluxo de caixa</span><span class="cp o" id="c8b">📈 DRE</span><span class="cp v" id="c8c">🧾 Vendas</span></div>
+  <div class="nota" style="top:1380px" id="n8">Decisão com <em>número</em><br>na mão.</div>
+</div></section>
+
+<!-- 9: mais módulos -->
+<section class="cena" id="c9"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Quando quiser</div><h2>Tem <em>muito mais.</em></h2></div>
+  <div class="grade">
+    <div class="mod vidro" id="m1"><b>💡</b>Custo e preço inteligente</div>
+    <div class="mod vidro" id="m2"><b>💌</b>Pós-venda</div>
+    <div class="mod vidro" id="m3"><b>🔔</b>Cobrança automática</div>
+    <div class="mod vidro" id="m4"><b>📦</b>Estoque</div>
+    <div class="mod vidro" id="m5"><b>🔧</b>Ordem de serviço</div>
+    <div class="mod vidro" id="m6"><b>💬</b>WhatsApp</div>
+    <div class="mais" id="m7">E muito mais. É só liberar.</div>
+  </div>
+</div></section>
+
+<!-- 10: final -->
+<section class="cena" id="c10"><div class="cam">
+  <img class="logo" src="logo.png" alt="Thiago Informática Sistemas">
+  <div class="frase">Fiscal, orçamento e financeiro<br><em>em um só lugar.</em></div>
+  <div class="sub">THGestor · Thiago Informática</div>
+  <div class="fone"><i>📞</i><div><small>Chama a gente</small><b>(34) 3431-1099</b></div></div>
+</div></section>
+
+<div id="luz"></div><div id="vinheta"></div><canvas id="grao" width="480" height="854"></canvas><div id="flash"></div>
+<div id="marca"><img src="logo.png" alt=""><span>THGestor<br>Sistema de Gestão</span></div>
+<div id="progresso"></div>
+<script>
+  const F = [
+  "Quer emitir nota fiscal sem complicação, e ainda ter orçamento e financeiro na mesma tela? Olha só tudo o que vai estar liberado pra você no THGestor.",
+  "Na hora da venda, é só escolher o documento: cupom fiscal, nota fiscal, ou venda sem nota. Escolheu, a nota é emitida na hora.",
+  "Esqueceu de emitir? Sem problema. Na lista de vendas, cada venda tem os botões da nota, e você emite depois.",
+  "Todas as notas ficam organizadas aqui: você consulta, imprime, baixa o XML e manda pro cliente. Se der algum erro, o sistema mostra o que corrigir.",
+  "E o seu contador recebe tudo pronto: os arquivos do mês num pacote só, sem você correr atrás.",
+  "Também está liberado o orçamento: você monta em segundos, imprime ou manda pelo WhatsApp, e quando o cliente aprova, vira venda no caixa.",
+  "E o financeiro: contas a pagar e a receber, com parcelas, vencimentos e baixa, tudo organizado.",
+  "Com os relatórios, você enxerga o fluxo de caixa, o DRE e as vendas, e sabe o que entra, o que sai, e o que sobra.",
+  "E se um dia você quiser mais, o THGestor tem vários outros módulos: custo e preço inteligente, pós-venda, cobrança automática e muito mais. É só liberar.",
+  "THGestor, da Thiago Informática. Fiscal, orçamento e financeiro em um só lugar. Chama a gente, e vamos começar."
+];
+  const DUR = [9.33, 8.91, 7, 9.87, 5.96, 8.36, 6.61, 8.05, 10.37, 8.12];
+  const ini = [3.2]; for (let k = 1; k < DUR.length; k++) ini.push(+(ini[k - 1] + DUR[k - 1] + 0.55).toFixed(2));
+  const CENAS = [['c0', 0], ...ini.map((t, k) => ['c' + (k + 1), t - 0.15])];
+  window.DURACAO = Math.ceil(ini[ini.length - 1] + DUR[DUR.length - 1] + 2.5);
+  window.CAPA = ini[3] + 4.5;
+  window.MUSICA = 'musica-empolgante';
+  window.VOL_MUSICA = 0.5;
+  window.DUCK = true;
+  // efeitos tonais (nada de "sopro"): [atraso em s, som, volume]
+  const efeitos = {
+    0: [[0, 'pop', .5], [3.0, 'impacto', .45]],
+    1: [[1.3, 'pop', .6], [2.7, 'pop', .6], [3.7, 'pop', .6], [4.5, 'pop', .6], [5.5, 'pop', .6], [6.9, 'sino', .8]],
+    2: [[1.4, 'brilho', .5], [2.3, 'clique', .7], [3.5, 'clique', .7], [4.7, 'clique', .7], [5.9, 'fx-ding', .7]],
+    3: [[1.2, 'brilho', .5], [2.4, 'pop', .6], [3.1, 'pop', .6], [4.4, 'fx-ding', .7]],
+    4: [[1.0, 'brilho', .5], [1.7, 'pop', .6], [2.7, 'pop', .6], [3.5, 'pop', .6], [4.5, 'pop', .6], [6.6, 'erro', .35], [7.4, 'fx-ding', .7]],
+    5: [[1.2, 'brilho', .5], [2.8, 'pop', .6], [4.0, 'sino', .8]],
+    6: [[1.2, 'brilho', .5], [2.6, 'pop', .6], [4.0, 'pop', .6], [5.4, 'zap', .6], [6.8, 'moeda', .8]],
+    7: [[1.0, 'brilho', .5], [2.4, 'pop', .6], [3.6, 'pop', .6], [4.8, 'moeda', .7]],
+    8: [[1.0, 'grafico', .7], [2.6, 'pop', .6], [3.6, 'pop', .6], [4.6, 'pop', .6], [5.4, 'grafico', .6]],
+    9: [[1.4, 'pop', .6], [2.8, 'pop', .6], [4.2, 'pop', .6], [5.6, 'pop', .5], [6.4, 'pop', .5], [7.0, 'pop', .5], [8.2, 'sino', .8]],
+    10: [[0, 'impacto', .5], [.3, 'sino', .6], [2.6, 'pop', .6]],
+  };
+  window.SONS = [{ t: 0.2, som: 'impacto', vol: .5 }, { t: 1.0, som: 'brilho', vol: .5 }, { t: 1.8, som: 'sino', vol: .4 }];
+  ini.forEach((t, k) => { window.SONS.push({ t, fala: F[k] }); window.SONS.push({ t: Math.max(0, t - .15), som: 'toque', vol: .7 }); (efeitos[k + 1] || []).forEach(([d, som, vol]) => window.SONS.push({ t: t + d, som, vol: vol ?? 1 })); });
+  window.SONS.push(...(efeitos[0] || []).map(([d, som, vol]) => ({ t: d, som, vol })));
+
+  const cv = document.getElementById('part'), g = cv.getContext('2d');
+  const P = Array.from({ length: 110 }, () => ({ x: Math.random() * 1080, y: Math.random() * 1920, r: .8 + Math.random() * 2.6, v: .2 + Math.random() * .9, a: .15 + Math.random() * .5 }));
+  const gr = document.getElementById('grao'), gg = gr.getContext('2d'), ruido = gg.createImageData(480, 854);
+  (function quadro() {
+    g.clearRect(0, 0, 1080, 1920);
+    for (const p of P) { p.y -= p.v; if (p.y < -10) { p.y = 1930; p.x = Math.random() * 1080; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = `rgba(160,200,255,${p.a})`; g.fill(); }
+    for (let i = 0; i < ruido.data.length; i += 4) { const v = Math.random() * 255; ruido.data[i] = ruido.data[i + 1] = ruido.data[i + 2] = v; ruido.data[i + 3] = 255; }
+    gg.putImageData(ruido, 0, 0); requestAnimationFrame(quadro);
+  })();
+  const $ = id => document.getElementById(id);
+  const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  const luz = () => { const l = $('luz'); l.classList.remove('passa'); void l.offsetWidth; l.classList.add('passa'); };
+  const on = (id, c = 'on') => $(id).classList.add(c);
+  const off = (id, c = 'on') => $(id).classList.remove(c);
+  // Caixa de destaque sobre a tela (porcentagens da imagem): l, t, w, h
+  const alvo = (id, l, t, w, h) => { const a = $(id); a.style.left = l + '%'; a.style.top = t + '%'; a.style.width = w + '%'; a.style.height = h + '%'; a.classList.add('on'); };
+  const zoom = id => $(id).classList.add('zoom');
+  const luzPil = n => ['q1', 'q2', 'q3'].forEach((q, i) => $(q).classList.toggle('luz', i === n - 1));
+  const troca = (a, b) => { $(a).style.transition = 'opacity .5s'; $(a).style.opacity = 0; on(b); zoom(b); };
+
+  // Ações de cada cena (ms depois que a cena entra), alinhadas às palavras da fala.
+  const ACOES = {
+    c1: [[1300, () => on('k1')], [2700, () => on('k2')], [3700, () => on('k3')], [4500, () => on('k4')], [5500, () => on('k5')], [6900, () => { on('sl1'); flash(); }]],
+    c2: [[1100, () => zoom('t2')], [1400, () => { alvo('a2', 25.5, 33.5, 49, 10.5); on('q1'); luzPil(1); }], [2900, () => { alvo('a2', 25.5, 46.5, 49, 10.5); on('q2'); luzPil(2); }], [4500, () => { alvo('a2', 25.5, 59, 49, 10.5); on('q3'); luzPil(3); }], [5900, () => { off('a2'); ['q1', 'q2', 'q3'].forEach(q => $(q).classList.add('luz')); flash(); }]],
+    c3: [[900, () => zoom('t3')], [1300, () => alvo('a3', 52, 89, 13, 8.5)], [2400, () => on('c3a')], [3100, () => on('c3b')], [4300, () => on('n3')]],
+    c4: [[1100, () => zoom('t4')], [1500, () => alvo('a4', 60, 50.5, 14, 44)], [2300, () => { on('c4a'); }], [3200, () => { alvo('a4', 83.5, 54.5, 10.5, 8); on('c4b'); }], [4000, () => on('c4c')], [4900, () => on('c4d')], [6500, () => { off('a4'); on('n4'); }]],
+    c5: [[1100, () => zoom('t5')], [1400, () => alvo('a5', 3.5, 46.5, 93, 13)], [3000, () => { alvo('a5', 5, 72.5, 21, 6); on('c5a'); }], [4000, () => on('c5b')], [5000, () => on('n5')]],
+    c6: [[1100, () => zoom('t6')], [1400, () => alvo('a6', 2, 39, 96, 19)], [3300, () => { alvo('a6', 2, 90, 38, 8.5); on('c6a'); }], [5000, () => on('c6b')], [6500, () => { off('a6'); on('c6c'); flash(); }], [7300, () => on('n6')]],
+    c7: [[1100, () => zoom('t7')], [1400, () => alvo('a7', 3.5, 14, 93, 8.5)], [3300, () => { off('a7'); troca('t7', 't7b'); alvo('a7b', 3.5, 14, 93, 8.5); }], [3600, () => on('c7a')], [4800, () => on('c7b')], [5400, () => on('c7c')], [6000, () => { on('n7'); flash(); }]],
+    c8: [[1100, () => zoom('t8')], [1400, () => alvo('a8', 5, 49, 90, 24)], [2600, () => on('c8a')], [3300, () => on('c8b')], [4400, () => { off('a8'); troca('t8', 't8b'); alvo('a8b', 3.5, 46, 91, 38); on('c8c'); }], [6900, () => on('n8')]],
+    c9: [[1400, () => on('m1')], [2800, () => on('m2')], [4200, () => on('m3')], [5600, () => on('m4')], [6300, () => on('m5')], [7000, () => on('m6')], [8200, () => { on('m7'); flash(); }]],
+    c10: [],
+  };
+
+  window.comecar = () => {
+    const t0 = performance.now();
+    (function barra() { const k = Math.min(1, (performance.now() - t0) / (window.DURACAO * 1000)); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
+    CENAS.forEach(([id, t], k) => setTimeout(() => {
+      const anterior = k ? $(CENAS[k - 1][0]) : null;
+      if (anterior) { anterior.classList.add('saindo'); setTimeout(() => anterior.classList.remove('ativa', 'saindo'), 560); }
+      $(id).classList.add('ativa');
+      if (k > 0) { flash(); luz(); }
+      $('marca').classList.toggle('on', k > 1 && id !== 'c10');
+      (ACOES[id] || []).forEach(([ms, fn]) => setTimeout(fn, ms));
+    }, t * 1000));
+  };
+</script>
+</body>
+</html>
