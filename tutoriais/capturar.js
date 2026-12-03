@@ -314,6 +314,8 @@ async function executar(page, acao, roteiro) {
   // `opcional`: só faz se o alvo estiver na tela (ex.: "Não imprimir" que só aparece depois da pergunta da nota).
   if (acao.opcional && acao.alvo && !(await achar(page, acao.alvo).waitFor({ state: 'visible', timeout: 2500 }).then(() => true).catch(() => false))) return;
   if (acao.tipo === 'tecla') { await page.keyboard.press(acao.tecla); await page.waitForTimeout(acao.espera || 900); return; }
+  // `rolar`: rola a tela com a roda do mouse (ex.: DRE, onde a tabela fica abaixo de um aviso).
+  if (acao.tipo === 'rolar') { await page.mouse.move(900, 500); await page.mouse.wheel(0, acao.y || 600); await page.waitForTimeout(acao.espera || 900); return; }
   // `esperar`: tela que demora a abrir; espera o alvo aparecer (até 40 s) antes de seguir.
   if (acao.tipo === 'esperar') { await achar(page, acao.alvo).waitFor({ state: 'visible', timeout: acao.limite || 40000 }).catch(() => console.log('   (não apareceu a tempo)')); await page.waitForTimeout(acao.espera || 500); return; }
   const el = achar(page, acao.alvo);
@@ -386,9 +388,48 @@ async function carregarNomesReais(page) {
 /** Instala a lista de nomes na página (e em cada página nova) sem passar pelo log. */
 async function instalarNomes(context, page, exatos) {
   if (!exatos) return;
+  await instalarFuncionarios(context, page).catch(() => {});
   const js = `window.__nomesReais = (() => { const e = new Set(${JSON.stringify(exatos)}); const d = new Set(); for (const n of e) { const w = n.split(' '); if (w.length >= 2) d.add(w.slice(0, 2).join(' ')); } return { exatos: e, dois: d }; })();`;
   await context.addInitScript({ content: js });
   await page.evaluate(js).catch(() => {});
+}
+
+/**
+ * Segunda camada de privacidade (pedido do dono, 03/12/2026: "não use o nome dos meus funcionários"): TODO nome de funcionário da empresa
+ * vira um nome fictício fixo na tela inteira (texto, campos e o texto escrito pela IA), mesmo em maiúsculas ou só o primeiro nome.
+ */
+const FICTICIOS = ['Marcelo Vasconcelos', 'Helena Brandão', 'Otávio Cavalcanti', 'Isadora Figueiredo', 'Leandro Siqueira', 'Vitória Azevedo', 'Caio Albuquerque', 'Beatriz Montenegro', 'Henrique Valadares', 'Luiza Carvalhães', 'Murilo Bittencourt', 'Sabrina Guimarães', 'Ricardo Pimentel', 'Patrícia Veloso', 'Gabriel Tavares', 'Daniela Rangel', 'Eduardo Pacheco', 'Mariana Fontes', 'Rodrigo Sampaio', 'Aline Cordeiro', 'Felipe Andrade', 'Tatiana Medeiros', 'Leonardo Barros', 'Bianca Soares'];
+async function instalarFuncionarios(context, page) {
+  const emp = process.env.TUTORIAL_VER_EMPRESA;
+  if (!emp || process.env.TUTORIAL_FANTASIA === '0') return;
+  const nomes = await page.evaluate(async (emp) => {
+    const tok = localStorage.getItem('base44_access_token'), app = '6a8469ea2eec118b03c63b1e';
+    try { const q = encodeURIComponent(JSON.stringify({ company_id: emp })); const r = await fetch(`/api/apps/${app}/entities/Employee?q=${q}&limit=2000&fields=nome,name,apelido`, { headers: { 'X-App-Id': app, Authorization: 'Bearer ' + tok } });
+      const l = await r.json(); return Array.isArray(l) ? l.flatMap(x => [x.nome, x.name, x.apelido].filter(Boolean)) : []; } catch { return []; }
+  }, emp).catch(() => []);
+  const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  // Nomes de uma palavra só que são palavra comum ou a marca ("Caixa", "Thiago") ficam como estão, senão trocam texto normal da tela.
+  const COMUNS = new Set(['caixa', 'thiago', 'admin', 'gerente', 'vendedor', 'tecnico', 'balcao', 'loja', 'suporte', 'sistema', 'usuario', 'demo', 'teste', 'dono', 'geral', 'financeiro']);
+  const unicos = [...new Set(nomes.map(n => norm(n)).filter(n => n.length >= 3 && !COMUNS.has(n)))].sort();
+  if (!unicos.length) return;
+  const mapa = []; const primeiros = {};
+  unicos.forEach((n, i) => { const f = FICTICIOS[i % FICTICIOS.length] + (i >= FICTICIOS.length ? ' ' + (Math.floor(i / FICTICIOS.length) + 1) : ''); mapa.push([n, f]); const t = n.split(' ')[0]; if (t.length >= 4) (primeiros[t] = primeiros[t] || []).push(f); });
+  mapa.sort((x, y) => y[0].length - x[0].length); // nomes longos primeiro
+  const js = `(() => { const MAPA = ${JSON.stringify(mapa)}; const norm = s => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+    const esc = s => s.replace(/[.*+?^${'$'}{}()|[\\]\\\\]/g, '\\\\$&'); const RX = MAPA.map(([k, v]) => [new RegExp('(?<![a-z0-9])' + esc(k) + '(?![a-z0-9])', 'g'), v]);
+    function sub(t) { if (!t || t.length < 3) return t; let n = norm(t), out = t, achou = false; const hits = [];
+      for (const [rx, v] of RX) { rx.lastIndex = 0; let m; while ((m = rx.exec(n))) hits.push([m.index, m[0].length, v]); }
+      if (!hits.length) return t; hits.sort((a, b) => a[0] - b[0] || b[1] - a[1]); const usados = []; let fim = -1;
+      for (const h of hits) if (h[0] >= fim) { usados.push(h); fim = h[0] + h[1]; }
+      for (let i = usados.length - 1; i >= 0; i--) { const [ini, len, v] = usados[i]; const orig = out.slice(ini, ini + len); const novo = orig === orig.toUpperCase() && /[A-Z]/.test(orig) ? v.toUpperCase() : v; out = out.slice(0, ini) + novo + out.slice(ini + len); }
+      return out; }
+    function varre() { const w = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { const v = sub(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+      document.querySelectorAll('input,textarea').forEach(e => { if (e.type === 'password') return; const v = sub(e.value); if (v !== e.value) e.value = v; }); }
+    let pend = false; const agenda = () => { if (pend) return; pend = true; setTimeout(() => { pend = false; try { varre(); } catch (e) {} }, 60); };
+    new MutationObserver(agenda).observe(document, { childList: true, subtree: true, characterData: true }); setInterval(varre, 400); })();`;
+  await context.addInitScript({ content: js });
+  await page.evaluate(js).catch(() => {});
+  console.log(`   (funcionários: ${unicos.length} nomes viram fictícios)`);
 }
 
 /** Textos que o fantasia NÃO troca (dados fictícios lançados pelo próprio roteiro: `manter: [...]`). */

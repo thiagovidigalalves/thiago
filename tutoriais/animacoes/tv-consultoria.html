@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Thiago Informática · Vídeo de TV (consultoria)</title>
+<meta name="tamanho" content="1920x1080">
+<!-- Vídeo para TV (1920x1080), ~2 min, na voz do Thiago (pedido do dono, 03/12/2026): ferramentas do sistema, financeiro e relatórios,
+     para passar na consultoria. A LOGO aparece o vídeo inteiro (gigante no começo e no fim, em destaque nos cantos no meio, com pulso de luz
+     a cada cena). Telas reais da Thiago Informática (só leitura) e da Demonstração, com nomes de funcionários e valores fictícios.
+     Falas em tv-falas.json, durações em tv-dur.json. Gravar: node tutoriais/animar.js tv-consultoria -->
+<style>
+  :root{--azul-0:#020823;--azul-3:#1f56c8;--ciano:#38bdf8;--vermelho:#ef4444;--verde:#22c55e;--ouro:#fbbf24;--zap:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--azul-0);font-family:"Inter",system-ui,sans-serif;color:#fff}
+  #fundo{position:fixed;inset:0;background:radial-gradient(1500px 900px at 30% 25%,#123a9c 0%,#071a55 45%,var(--azul-0) 100%)}
+  #part{position:fixed;inset:0}
+  #vinheta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.55) 100%);z-index:50}
+  #grao{position:fixed;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:51;opacity:.06;mix-blend-mode:overlay}
+  #luz{position:fixed;inset:-20%;pointer-events:none;z-index:49;background:linear-gradient(100deg,transparent 35%,rgba(120,180,255,.18) 45%,rgba(255,220,160,.14) 50%,transparent 60%);transform:translateX(-100%)}
+  #luz.passa{animation:luz 1.6s ease-in-out}@keyframes luz{to{transform:translateX(100%)}}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:60;pointer-events:none}#flash.on{animation:flash .5s ease-out}@keyframes flash{0%{opacity:.75}100%{opacity:0}}
+  #progresso{position:fixed;left:0;bottom:0;height:6px;width:0;background:linear-gradient(90deg,var(--azul-3),var(--ciano),var(--ouro));z-index:57}
+  #rodape{position:fixed;left:0;right:0;bottom:22px;text-align:center;font:700 20px/1 "Inter";letter-spacing:.18em;text-transform:uppercase;color:rgba(203,213,225,.75);z-index:40;opacity:0;transition:opacity .8s}
+  #rodape.on{opacity:1}
+  /* LOGO: sempre na tela, muda de lugar com um voo suave e pulsa a cada cena */
+  #logo{position:fixed;z-index:58;left:410px;top:300px;width:1100px;opacity:0;filter:drop-shadow(0 12px 40px rgba(0,0,0,.65));transition:left 1.3s cubic-bezier(.65,0,.2,1),top 1.3s cubic-bezier(.65,0,.2,1),width 1.3s cubic-bezier(.65,0,.2,1)}
+  #logo img{display:block;width:100%}
+  #logo.P0{left:410px;top:300px;width:1100px}
+  #logo.TL{left:60px;top:34px;width:380px}#logo.TR{left:1480px;top:34px;width:380px}#logo.BL{left:60px;top:890px;width:380px}#logo.BR{left:1480px;top:890px;width:380px}
+  #logo.pulso img{animation:pulsoLogo 1.4s ease-out}
+  @keyframes pulsoLogo{0%{filter:brightness(2.2) drop-shadow(0 0 60px rgba(56,189,248,1))}100%{filter:none}}
+  #logo.entra{animation:logoEntra 2s .2s cubic-bezier(.2,1.2,.3,1) forwards}
+  @keyframes logoEntra{0%{opacity:0;transform:scale(2.3);filter:blur(34px) brightness(3)}55%{opacity:1;filter:blur(0) brightness(1.7) drop-shadow(0 0 80px rgba(56,189,248,.95))}100%{opacity:1;transform:none;filter:drop-shadow(0 12px 40px rgba(0,0,0,.65))}}
+  #logo.vis{opacity:1}
+  #anel{position:fixed;left:960px;top:540px;width:30px;height:30px;margin:-15px;border-radius:50%;border:5px solid var(--ciano);opacity:0;z-index:45}
+  #anel.on{animation:anel 2s ease-out forwards}@keyframes anel{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(120)}}
+  /* Cenas */
+  .cena{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden;z-index:10}
+  .cena.ativa{opacity:1}
+  .cena.saindo{animation:sai .6s cubic-bezier(.6,0,.9,.4) forwards}@keyframes sai{to{opacity:0;transform:scale(1.1);filter:blur(12px)}}
+  @keyframes sobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+  @keyframes entraD{from{opacity:0;transform:translateX(160px) scale(.94)}to{opacity:1;transform:none}}
+  .tag{display:inline-flex;align-items:center;gap:14px;font:800 28px/1 "Inter";letter-spacing:.16em;text-transform:uppercase;color:var(--ciano);background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.5);padding:14px 26px;border-radius:999px}
+  .tag i{width:13px;height:13px;border-radius:50%;background:var(--ciano);box-shadow:0 0 16px var(--ciano)}
+  .tag.v{color:#86efac;background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.55)}.tag.v i{background:var(--verde);box-shadow:0 0 16px var(--verde)}
+  .tag.o{color:#fde68a;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.55)}.tag.o i{background:var(--ouro);box-shadow:0 0 16px var(--ouro)}
+  h2{font:900 92px/1.03 "Inter";letter-spacing:-.025em;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+  h2 em{font-style:normal;background:linear-gradient(90deg,var(--ouro),#fff3c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2 em.c{background:linear-gradient(90deg,#38bdf8,#e0f2fe);-webkit-background-clip:text;background-clip:text}
+  h2 em.g{background:linear-gradient(90deg,#4ade80,#dcfce7);-webkit-background-clip:text;background-clip:text}
+  .esq{position:absolute;left:90px;top:250px;width:700px}
+  .esq>.tag{opacity:0}.ativa .esq>.tag{animation:sobe .7s .1s forwards}
+  .esq h2{margin-top:30px;opacity:0}.ativa .esq h2{animation:sobe .8s .3s cubic-bezier(.2,1.2,.4,1) forwards}
+  .chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:46px}
+  .cp{padding:22px 34px;border-radius:999px;font:900 40px/1 "Inter";background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);opacity:0;transform:scale(.4)}
+  .cp.on{animation:pop .5s cubic-bezier(.2,1.7,.4,1) forwards}
+  .cp.a{background:linear-gradient(90deg,#2563eb,#38bdf8);border-color:transparent}.cp.v{background:linear-gradient(90deg,#16a34a,#22c55e);border-color:transparent}.cp.o{background:linear-gradient(90deg,#f59e0b,#fbbf24);border-color:transparent;color:#1c1917}.cp.r{background:linear-gradient(90deg,#dc2626,#f87171);border-color:transparent}.cp.p{background:linear-gradient(90deg,#7c3aed,#a78bfa);border-color:transparent}
+  /* Cartão de tela real */
+  .tela{position:absolute;left:830px;top:210px;width:1030px;height:580px;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 60px 140px rgba(0,0,0,.65),0 0 0 2px rgba(255,255,255,.25),0 0 90px rgba(56,189,248,.32);opacity:0}
+  .ativa .tela{animation:entraD 1s .15s cubic-bezier(.2,1,.3,1) forwards}
+  .tela .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 0%);opacity:0;transition:opacity .6s,transform 9s linear;transform:scale(1)}
+  .tela .im.on{opacity:1;transform:scale(1.07)}
+  .tela .alvo{position:absolute;border:6px solid var(--ouro);border-radius:16px;box-shadow:0 0 0 4000px rgba(2,8,35,.5),0 0 40px rgba(251,191,36,.95);opacity:0;transition:all .5s cubic-bezier(.3,1.2,.4,1)}
+  .tela .alvo.on{opacity:1}
+  .nota{position:absolute;left:90px;width:700px;font:900 52px/1.15 "Inter";opacity:0}.nota em{font-style:normal;color:var(--ouro)}.nota.on{animation:sobe .6s forwards}
+  /* Cena 0 e 11: logo gigante */
+  #c0,#c11{background:radial-gradient(1400px 800px at 50% 50%,rgba(18,58,156,.55),transparent 70%)}
+  .tagl{position:absolute;left:0;right:0;top:790px;text-align:center;font:800 40px/1 "Inter";letter-spacing:.45em;text-transform:uppercase;color:#cbd5e1;opacity:0}
+  .ativa .tagl{animation:sobe .9s 2.2s forwards}
+  .cta{position:absolute;left:0;right:0;top:780px;display:flex;flex-direction:column;align-items:center;gap:30px}
+  .cta .f{font:900 74px/1.1 "Inter";opacity:0}.cta .f em{font-style:normal;color:var(--ouro)}
+  .cta .fone{display:flex;align-items:center;gap:28px;background:linear-gradient(90deg,#1d4ed8,#38bdf8);border-radius:999px;padding:22px 64px 22px 28px;box-shadow:0 20px 70px rgba(56,189,248,.5);opacity:0}
+  .cta .fone i{width:100px;height:100px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:58px;font-style:normal}
+  .cta .fone b{font:900 72px/1 "Inter"}.cta .fone small{display:block;font:700 28px/1 "Inter";margin-bottom:8px}
+  .cta .f.on,.cta .fone.on{animation:sobe .8s forwards}
+  /* Cena 2: gráfico animado */
+  .grafico{margin-top:44px;width:660px;height:250px;border-radius:30px;padding:18px 22px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.22);opacity:0}
+  .grafico.on{animation:sobe .6s forwards}
+  .grafico svg{width:100%;height:100%}.grafico .l{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200}
+  .grafico.on .l{animation:tracar 3.2s .3s ease-out forwards}.grafico.on .l2{animation-delay:.9s}@keyframes tracar{to{stroke-dashoffset:0}}
+  .grafico .leg{display:flex;gap:30px;font:800 24px/1 "Inter";margin-top:6px}.leg b{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:10px;vertical-align:-2px}
+  /* Cena 3: voz */
+  .mic{margin-top:40px;display:flex;align-items:center;gap:26px;opacity:0}.mic.on{animation:sobe .6s forwards}
+  .mic .bola{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;font-size:62px;position:relative;box-shadow:0 0 60px rgba(56,189,248,.7)}
+  .mic.fala .bola::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:5px solid var(--ciano);animation:ondaMic 1.1s ease-out infinite}
+  @keyframes ondaMic{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.7)}}
+  .mic .barras{display:flex;gap:8px;align-items:center;height:90px}.mic .barras i{width:10px;border-radius:6px;background:linear-gradient(#38bdf8,#e0f2fe);height:14px;transition:height .1s}
+  .digita{margin-top:34px;width:700px;min-height:150px;padding:26px 32px;border-radius:30px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.28);font:800 44px/1.25 "Inter";opacity:0}
+  .digita.on{animation:sobe .5s forwards}.digita u{text-decoration:none;display:inline-block;width:5px;height:44px;background:var(--ciano);margin-left:4px;animation:pisca 1s infinite;vertical-align:-6px}@keyframes pisca{50%{opacity:0}}
+  /* Cena 7: celular com WhatsApp */
+  .cel{position:absolute;left:100px;top:170px;width:560px;height:760px;border-radius:70px;background:linear-gradient(160deg,#1e293b,#0b1220);padding:28px;box-shadow:0 60px 140px rgba(0,0,0,.65),0 0 0 3px rgba(255,255,255,.18),0 0 90px rgba(37,211,102,.28);opacity:0}
+  .ativa .cel{animation:pop .9s .1s cubic-bezier(.2,1.3,.4,1) forwards}
+  .cel .tl{width:100%;height:100%;border-radius:46px;background:#ece5dd;overflow:hidden;position:relative}
+  .cel .topo{background:#075e54;padding:22px 24px;font:800 28px/1.1 "Inter";display:flex;align-items:center;gap:16px}.cel .topo i{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;font-style:normal}
+  .cel .msgs{padding:22px 18px;display:flex;flex-direction:column;gap:16px}
+  .bal{max-width:86%;padding:16px 20px;border-radius:20px;font:600 25px/1.3 "Inter";color:#0f172a;background:#dcf8c6;align-self:flex-start;border-top-left-radius:4px;opacity:0;transform:scale(.6)}
+  .bal.on{animation:pop .45s cubic-bezier(.2,1.6,.4,1) forwards}.bal small{display:block;text-align:right;font-size:18px;color:#64748b;margin-top:4px}
+  .tela.m{left:750px;width:1110px}
+  /* Cena 8: veredito */
+  .carimbo{padding:22px 40px;border-radius:26px;font:900 56px/1 "Inter";border:7px solid;display:inline-block;margin:0 22px 22px 0;transform:rotate(-4deg) scale(2.4);opacity:0;background:rgba(2,8,35,.6)}
+  .carimbo.ok{border-color:var(--verde);color:#4ade80}.carimbo.no{border-color:var(--vermelho);color:#f87171}
+  .carimbo.on{animation:carimba .5s cubic-bezier(.2,1.2,.4,1) forwards}@keyframes carimba{to{opacity:1;transform:rotate(-4deg) scale(1)}}
+  .barras2{margin-top:30px;width:660px;display:grid;gap:18px;opacity:0}.barras2.on{animation:sobe .6s forwards}
+  .barras2 .b{display:flex;align-items:center;gap:18px;font:800 30px/1 "Inter"}.barras2 .b span{flex:0 0 150px}
+  .barras2 .b div{height:38px;border-radius:12px;width:0;transition:width 1.6s cubic-bezier(.2,.9,.3,1)}
+  /* Cena 10: diagnóstico */
+  .dicas{position:absolute;left:90px;top:410px;width:880px;display:flex;flex-direction:column;gap:22px}
+  .dica{display:flex;align-items:center;gap:26px;padding:26px 36px;border-radius:30px;font:900 44px/1.1 "Inter";background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.22);opacity:0;transform:translateX(-120px)}
+  .dica span{font-size:60px}.dica small{display:block;font:600 27px/1.2 "Inter";color:#bfdbfe;margin-top:6px}
+  .dica.on{animation:entraE .55s cubic-bezier(.2,1.3,.4,1) forwards}@keyframes entraE{to{opacity:1;transform:none}}
+  .colagem{position:absolute;left:1010px;top:200px;width:850px;height:700px}
+  .colagem .mini{position:absolute;width:640px;height:360px;border-radius:24px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.25);opacity:0}
+  .colagem .mini img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+  .colagem .mini.on{animation:pop .7s cubic-bezier(.2,1.3,.4,1) forwards}
+</style>
+</head>
+<body>
+<div id="fundo"></div><canvas id="part" width="1920" height="1080"></canvas>
+
+<!-- 0: abertura com a logo gigante -->
+<section class="cena" id="c0"><div class="tagl">Ferramentas que trabalham por você</div></section>
+
+<!-- 1: painel -->
+<section class="cena" id="c1">
+  <div class="esq"><div class="tag"><i></i>Painel</div><h2>Tudo numa<br><em class="c">tela só.</em></h2>
+    <div class="chips"><span class="cp a" id="c1a">📈 Vendas</span><span class="cp o" id="c1b">🎯 Meta do mês</span><span class="cp v" id="c1c">✅ O que fazer hoje</span></div></div>
+  <div class="tela"><img class="im on" src="../.limpo/tv-thiago/passo-1.png"></div>
+</section>
+
+<!-- 2: financeiro -->
+<section class="cena" id="c2">
+  <div class="esq"><div class="tag v"><i></i>Financeiro</div><h2>O dinheiro <em class="g">sem achismo.</em></h2>
+    <div class="grafico" id="g2"><svg viewBox="0 0 620 170" preserveAspectRatio="none"><path class="l" stroke="#4ade80" d="M0 130 C60 110 90 60 150 80 S250 30 310 50 S430 100 490 40 S580 20 620 10"/><path class="l l2" stroke="#f87171" d="M0 150 C70 140 100 120 160 118 S260 90 320 100 S440 120 500 90 S590 80 620 70"/></svg>
+      <div class="leg"><span><b style="background:#4ade80"></b>Entrou</span><span><b style="background:#f87171"></b>Saiu</span></div></div></div>
+  <div class="tela"><img class="im on" id="i2a" src="../.limpo/promo-liberado/fluxo.png"><img class="im" id="i2b" src="../.limpo/tv-thiago/passo-2.png"></div>
+  <div class="chips" style="position:absolute;left:90px;top:790px;width:700px"><span class="cp a" id="c2a">📊 Fluxo de caixa</span><span class="cp o" id="c2b">📈 DRE</span></div>
+</section>
+
+<!-- 3: lançar falando -->
+<section class="cena" id="c3">
+  <div class="esq"><div class="tag"><i></i>Lançar falando</div><h2>É só <em class="c">falar.</em></h2>
+    <div class="mic" id="mic3"><div class="bola">🎙️</div><div class="barras" id="bar3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="digita" id="dig3"><span id="txt3"></span><u></u></div></div>
+  <div class="tela"><img class="im on" id="i3a" src="../.limpo/tv-demo/passo-1.png"><img class="im" id="i3b" src="../.limpo/tv-demo/passo-2.png"><img class="im" id="i3c" src="../.limpo/tv-demo/passo-3.png"></div>
+</section>
+
+<!-- 5: tributação -->
+<section class="cena" id="c5">
+  <div class="esq"><div class="tag o"><i></i>Fiscal automático</div><h2>O imposto <em>sozinho.</em></h2>
+    <div class="chips"><span class="cp a" id="c5a">NCM</span><span class="cp p" id="c5b">CEST</span><span class="cp o" id="c5c">CFOP</span><span class="cp v" id="c5d">✓ Você só confere</span></div></div>
+  <div class="tela"><img class="im on" style="--op:50% 50%" src="../.limpo/tv-demo/passo-4.png"></div>
+</section>
+
+<!-- 7: WhatsApp e CRM -->
+<section class="cena" id="c7">
+  <div class="cel"><div class="tl"><div class="topo"><i>🛍️</i>Sua loja · WhatsApp</div><div class="msgs">
+    <div class="bal" id="b1">Oi, Paula! 😊 Lembrete: sua parcela de <b>R$ 150,00</b> vence amanhã.<br>💳 Pix copia e cola logo abaixo.<small>09:00 ✓✓</small></div>
+    <div class="bal" id="b2">Obrigado pela compra, Carlos! 💙 Foi um prazer atender você.<small>14:20 ✓✓</small></div>
+    <div class="bal" id="b3">Como foi o atendimento? Nos dê de 1 a 5 estrelas ⭐⭐⭐⭐⭐<small>10:05 ✓✓</small></div>
+    <div class="bal" id="b4">Sentimos sua falta, Ana! 🎁 Volte e ganhe um presente.<small>11:30 ✓✓</small></div>
+    <div class="bal" id="b5">Parabéns, Marcos! 🎂 Preparamos um presente pra você.<small>08:00 ✓✓</small></div></div></div></div>
+  <div class="tela m"><img class="im on" id="i7a" src="../.limpo/tv-whats/passo-1.png"><img class="im" id="i7b" src="../.limpo/tv-whats/passo-3.png"><img class="im" id="i7c" src="../.limpo/tv-whats/passo-2.png"></div>
+  <div class="esq" style="left:90px;top:80px;width:600px;display:none"></div>
+</section>
+
+<!-- 8: técnico e vendedor compensam? -->
+<section class="cena" id="c8">
+  <div class="esq"><div class="tag o"><i></i>Análise inteligente</div><h2>Compensa<br><em>ou não?</em></h2>
+    <div style="margin-top:36px"><span class="carimbo ok" id="k8a">✅ Compensa</span><span class="carimbo no" id="k8b">❌ Não compensa</span></div>
+    <div class="barras2" id="br8"><div class="b"><span>Lucro</span><div style="background:linear-gradient(90deg,#16a34a,#4ade80)" data-w="540"></div></div><div class="b"><span>Custo</span><div style="background:linear-gradient(90deg,#7c3aed,#a78bfa)" data-w="400"></div></div></div></div>
+  <div class="tela"><img class="im on" id="i8a" style="--op:50% 38%" src="../.limpo/tv-func/passo-3.png"><img class="im" id="i8b" style="--op:50% 62%" src="../.limpo/tv-func/passo-2.png"><div class="alvo" id="a8"></div></div>
+</section>
+
+<!-- 9: folha -->
+<section class="cena" id="c9">
+  <div class="esq"><div class="tag v"><i></i>Folha de pagamento</div><h2>A folha <em class="g">no automático.</em></h2>
+    <div class="chips"><span class="cp a" id="c9a">💵 Salário</span><span class="cp p" id="c9b">🧾 Vale</span><span class="cp o" id="c9c">⭐ Comissão</span><span class="cp a" id="c9d">🎄 13º</span><span class="cp v" id="c9e">🏖️ Férias</span><span class="cp r" id="c9f">📄 Recibo</span></div></div>
+  <div class="tela"><img class="im on" id="i9a" style="--op:50% 0%" src="../.limpo/tv-func/passo-5.png"><img class="im" id="i9b" style="--op:50% 0%" src="../.limpo/tv-func/passo-6.png"></div>
+</section>
+
+<!-- 10: consultoria -->
+<section class="cena" id="c10">
+  <div class="esq" style="width:900px"><div class="tag o"><i></i>Para consultoria</div><h2>Diagnóstico <em>pronto.</em></h2></div>
+  <div class="dicas">
+    <div class="dica" id="d1"><span>📉</span><div>Onde o dinheiro vaza<small>DRE e fluxo de caixa</small></div></div>
+    <div class="dica" id="d2"><span>💰</span><div>Quem está devendo<small>contas a receber e cobrança</small></div></div>
+    <div class="dica" id="d3"><span>📦</span><div>O que mais dá lucro<small>curva ABC dos produtos</small></div></div>
+    <div class="dica" id="d4"><span>👥</span><div>Quem compensa<small>técnicos e vendedores</small></div></div>
+    <div class="dica" id="d5"><span>🧭</span><div>O que fazer a seguir<small>com as dicas da análise</small></div></div>
+  </div>
+  <div class="colagem">
+    <div class="mini" id="m10a" style="left:210px;top:0"><img src="../.limpo/tv-thiago/passo-2.png"></div>
+    <div class="mini" id="m10b" style="left:0;top:170px"><img src="../.limpo/tv-whats/passo-4.png"></div>
+    <div class="mini" id="m10c" style="left:210px;top:340px"><img src="../.limpo/promo-liberado/fluxo.png"></div>
+  </div>
+</section>
+
+<!-- 11: fecho -->
+<section class="cena" id="c11"><div class="cta"><div class="f" id="f11">O sistema que <em>trabalha com você.</em></div><div class="fone" id="p11"><i>📞</i><div><small>Chama a gente</small><b>(34) 3431-1099</b></div></div></div></section>
+
+<div id="luz"></div><div id="vinheta"></div><canvas id="grao" width="480" height="270"></canvas><div id="flash"></div><div id="anel"></div>
+<div id="logo" class="P0"><img src="logo.png" alt="Thiago Informática Sistemas"></div>
+<div id="rodape">Thiago Informática · Sistema de Gestão · imagens com dados fictícios</div>
+<div id="progresso"></div>
+<script>
+  const F = {"abertura": "Pessoal, eu queria mostrar pra vocês algumas ferramentas do sistema da Thiago Informática. De um jeito bem bonito, e funcionando de verdade.", "painel": "Aqui é o painel da empresa: vendas, meta do mês e o que fazer hoje, tudo numa tela só.", "financeiro": "No financeiro, o fluxo de caixa mostra o dinheiro que entrou e saiu de verdade. E o DRE mostra o lucro do mês, sem achismo.", "lancar": "Pra lançar uma conta, você nem precisa digitar: é só falar. Pagar a água amanhã, cento e oitenta reais, e o sistema monta o lançamento. Confirmou, tá lançado.", "tributacao": "Na parte fiscal, cadastrou o produto, o sistema sugere o NCM, o CEST e o CFOP sozinho. Você só confere.", "foto": "Quer cadastrar produto? Tira a foto, e o sistema preenche o cadastro. E a compra sem nota entra por foto ou PDF do pedido.", "whatsapp": "O WhatsApp trabalha por você: cobra com Pix, agradece depois da compra, pede avaliação, chama quem sumiu e dá parabéns no aniversário.", "compensa": "E responde a pergunta de todo dono: esse técnico compensa? Esse vendedor compensa? O sistema soma o custo de cada um, compara com o lucro que ele gerou, e a IA ajuda a explicar o que fazer.", "folha": "A folha também é automática: salário, vale, comissão, décimo terceiro e férias viram contas a pagar e entram no DRE, com recibo pro funcionário.", "consultoria": "Pra consultoria, isso é ouro: os relatórios mostram onde está o lucro, onde o dinheiro vaza, quem deve e o que fazer a seguir. É diagnóstico pronto, com dicas.", "fecho": "Thiago Informática. O sistema que trabalha com você. Chama a gente, e vamos conversar."};
+  const DUR = {"abertura": 8.12, "painel": 5.88, "financeiro": 8.83, "lancar": 10.45, "tributacao": 8.36, "foto": 8.12, "whatsapp": 8.83, "compensa": 12.43, "folha": 10.03, "consultoria": 10.53, "fecho": 5.56};
+  // Ordem das cenas (as que ainda não estão prontas, como OS por voz e cadastro por foto, entram aqui quando forem gravadas)
+  const ORDEM = [['abertura', 'c0'], ['painel', 'c1'], ['financeiro', 'c2'], ['lancar', 'c3'], ['tributacao', 'c5'], ['whatsapp', 'c7'], ['compensa', 'c8'], ['folha', 'c9'], ['consultoria', 'c10'], ['fecho', 'c11']];
+  const LOGO = { c0: 'P0', c1: 'TL', c2: 'TR', c3: 'BL', c4: 'TR', c5: 'BR', c6: 'TL', c7: 'TR', c8: 'BL', c9: 'TR', c10: 'BR', c11: 'P0' };
+  const FALA_EM = 2.4;                       // a voz começa com a logo já na tela
+  const ini = []; let t = FALA_EM;
+  ORDEM.forEach(([k], i) => { ini.push(+t.toFixed(2)); t += DUR[k] + (i === 0 ? 0.9 : 0.6); });
+  const CENAS = ORDEM.map(([k, id], i) => [id, i === 0 ? 0 : ini[i] - 0.15, k]);
+  window.DURACAO = Math.ceil(ini[ini.length - 1] + DUR.fecho + 3.2);
+  window.CAPA = ini[3] + 7;
+  window.MUSICA = 'musica-empolgante';
+  window.VOL_MUSICA = 0.5;
+  window.DUCK = true;
+  // efeitos tonais (nada de "sopro"): por cena, [atraso em s, som, volume]
+  const efeitos = {
+    abertura: [[0, 'pop', .5], [0.3, 'impacto', .5], [1.0, 'brilho', .5], [1.6, 'sino', .5], [8.6, 'fx-ding', .5]],
+    painel: [[1.9, 'pop', .6], [3.0, 'pop', .6], [4.0, 'pop', .6], [5.0, 'sino', .6]],
+    financeiro: [[1.0, 'grafico', .7], [2.4, 'pop', .6], [5.6, 'brilho', .5], [6.5, 'pop', .6], [8.0, 'fx-ding', .6]],
+    lancar: [[3.0, 'pop', .6], [7.1, 'zap', .6], [8.9, 'clique', .7], [9.4, 'sino', .8]],
+    tributacao: [[1.2, 'brilho', .5], [4.2, 'pop', .6], [5.0, 'pop', .6], [5.7, 'pop', .6], [7.0, 'fx-ding', .7]],
+    whatsapp: [[2.8, 'zap', .7], [4.0, 'zap', .7], [5.4, 'zap', .7], [6.5, 'zap', .7], [7.6, 'zap', .7]],
+    compensa: [[4.4, 'sino', .7], [5.0, 'erro', .3], [6.8, 'brilho', .5], [8.8, 'grafico', .6], [10.8, 'fx-ding', .7]],
+    folha: [[3.0, 'pop', .6], [3.9, 'pop', .6], [4.6, 'pop', .6], [5.4, 'pop', .6], [6.4, 'pop', .6], [8.8, 'sino', .7]],
+    consultoria: [[3.4, 'pop', .6], [4.6, 'pop', .6], [5.8, 'pop', .6], [6.9, 'pop', .6], [7.8, 'pop', .6], [9.0, 'fx-ding', .7]],
+    fecho: [[0, 'impacto', .55], [.3, 'sino', .7], [3.0, 'pop', .6]],
+  };
+  window.SONS = [];
+  ORDEM.forEach(([k], i) => { window.SONS.push({ t: ini[i], fala: F[k] }); if (i) window.SONS.push({ t: Math.max(0, ini[i] - .15), som: 'toque', vol: .7 }); (efeitos[k] || []).forEach(([d, som, vol]) => window.SONS.push({ t: ini[i] + d, som, vol: vol ?? 1 })); });
+
+  const cv = document.getElementById('part'), g = cv.getContext('2d');
+  const P = Array.from({ length: 140 }, () => ({ x: Math.random() * 1920, y: Math.random() * 1080, r: .8 + Math.random() * 2.8, v: .2 + Math.random() * .9, a: .15 + Math.random() * .5 }));
+  const gr = document.getElementById('grao'), gg = gr.getContext('2d'), ruido = gg.createImageData(480, 270);
+  (function quadro() {
+    g.clearRect(0, 0, 1920, 1080);
+    for (const p of P) { p.y -= p.v; if (p.y < -10) { p.y = 1090; p.x = Math.random() * 1920; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = `rgba(160,200,255,${p.a})`; g.fill(); }
+    for (let i = 0; i < ruido.data.length; i += 4) { const v = Math.random() * 255; ruido.data[i] = ruido.data[i + 1] = ruido.data[i + 2] = v; ruido.data[i + 3] = 255; }
+    gg.putImageData(ruido, 0, 0); requestAnimationFrame(quadro);
+  })();
+  const $ = id => document.getElementById(id);
+  const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  const luz = () => { const l = $('luz'); l.classList.remove('passa'); void l.offsetWidth; l.classList.add('passa'); };
+  const on = (id, c = 'on') => $(id).classList.add(c);
+  const off = (id, c = 'on') => $(id).classList.remove(c);
+  const troca = (de, para) => { off(de); on(para); };
+  const alvo = (id, l, t, w, h) => { const a = $(id); a.style.left = l + '%'; a.style.top = t + '%'; a.style.width = w + '%'; a.style.height = h + '%'; a.classList.add('on'); };
+  function digitar(id, txt, ms) { const el = $(id); let i = 0; const passo = ms / txt.length; (function f() { el.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(f, passo); })(); }
+  function ondas(id, ms) { const bs = [...$(id).children]; const fim = performance.now() + ms; (function f() { bs.forEach(b => b.style.height = (14 + Math.random() * 76) + 'px'); if (performance.now() < fim) setTimeout(f, 110); else bs.forEach(b => b.style.height = '14px'); })(); }
+
+  // Ações de cada cena (ms depois que a cena entra), alinhadas às palavras da fala.
+  const ACOES = {
+    c0: [[200, () => { on('logo', 'entra'); on('anel'); }], [1700, () => on('logo', 'vis')], [2500, () => on('rodape')]],
+    c1: [[1900, () => on('c1a')], [3000, () => on('c1b')], [4000, () => on('c1c')]],
+    c2: [[900, () => on('g2')], [2400, () => on('c2a')], [5600, () => troca('i2a', 'i2b')], [6500, () => on('c2b')]],
+    c3: [[3000, () => { on('mic3'); $('mic3').classList.add('fala'); ondas('bar3', 4000); }], [4000, () => { on('dig3'); digitar('txt3', 'Pagar a conta de água amanhã, 180 reais', 2800); }], [7000, () => $('mic3').classList.remove('fala')], [7100, () => troca('i3a', 'i3b')], [8700, () => { troca('i3b', 'i3c'); flash(); }]],
+    c5: [[4200, () => on('c5a')], [5000, () => on('c5b')], [5700, () => on('c5c')], [7000, () => { on('c5d'); flash(); }]],
+    c7: [[2800, () => on('b1')], [4000, () => on('b2')], [5400, () => { on('b3'); troca('i7a', 'i7b'); }], [6500, () => { on('b4'); troca('i7b', 'i7c'); }], [7600, () => on('b5')]],
+    c8: [[4400, () => on('k8a')], [5000, () => on('k8b')], [6800, () => troca('i8a', 'i8b')], [8600, () => { on('br8'); document.querySelectorAll('#br8 .b div').forEach(d => d.style.width = d.dataset.w + 'px'); }]],
+    c9: [[3000, () => on('c9a')], [3900, () => on('c9b')], [4600, () => on('c9c')], [5400, () => on('c9d')], [6400, () => on('c9e')], [7000, () => troca('i9a', 'i9b')], [8800, () => { on('c9f'); flash(); }]],
+    c10: [[1500, () => on('m10a')], [2200, () => on('m10b')], [2900, () => on('m10c')], [3400, () => on('d1')], [4600, () => on('d2')], [5800, () => on('d3')], [6900, () => on('d4')], [7800, () => on('d5')]],
+    c11: [[900, () => on('f11')], [2400, () => on('p11')]],
+  };
+
+  window.comecar = () => {
+    const t0 = performance.now();
+    (function barra() { const k = Math.min(1, (performance.now() - t0) / (window.DURACAO * 1000)); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
+    CENAS.forEach(([id, ts], k) => setTimeout(() => {
+      const anterior = k ? $(CENAS[k - 1][0]) : null;
+      if (anterior) { anterior.classList.add('saindo'); setTimeout(() => anterior.classList.remove('ativa', 'saindo'), 620); }
+      $(id).classList.add('ativa');
+      if (k > 0) { flash(); luz(); }
+      // a logo troca de lugar (voo) e dá um pulso de luz em toda cena
+      const pos = LOGO[id] || 'TL'; const lg = $('logo'); lg.classList.remove('P0', 'TL', 'TR', 'BL', 'BR'); lg.classList.add(pos);
+      lg.classList.remove('pulso'); void lg.offsetWidth; lg.classList.add('pulso');
+      if (id === 'c11') { on('anel'); $('anel').classList.remove('on'); void $('anel').offsetWidth; $('anel').classList.add('on'); }
+      (ACOES[id] || []).forEach(([ms, fn]) => setTimeout(fn, ms));
+    }, ts * 1000));
+  };
+</script>
+</body>
+</html>
