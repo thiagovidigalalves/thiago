@@ -501,8 +501,11 @@ async function entrar(context, page) {
 async function main() {
   const roteiros = carregarRoteiros(process.argv.slice(2));
   if (!roteiros.length) { console.log('Nenhum roteiro encontrado.'); return; }
-  const browser = await chromium.launch();
+  // TUTORIAL_MIC_WAV: microfone de teste (o navegador "ouve" esse áudio): usado para gravar a tela de OS por voz de verdade.
+  const wavMic = process.env.TUTORIAL_MIC_WAV ? path.resolve(process.env.TUTORIAL_MIC_WAV) : '';
+  const browser = await chromium.launch(wavMic ? { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + wavMic] } : {});
   const context = await browser.newContext({
+    ...(wavMic ? { permissions: ['microphone'] } : {}),
     viewport: { width: 1366, height: 768 },
     deviceScaleFactor: 2,
     locale: 'pt-BR',
