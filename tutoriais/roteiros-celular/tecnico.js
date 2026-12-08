@@ -165,7 +165,7 @@ module.exports = {
     {
       titulo: 'Laudo e notas',
       texto: 'O que foi encontrado e o que foi feito.',
-      fala: 'No Laudo e notas, o técnico escreve o que encontrou e o que fez. Aqui, por exemplo: equipamento limpo, pasta térmica trocada e testado. Toca em Salvar.',
+      fala: 'No Laudo e notas, o técnico escreve o que encontrou e o que fez. Aqui, por exemplo: equipamento limpo, pasta térmica trocada e testado. Se a loja usa a inteligência artificial, dá até pra falar o laudo, e ele escreve pra você. Toca em Salvar.',
       antes: [
         { tipo: 'clicar', alvo: { papel: 'button', nome: 'Laudo e notas' }, seguro: true, quando: 'Laudo e notas', espera: 2500 },
         { tipo: 'preencher', alvo: { placeholder: 'O que foi encontrado e o que foi feito', dentro: D }, valor: 'Equipamento limpo, pasta térmica trocada e testado por 30 minutos.', quando: 'equipamento limpo', espera: 1500 },

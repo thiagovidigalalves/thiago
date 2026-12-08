@@ -91,6 +91,7 @@ function scriptDaPagina(logoDataUri) {
       for (let n; (n = w.nextNode());) { if (!/Modo superadmin/i.test(n.textContent)) continue; let el = n.parentElement;
         while (el.parentElement && el.parentElement !== document.body && el.parentElement.getBoundingClientRect().height < 140) el = el.parentElement;
         el.style.setProperty('display','none','important'); }
+      ${CEL ? "{ const lg = document.getElementById('__legenda'); if (lg && document.querySelector('[role=\\\"dialog\\\"]')) lg.classList.add('topo'); }" : ''}
       ${CEL ? "document.querySelectorAll('[aria-label=\"Abrir suporte\"]').forEach(b => { let x = b; while (x.parentElement && x.parentElement !== document.body && getComputedStyle(x).position !== 'fixed') x = x.parentElement; x.style.setProperty('display', 'none', 'important'); }); const w2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n; (n = w2.nextNode());) { if (!/Precisa de ajuda\\?/.test(n.textContent)) continue; let el = n.parentElement; while (el.parentElement && el.parentElement !== document.body && getComputedStyle(el).position !== 'fixed') el = el.parentElement; el.style.setProperty('display', 'none', 'important'); }" : ''}
     } catch (e) {} const d = performance.now() - t0; livreEm = d > 40 ? performance.now() + d * 6 : 0; };
     // MutationObserver roda antes da tela ser pintada: o dado novo já aparece desfocado.
@@ -299,6 +300,7 @@ async function executarVisivel(page, a, r, som, clique) {
   if (a.tipo === 'tecla' || a.tipo === 'esperar' || !a.alvo) return C.executar(page, a, r);
   if (a.opcional && !(await C.achar(page, a.alvo).waitFor({ state: 'visible', timeout: 2500 }).then(() => true).catch(() => false))) return;
   let c = await centro(page, a.alvo).catch(() => null);
+  if (CEL && c) await page.evaluate(([x, y]) => { const l = document.getElementById('__legenda'); if (!l) return; const r = l.getBoundingClientRect(); if (y > r.top - 40 && y < r.bottom + 40) l.classList.toggle('topo'); }, c).catch(() => {});
   const comCamera = c && a.camera !== false && process.env.TUTORIAL_CAMERA === '1';
   if (comCamera) { await camera(page, c); c = (await centro(page, a.alvo).catch(() => null)) || c; }
   const caixa = c && a.foco !== false ? await C.achar(page, a.alvo).boundingBox().catch(() => null) : null;

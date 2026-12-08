@@ -395,7 +395,9 @@ async function carregarNomesReais(page) {
 /** Instala a lista de nomes na página (e em cada página nova) sem passar pelo log. */
 async function instalarNomes(context, page, exatos) {
   if (!exatos) return;
-  await instalarFuncionarios(context, page).catch(() => {});
+  // Nomes de funcionários ficam só com o mecanismo novo (nomes de pessoa fixos); o antigo trocava por nomes de empresa no seletor de técnico.
+  const func = await instalarFuncionarios(context, page).catch(() => null);
+  if (func) exatos = exatos.filter(n => !func.has(n));
   const js = `window.__nomesReais = (() => { const e = new Set(${JSON.stringify(exatos)}); const d = new Set(); for (const n of e) { const w = n.split(' '); if (w.length >= 2) d.add(w.slice(0, 2).join(' ')); } return { exatos: e, dois: d }; })();`;
   await context.addInitScript({ content: js });
   await page.evaluate(js).catch(() => {});
@@ -408,7 +410,7 @@ async function instalarNomes(context, page, exatos) {
 const FICTICIOS = ['Marcelo Vasconcelos', 'Helena Brandão', 'Otávio Cavalcanti', 'Isadora Figueiredo', 'Leandro Siqueira', 'Vitória Azevedo', 'Caio Albuquerque', 'Beatriz Montenegro', 'Henrique Valadares', 'Luiza Carvalhães', 'Murilo Bittencourt', 'Sabrina Guimarães', 'Ricardo Pimentel', 'Patrícia Veloso', 'Gabriel Tavares', 'Daniela Rangel', 'Eduardo Pacheco', 'Mariana Fontes', 'Rodrigo Sampaio', 'Aline Cordeiro', 'Felipe Andrade', 'Tatiana Medeiros', 'Leonardo Barros', 'Bianca Soares'];
 async function instalarFuncionarios(context, page) {
   const emp = process.env.TUTORIAL_VER_EMPRESA;
-  if (!emp || process.env.TUTORIAL_FANTASIA === '0') return;
+  if (!emp || process.env.TUTORIAL_FANTASIA === '0') return null;
   const nomes = await page.evaluate(async (emp) => {
     const tok = localStorage.getItem('base44_access_token'), app = '6a8469ea2eec118b03c63b1e';
     try { const q = encodeURIComponent(JSON.stringify({ company_id: emp })); const r = await fetch(`/api/apps/${app}/entities/Employee?q=${q}&limit=2000&fields=nome,name,apelido`, { headers: { 'X-App-Id': app, Authorization: 'Bearer ' + tok } });
@@ -418,7 +420,7 @@ async function instalarFuncionarios(context, page) {
   // Nomes de uma palavra só que são palavra comum ou a marca ("Caixa", "Thiago") ficam como estão, senão trocam texto normal da tela.
   const COMUNS = new Set(['caixa', 'thiago', 'admin', 'gerente', 'vendedor', 'tecnico', 'balcao', 'loja', 'suporte', 'sistema', 'usuario', 'demo', 'teste', 'dono', 'geral', 'financeiro']);
   const unicos = [...new Set(nomes.map(n => norm(n)).filter(n => n.length >= 3 && !COMUNS.has(n)))].sort();
-  if (!unicos.length) return;
+  if (!unicos.length) return null;
   const mapa = []; const primeiros = {};
   unicos.forEach((n, i) => { const f = FICTICIOS[i % FICTICIOS.length] + (i >= FICTICIOS.length ? ' ' + (Math.floor(i / FICTICIOS.length) + 1) : ''); mapa.push([n, f]); const t = n.split(' ')[0]; if (t.length >= 4) (primeiros[t] = primeiros[t] || []).push(f); });
   mapa.sort((x, y) => y[0].length - x[0].length); // nomes longos primeiro
@@ -437,6 +439,7 @@ async function instalarFuncionarios(context, page) {
   await context.addInitScript({ content: js });
   await page.evaluate(js).catch(() => {});
   console.log(`   (funcionários: ${unicos.length} nomes viram fictícios)`);
+  return new Set(unicos);
 }
 
 /** Textos que o fantasia NÃO troca (dados fictícios lançados pelo próprio roteiro: `manter: [...]`). */
