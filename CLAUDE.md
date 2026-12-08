@@ -58,6 +58,12 @@ do sistema THGestor, para a Central de Ajuda dos clientes.
   (nunca venda/nota); a Demonstração faz a venda de R$ 80. Nomes de empresa real NÃO são trocados em tudo (ex.: lista de vendas, contas a pagar com
   funcionários): usar só recortes sem nome. Cliente do plano "fiscalzinho" (segmento fiscal) NÃO vê orçamentos, financeiro nem relatórios (ModuleGuard
   bloqueia): para vender esse pacote, a empresa não pode estar no segmento "Somente fiscal".
+- VÍDEOS DE CELULAR (08/12/2026, App do Técnico): `TUTORIAL_CELULAR=1` no `video.js` grava em pé (720x1280, toque, círculo azul) e entrega 1080x1920,
+  com abertura em pé (`animacoes/abertura-celular.html`). Roteiros em `tutoriais/roteiros-celular/` (fora da Central). Gravar:
+  `TUTORIAL_ROTEIROS=tutoriais/roteiros-celular TUTORIAL_CELULAR=1 TUTORIAL_SEM_VINHETA=1 node tutoriais/video.js app-tecnico`; publicar com o mesmo
+  `TUTORIAL_ROTEIROS`. Ação com `quando: 'palavra'` espera aquela palavra da fala; `assinar` desenha a assinatura; `escolher` aceita `indice`.
+  Nomes de funcionários viram nomes de pessoa fixos (`instalarFuncionarios` em `capturar.js`); o mecanismo antigo ignora esses nomes.
+  O app do técnico na Demonstração mostra "Todos os técnicos" (o robô é Super Admin); o caso "técnico só vê as dele" precisa de login de técnico.
 - Vídeos ligados ao Thiaguinho (manda os vídeos para clientes/grupos) e ao TH Atende: publicar sempre com `publicar-video.js`.
 
 ## REGRA PERMANENTE: o sistema mudou → conferir os tutoriais (pedido do dono)
