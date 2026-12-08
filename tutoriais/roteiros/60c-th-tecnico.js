@@ -1,34 +1,36 @@
-// App do Técnico no celular (pedido do dono, 08/12/2026). Grava com TUTORIAL_CELULAR=1 (tela em pé) na DEMONSTRAÇÃO, com dados fictícios.
+// TH Técnico (app do técnico no celular; pedido do dono, 08/12/2026). `celular: true`: grava com TUTORIAL_CELULAR=1 (tela em pé) na DEMONSTRAÇÃO, com dados fictícios.
+// Prints: TUTORIAL_CELULAR=1 node tutoriais/capturar.js th-tecnico · Vídeo: TUTORIAL_CELULAR=1 TUTORIAL_SEM_VINHETA=1 node tutoriais/video.js th-tecnico
 // Cria UMA OS nova (cliente Joana Exemplo, sem telefone) e trabalha nela: status, peças e serviços, laudo e assinatura.
 // NUNCA toca em: WhatsApp do cliente/técnico (só abre a janela e fecha), PDF (abre aba), Ir para o caixa, Atendimento externo, Agendar, Trocar técnico.
-// Rodar: TUTORIAL_ROTEIROS=tutoriais/roteiros-celular TUTORIAL_CELULAR=1 TUTORIAL_SEM_VINHETA=1 node tutoriais/video.js app-tecnico
 const D = 'dialog';
 module.exports = {
-  id: 'app-tecnico',
-  ordem: 60,
-  grupo: 'App do Técnico',
-  titulo: 'App do Técnico: ordens de serviço no celular',
+  id: 'th-tecnico',
+  ordem: 60.5,
+  celular: true,
+  grupo: 'TH Técnico',
+  titulo: 'TH Técnico: ordens de serviço no celular',
   resumo: 'Ver as OS (as suas ou as de todos), abrir uma OS, lançar peças e serviços, fotos, laudo, assinatura e finalizar.',
-  fala: 'Oi! Aqui é o Thiago, da Thiago Informática. Neste vídeo eu vou te mostrar o aplicativo do técnico, direto no celular: como ver as ordens de serviço, abrir uma OS nova, lançar peças e serviços, pegar a assinatura do cliente e finalizar. E também como o técnico vê só as dele, ou as de todo mundo. Bora lá!',
+  fala: 'Oi! Aqui é o Thiago, da Thiago Informática. Neste vídeo eu vou te mostrar o TH Técnico, o aplicativo do técnico, direto no celular: como ver as ordens de serviço, abrir uma OS nova, lançar peças e serviços, pegar a assinatura do cliente e finalizar. E também como o técnico vê só as dele, ou as de todo mundo. Bora lá!',
   gravaDados: true,
   valoresReais: true,
   semMenu: true,
+  antesDeComecar: 'O técnico precisa ter o usuário cadastrado (Cadastros › Usuários). Para ver só as OS dele, deixe desligada a permissão "Ver todas as OS".',
   empresa: 'EMP_DEMOTHGE_STOR01',
   manter: ['Joana Exemplo', 'Notebook Dell Inspiron', 'Limpeza e troca de pasta térmica', 'Equipamento limpo, pasta térmica trocada e testado por 30 minutos.', 'Emenda Rj45', '120'],
-  assunto: { chave: ['app do técnico', 'aplicativo do técnico', 'app técnico', 'técnico', 'apptecnico'], acoes: ['usar', 'abrir', 'ver', 'lançar', 'assinar', 'finalizar', 'como'], rotas: ['/apptecnico'] },
+  assunto: { chave: ['th técnico', 'th tecnico', 'thtecnico', 'app do técnico', 'aplicativo do técnico', 'app técnico', 'técnico', 'apptecnico'], acoes: ['usar', 'abrir', 'ver', 'lançar', 'assinar', 'finalizar', 'como'], rotas: ['/apptecnico'] },
   passos: [
     {
       ir: '/apptecnico', espera: 15000,
       titulo: 'A tela inicial',
-      texto: 'Busca por número da OS, cliente, equipamento ou telefone.',
-      fala: 'Esse é o aplicativo do técnico, feito pra usar no celular. Em cima fica a busca: dá pra procurar pelo número da OS, pelo nome do cliente, pelo equipamento ou pelo telefone. E esse atalho, Minhas implantações, é pra quem faz instalação: tem o Cheguei, o checklist e a assinatura do cliente.',
+      texto: 'Abra o TH Técnico no celular. Em cima fica a busca: digite o número da OS, o cliente, o equipamento ou o telefone. O atalho Minhas implantações é para quem faz instalação.',
+      fala: 'Esse é o TH Técnico, o aplicativo do técnico, feito pra usar no celular. Em cima fica a busca: dá pra procurar pelo número da OS, pelo nome do cliente, pelo equipamento ou pelo telefone. E esse atalho, Minhas implantações, é pra quem faz instalação: tem o Cheguei, o checklist e a assinatura do cliente.',
       antes: [{ tipo: 'preencher', alvo: { placeholder: /Nº da OS/ }, valor: 'Notebook', quando: 'equipamento', espera: 1500 }],
       marcar: [{ alvo: { placeholder: /Nº da OS/ }, legenda: 'Busca' }, { alvo: { texto: 'Minhas implantações' }, legenda: 'Implantações' }],
       depois: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'Limpar busca' }, seguro: true, espera: 1500 }],
     },
     {
       titulo: 'Os filtros',
-      texto: 'Em aberto, Hoje, Próx. 7 dias, Atrasadas, Aguardando e Prontas.',
+      texto: 'Toque num filtro para ver só aquelas OS: Em aberto, Hoje, Próx. 7 dias, Atrasadas, Aguardando e Prontas.',
       fala: 'Logo abaixo ficam os filtros. Em aberto mostra tudo que ainda não terminou. Hoje, os serviços de hoje. Toca em Atrasadas, pra ver o que já passou do dia marcado. Depois, em Prontas, as que já foram concluídas. E em Aguardando, as que esperam peça ou resposta do cliente.',
       antes: [
         { tipo: 'clicar', alvo: { papel: 'button', nome: 'Atrasadas' }, seguro: true, espera: 1800 },
@@ -40,7 +42,8 @@ module.exports = {
     },
     {
       titulo: 'Todos os técnicos, ou só um',
-      texto: 'Escolha um técnico e veja só as OS dele.',
+      texto: 'No seletor de técnico, escolha Todos os técnicos para ver a equipe inteira, ou o nome de um técnico para ver só as OS dele.',
+      dica: 'Escolha Todos os técnicos de novo para voltar a ver tudo.',
       fala: 'Agora o mais importante. Aqui em Todos os técnicos, você enxerga as ordens de serviço de toda a equipe. Quer ver só as de um técnico? É só escolher o nome dele aqui. E pra voltar a ver tudo, escolhe de novo Todos os técnicos.',
       antes: [
         { tipo: 'escolher', alvo: { css: 'select:has(option[value="todos"])' }, indice: 2, quando: 'escolher o nome', espera: 3500 },
@@ -50,13 +53,14 @@ module.exports = {
     },
     {
       titulo: 'Quem vê o quê',
-      texto: 'A permissão "Ver todas as OS" decide: só as dele ou as de todos.',
+      texto: 'Quem decide é a permissão "Ver todas as OS" (Cadastros › Usuários › Permissões). Desligada, o técnico vê só as dele. Ligada, ele escolhe.',
+      dica: 'Com a permissão desligada, o seletor fica travado no nome do técnico e aparece "minhas OS" no topo.',
       fala: 'E quem decide se o técnico vê só as ordens dele, ou as de todo mundo? É a permissão Ver todas as OS, lá em Cadastros, Usuários, Permissões. Com ela desligada, o técnico entra e o app já mostra só as dele: esse campo fica travado no nome dele, e aparece, minhas OS, aqui em cima. Com ela ligada, ele escolhe entre todos ou só os dele.',
       marcar: [{ alvo: { css: 'select:has(option[value="todos"])' }, legenda: 'Permissão' }],
     },
     {
       titulo: 'O período',
-      texto: 'Hoje, Este mês ou Últimos 90 dias.',
+      texto: 'Toque em Todas as datas e escolha Hoje, Este mês ou Últimos 90 dias. Depois toque em Pronto.',
       fala: 'Ao lado, o período. Toca em Todas as datas, escolhe Hoje, Este mês ou os Últimos noventa dias, e toca em Pronto.',
       antes: [
         { tipo: 'clicar', alvo: { papel: 'button', nome: 'Todas as datas' }, seguro: true, espera: 1500 },
@@ -67,24 +71,25 @@ module.exports = {
     },
     {
       titulo: 'A agenda',
-      texto: 'O mês inteiro, com os dias que têm serviço marcado.',
+      texto: 'Toque em Agenda para ver o mês. Os dias com serviço marcado mostram um número: toque no dia para ver as OS dele.',
       fala: 'Na aba Agenda, você vê o mês inteiro. Os dias com serviço marcado aparecem com um número. Toca num dia, e as ordens dele aparecem logo abaixo.',
       antes: [
         { tipo: 'clicar', alvo: { papel: 'button', nome: 'Agenda', exato: true }, seguro: true, espera: 2500 },
         { tipo: 'clicar', alvo: { css: 'button:has(span.rounded-full)' }, seguro: true, opcional: true, quando: 'Toca num dia', espera: 2500 },
       ],
       marcar: [{ alvo: { texto: /Dezembro 2026/i }, legenda: 'Mês' }],
+      depois: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'Ordens', exato: true }, seguro: true, espera: 2000 }], // volta para a lista de OS (senão a seta Voltar do fim cai na Agenda)
     },
     {
       titulo: 'Nova OS',
-      texto: 'Toque em Nova OS.',
+      texto: 'Toque em Nova OS. No topo dá para falar ou escrever o pedido e a IA preenche (se estiver liberada), ou preencha passo a passo.',
       fala: 'Pra abrir uma OS nova, toca em Nova OS. Olha só: no topo, dá pra falar ou escrever o pedido, e a IA já preenche tudo. Mas eu vou mostrar o jeito completo, passo a passo.',
       antes: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'Nova OS' }, seguro: true, espera: 2500 }],
       marcar: [{ alvo: { css: 'input[placeholder^="Ex.:"]', dentro: D }, legenda: 'Falar ou escrever' }],
     },
     {
       titulo: 'O cliente',
-      texto: 'Digite o nome e toque nele. Cliente novo? Cadastra na hora.',
+      texto: 'Digite o nome e toque no cliente. Cliente novo? Toque em Cadastrar cliente e cadastre na hora, só com o WhatsApp.',
       fala: 'Primeiro, o cliente. Digita o nome, e toca nele. Se ele ainda não tem cadastro, toca em Cadastrar cliente, e cadastra na hora, só com o WhatsApp dele.',
       antes: [
         { tipo: 'preencher', alvo: { placeholder: 'Nome, telefone ou CPF', dentro: D }, valor: 'Joana Exemplo', quando: 'Digita o nome', espera: 2500 },
@@ -95,14 +100,14 @@ module.exports = {
     },
     {
       titulo: 'O técnico responsável',
-      texto: 'Obrigatório: toque no nome do técnico.',
+      texto: 'Toque no nome do técnico responsável. É obrigatório.',
       fala: 'Depois, o técnico responsável. É obrigatório, e são botões grandes: é só tocar no nome.',
       antes: [{ tipo: 'clicar', alvo: { css: 'div.grid.grid-cols-2 > button[aria-pressed]', dentro: D }, seguro: true, quando: 'tocar no nome', espera: 1800 }],
       marcar: [{ alvo: { css: 'div.grid.grid-cols-2 > button[aria-pressed]', dentro: D }, legenda: 'Técnico' }],
     },
     {
       titulo: 'Equipamento e defeito',
-      texto: 'O equipamento e o defeito que o cliente relatou.',
+      texto: 'Digite o equipamento e o defeito relatado. Se o cliente já tem equipamento cadastrado, toque nele.',
       fala: 'Agora, o equipamento e o defeito que o cliente relatou. Se o cliente já tem equipamento cadastrado, ele aparece aqui em cima pra você escolher com um toque.',
       antes: [
         { tipo: 'preencher', alvo: { placeholder: /Equipamento e modelo/, dentro: D }, valor: 'Notebook Dell Inspiron', quando: 'o equipamento', espera: 1200 },
@@ -112,28 +117,29 @@ module.exports = {
     },
     {
       titulo: 'Situação, data e visita',
-      texto: 'Situação, data, Atendimento externo e agendamento.',
+      texto: 'Escolha a situação e a data. Marque Atendimento externo se o serviço for na casa ou na empresa do cliente, e agende a visita se quiser.',
       fala: 'Aqui você escolhe a situação da OS e a data. Se o serviço é na casa ou na empresa do cliente, marca Atendimento externo. E dá pra agendar o dia e a hora da visita.',
       antes: [{ tipo: 'rolar', y: 700, espera: 1200 }],
       marcar: [{ alvo: { css: '[data-externo-nova]', dentro: D }, legenda: 'Atendimento externo' }],
     },
     {
       titulo: 'Abrir a OS',
-      texto: 'Toque em Abrir OS.',
+      texto: 'Toque em Abrir OS. Peças, serviços, fotos e assinatura você coloca depois, com a OS já aberta.',
       fala: 'Tudo certo? Toca em Abrir OS. As peças, os serviços, as fotos e a assinatura você coloca depois, com a OS já aberta.',
       marcar: [{ alvo: { papel: 'button', nome: 'Abrir OS', dentro: D }, legenda: 'Abrir OS' }],
       depois: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'Abrir OS', dentro: D }, aguardarFechar: true, espera: 2500 }],
     },
     {
       titulo: 'A OS aberta',
-      texto: 'Cliente, atendimento externo, status, técnico e agenda.',
+      texto: 'A OS abriu com o número. Em cima ficam o cliente (toque para abrir o cadastro) e o telefone. Abaixo: Atendimento externo, status, técnico responsável e agenda.',
       fala: 'Pronto, a OS foi aberta, e já aparece o número. Em cima, o nome do cliente: tocando nele, abre o cadastro. E o telefone dele abre o WhatsApp. Esse quadro, Atendimento externo, marca se é uma visita. E logo abaixo ficam o status, o técnico responsável e a agenda.',
       antes: [{ tipo: 'esperar', alvo: { texto: 'Peças e serviços' }, limite: 60000, espera: 1200 }],
       marcar: [{ alvo: { papel: 'button', nome: 'Abrir cadastro do cliente' }, legenda: 'Cliente' }, { alvo: { css: '[data-externo-os]' }, legenda: 'Atendimento externo' }],
     },
     {
       titulo: 'O status',
-      texto: 'Toque no status para mudar. O app salva sozinho.',
+      texto: 'Toque no status para mudar: Em andamento, Aguardando peças, Orçamento, Concluída, Entregue. O app salva sozinho.',
+      dica: 'Dependendo da configuração da loja, o app pergunta se você quer avisar o cliente no WhatsApp.',
       fala: 'Pra mudar a situação da OS, é só tocar no status. Em andamento, Aguardando peças, Orçamento, Concluída, Entregue. A cada toque, o app salva sozinho. E dependendo da configuração da loja, ele ainda pergunta se você quer avisar o cliente no WhatsApp.',
       antes: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'Em andamento', exato: true }, seguro: true, quando: 'Em andamento', espera: 2500 }],
       marcar: [{ alvo: { papel: 'button', nome: 'Em andamento', exato: true }, legenda: 'Status' }],
@@ -141,7 +147,7 @@ module.exports = {
     },
     {
       titulo: 'Peças e serviços',
-      texto: 'O serviço, o valor e as peças. O total se atualiza.',
+      texto: 'Toque em Peças e serviços. Escreva o serviço e toque no +, coloque o valor, busque a peça pelo nome ou código e toque nela. Toque em Salvar: o total se atualiza.',
       fala: 'Agora, o coração da OS: Peças e serviços. Toca aqui. Primeiro o serviço: escreve o nome, limpeza e troca de pasta térmica, e aperta o mais. Coloca o valor. Depois a peça: busca pelo nome ou pelo código, e toca nela. Dá pra mudar a quantidade. Tocou em Salvar, o total da OS já se atualiza.',
       antes: [
         { tipo: 'clicar', alvo: { papel: 'button', nome: 'Peças e serviços' }, seguro: true, quando: 'Peças e serviços', espera: 2500 },
@@ -156,7 +162,7 @@ module.exports = {
     },
     {
       titulo: 'Fotos',
-      texto: 'Antes, durante e depois do serviço.',
+      texto: 'Em Fotos, registre o antes, o durante e o depois do serviço, com a câmera do celular ou pela galeria.',
       fala: 'Em Fotos, o técnico registra o antes, o durante e o depois do serviço. Toca em Fotos, escolhe a etapa, e tira a foto na hora, com a câmera do celular. A foto fica guardada na OS.',
       antes: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'Fotos' }, seguro: true, quando: 'Toca em Fotos', espera: 2500 }],
       marcar: [{ alvo: { texto: /Antes/, dentro: D }, legenda: 'Antes · durante · depois' }],
@@ -164,7 +170,7 @@ module.exports = {
     },
     {
       titulo: 'Laudo e notas',
-      texto: 'O que foi encontrado e o que foi feito.',
+      texto: 'Em Laudo e notas, escreva o que foi encontrado e o que foi feito e toque em Salvar. Com a IA ligada, dá para falar o laudo.',
       fala: 'No Laudo e notas, o técnico escreve o que encontrou e o que fez. Aqui, por exemplo: equipamento limpo, pasta térmica trocada e testado. Se a loja usa a inteligência artificial, dá até pra falar o laudo, e ele escreve pra você. Toca em Salvar.',
       antes: [
         { tipo: 'clicar', alvo: { papel: 'button', nome: 'Laudo e notas' }, seguro: true, quando: 'Laudo e notas', espera: 2500 },
@@ -175,7 +181,8 @@ module.exports = {
     },
     {
       titulo: 'A assinatura do cliente',
-      texto: 'O cliente assina com o dedo e a assinatura sai no PDF.',
+      texto: 'Toque em Assinatura, o cliente assina com o dedo no quadro e você toca em Salvar assinatura. Ela sai no PDF da OS.',
+      dica: 'Vire o celular de lado para ter mais espaço para assinar.',
       fala: 'Agora, a assinatura do cliente. Toca em Assinatura, o cliente assina com o dedo no quadro, e você toca em Salvar assinatura. Ela já sai no PDF da OS.',
       antes: [
         { tipo: 'clicar', alvo: { papel: 'button', nome: 'Assinatura' }, seguro: true, quando: 'Toca em Assinatura', espera: 2500 },
@@ -186,7 +193,7 @@ module.exports = {
     },
     {
       titulo: 'WhatsApp, PDF e atualizar',
-      texto: 'Link único da OS para o cliente, PDF pronto e Atualizar.',
+      texto: 'O botão WhatsApp manda ao cliente um link único da OS: ele acompanha, vê as fotos, assina e baixa o PDF. PDF da OS abre o documento pronto, e Atualizar recarrega a OS.',
       fala: 'Embaixo, o botão WhatsApp. Ele manda pro cliente um link único da OS: por ele, o cliente acompanha o andamento, vê as fotos, assina e baixa o PDF. E no PDF da OS, você abre o documento pronto, na hora. Em Atualizar, você recarrega a OS.',
       antes: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'WhatsApp', exato: true }, seguro: true, quando: 'o botão WhatsApp', espera: 2500 }],
       marcar: [{ alvo: { papel: 'button', nome: /Enviar status atual/, dentro: D }, legenda: 'Link da OS' }],
@@ -194,7 +201,7 @@ module.exports = {
     },
     {
       titulo: 'Finalizar',
-      texto: 'Vai para o caixa para receber, ou entrega sem cobrança.',
+      texto: 'Toque em Finalizar. Com valor, vai ao caixa (a mesma tela do PDV) para receber; sem valor, informe o motivo e entregue sem cobrança.',
       fala: 'Terminou o serviço? Toca em Finalizar. Se a OS tem valor, ele leva direto pro caixa, na mesma tela do PDV, pra receber em Pix, cartão, dinheiro, ou deixar a prazo. Se a OS não tem valor, é só dizer o motivo, e entregar sem cobrança.',
       antes: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'Finalizar' }, seguro: true, quando: 'Toca em Finalizar', espera: 2500 }],
       marcar: [{ alvo: { texto: /Ir para o caixa/, dentro: D }, legenda: 'Caixa' }],
@@ -202,8 +209,8 @@ module.exports = {
     },
     {
       titulo: 'De volta à lista',
-      texto: 'A OS aparece na lista, assinada, com técnico e valor.',
-      fala: 'Pra voltar pra lista, toca na seta. Olha a nossa OS lá em cima, já assinada, com o técnico e o valor. É assim, do começo ao fim, o aplicativo do técnico.',
+      texto: 'Toque na seta para voltar à lista: a OS aparece com técnico, valor e a marca de assinada.',
+      fala: 'Pra voltar pra lista, toca na seta. Olha a nossa OS lá em cima, já assinada, com o técnico e o valor. É assim, do começo ao fim, o TH Técnico.',
       antes: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'Voltar' }, seguro: true, quando: 'toca na seta', espera: 3000 }],
       marcar: [{ alvo: { css: 'button.grid' }, legenda: 'Nossa OS' }],
     },

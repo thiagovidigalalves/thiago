@@ -59,9 +59,8 @@ do sistema THGestor, para a Central de Ajuda dos clientes.
   funcionários): usar só recortes sem nome. Cliente do plano "fiscalzinho" (segmento fiscal) NÃO vê orçamentos, financeiro nem relatórios (ModuleGuard
   bloqueia): para vender esse pacote, a empresa não pode estar no segmento "Somente fiscal".
 - VÍDEOS DE CELULAR (08/12/2026, App do Técnico): `TUTORIAL_CELULAR=1` no `video.js` grava em pé (720x1280, toque, círculo azul) e entrega 1080x1920,
-  com abertura em pé (`animacoes/abertura-celular.html`). Roteiros em `tutoriais/roteiros-celular/` (fora da Central). Gravar:
-  `TUTORIAL_ROTEIROS=tutoriais/roteiros-celular TUTORIAL_CELULAR=1 TUTORIAL_SEM_VINHETA=1 node tutoriais/video.js app-tecnico`; publicar com o mesmo
-  `TUTORIAL_ROTEIROS`. Ação com `quando: 'palavra'` espera aquela palavra da fala; `assinar` desenha a assinatura; `escolher` aceita `indice`.
+  com abertura em pé (`animacoes/abertura-celular.html`). Roteiro `tutoriais/roteiros/60c-th-tecnico.js` (id `th-tecnico`, grupo "TH Técnico", `celular:true`; entra na Central e na Ajuda do sistema). Gravar:
+  `TUTORIAL_CELULAR=1 TUTORIAL_SEM_VINHETA=1 node tutoriais/video.js th-tecnico`; prints: `TUTORIAL_CELULAR=1 node tutoriais/capturar.js th-tecnico`; publicar: `node tutoriais/publicar-video.js th-tecnico`. Ação com `quando: 'palavra'` espera aquela palavra da fala; `assinar` desenha a assinatura; `escolher` aceita `indice`.
   Nomes de funcionários viram nomes de pessoa fixos (`instalarFuncionarios` em `capturar.js`); o mecanismo antigo ignora esses nomes.
   O app do técnico na Demonstração mostra "Todos os técnicos" (o robô é Super Admin); o caso "técnico só vê as dele" precisa de login de técnico.
 - Vídeos ligados ao Thiaguinho (manda os vídeos para clientes/grupos) e ao TH Atende: publicar sempre com `publicar-video.js`.

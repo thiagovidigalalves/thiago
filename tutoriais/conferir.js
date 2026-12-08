@@ -26,7 +26,8 @@ const aplicar = process.argv.includes('--aplicar');
 
 function roteiros() {
   return fs.readdirSync(path.join(AQUI, 'roteiros')).filter(f => f.endsWith('.js'))
-    .map(f => { delete require.cache[require.resolve(path.join(AQUI, 'roteiros', f))]; return require(path.join(AQUI, 'roteiros', f)); });
+    .map(f => { delete require.cache[require.resolve(path.join(AQUI, 'roteiros', f))]; return require(path.join(AQUI, 'roteiros', f)); })
+    .filter(r => !r.celular); // roteiros de celular têm captura própria (TUTORIAL_CELULAR=1)
 }
 
 /** Abre todos os grupos e subgrupos do menu lateral e devolve as telas (rota + nome). */

@@ -29,6 +29,7 @@ const SESSAO = path.join(__dirname, '.sessao.json');
 const URL_BASE = (process.env.TUTORIAL_URL || 'https://thgestor.thiagoinformatica.com.br').replace(/\/$/, '');
 const BOTOES_PERIGOSOS = /\bligar|desligar|ativar|desativar|salvar|gravar|cadastrar|excluir|apagar|remover|inativar|finalizar|emitir|emiss[aã]o|enviar|confirmar|cancelar venda|cancelar nota|estornar|inutilizar|pagar|baixar|transmitir|faturar|lan[cç]ar|faltam r\$|gerar|manifestar|arquivar|importar|reabrir|estornar|aplicar margem|substitui|restaurar|conectar|cancelar fila|pausar|encerrar|definir padr|imprimir teste|devolver|transformar em venda/i;
 // Dentro de uma janela (dialog), estes também gravam dados:
+const CEL = process.env.TUTORIAL_CELULAR === '1'; // roteiros com `celular: true`: prints em pé (720x1280, toque)
 const EMPRESA_THIAGO = 'EMP_MT236D4F_KRZBER'; // THIAGO INFORMATICA (do dono): só com `gravaNaThiago` e desfazendo no fim
 const EMPRESA_DEMO = 'EMP_DEMOTHGE_STOR01'; // TH Gestor · Demonstração: a única onde o robô pode salvar dados
 const BOTOES_PERIGOSOS_JANELA = /abrir caixa|fechar caixa|continuar|ok$|sim$/i;
@@ -125,7 +126,7 @@ async function marcar(page, marcas) {
  * mantendo pelo menos 960x540 da tela para dar contexto. `telaInteira: true` no passo desliga.
  */
 function recorte(caixas, passo, tela) {
-  if (!caixas.length || passo.telaInteira) return undefined;
+  if (!caixas.length || passo.telaInteira || CEL) return undefined; // celular: tela inteira
   const M = 60, MIN_W = 1100, MIN_H = 619;
   let x1 = Math.min(...caixas.map(c => c.x)) - M - 50, y1 = Math.min(...caixas.map(c => c.y)) - M;
   let x2 = Math.max(...caixas.map(c => c.x + c.width)) + M + (caixas.some(c => c.legenda) ? 280 : 0), y2 = Math.max(...caixas.map(c => c.y + c.height)) + M; // +280: legendas à direita
@@ -509,15 +510,17 @@ async function entrar(context, page) {
 }
 
 async function main() {
-  const roteiros = carregarRoteiros(process.argv.slice(2));
+  // Roteiro de celular só roda com TUTORIAL_CELULAR=1 (e só ele); os de computador, sem.
+  const roteiros = carregarRoteiros(process.argv.slice(2)).filter(r => !!r.celular === CEL);
   if (!roteiros.length) { console.log('Nenhum roteiro encontrado.'); return; }
   // TUTORIAL_MIC_WAV: microfone de teste (o navegador "ouve" esse áudio): usado para gravar a tela de OS por voz de verdade.
   const wavMic = process.env.TUTORIAL_MIC_WAV ? path.resolve(process.env.TUTORIAL_MIC_WAV) : '';
   const browser = await chromium.launch(wavMic ? { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + wavMic] } : {});
   const context = await browser.newContext({
     ...(wavMic ? { permissions: ['microphone'] } : {}),
-    viewport: { width: 1366, height: 768 },
-    deviceScaleFactor: 2,
+    viewport: CEL ? { width: 720, height: 1280 } : { width: 1366, height: 768 },
+    ...(CEL ? { isMobile: true, hasTouch: true } : {}),
+    deviceScaleFactor: CEL ? 1.5 : 2,
     locale: 'pt-BR',
     ...(fs.existsSync(SESSAO) ? { storageState: SESSAO } : {}),
   });

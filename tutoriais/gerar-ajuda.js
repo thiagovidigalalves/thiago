@@ -24,7 +24,7 @@ try { execFileSync('python3', [path.join(__dirname, 'otimizar.py')], { stdio: 'i
 
 const dados = roteiros.map(r => ({
   id: r.id, grupo: r.grupo || 'Outros', titulo: r.titulo, resumo: r.resumo || '', antes: r.antesDeComecar || '',
-  destaque: !!r.destaque,
+  destaque: !!r.destaque, celular: !!r.celular,
   // Na Central vai a cópia leve (videos-web, cabe no limite da página e carrega rápido no celular).
   video: fs.existsSync(path.join(RAIZ, 'ajuda', 'videos-web', r.id + '.mp4')) ? `videos-web/${r.id}.mp4` : '',
   capa: fs.existsSync(path.join(RAIZ, 'ajuda', 'videos-web', r.id + '.jpg')) ? `videos-web/${r.id}.jpg` : '',
@@ -161,6 +161,7 @@ main{min-width:0}
 .num{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--vermelho);color:#fff;font:800 20px var(--f-titulo);display:grid;place-items:center;border:3px solid var(--card);box-shadow:0 3px 10px rgba(215,38,46,.4)}
 .passo h3{margin:6px 0 4px;font:700 20px/1.3 var(--f-titulo)}
 .passo p{margin:0;max-width:70ch}
+.passo img.cel{max-width:380px;margin:0 auto}
 .passo img{display:block;width:100%;border-radius:12px;border:1px solid var(--borda);cursor:zoom-in;box-shadow:var(--sombra)}
 .caixa{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:16px}
 .caixa svg{margin-top:2px;width:20px;height:20px}
@@ -263,7 +264,7 @@ function tutorial(t){
    + '<div class="indice"><b>Neste tutorial</b><ol>'+t.passos.map((p,n)=>'<li><a href="#'+t.id+'/'+(n+1)+'">'+esc(p.titulo)+'</a></li>').join('')+'</ol></div>'
    + t.passos.map((p,n) => '<section class="passo" id="p'+(n+1)+'"><div class="passo-topo"><div class="num">'+(n+1)+'</div><div>'
       + '<h3>'+esc(p.titulo)+'</h3><p>'+esc(p.texto)+'</p></div></div>'
-      + (p.img ? '<img loading="lazy" src="'+p.img+'" alt="Passo '+(n+1)+': '+esc(p.titulo)+'">' : p.semPrint ? '' : '<div class="sem-img">Imagem deste passo ainda não capturada.</div>')
+      + (p.img ? '<img'+(t.celular?' class="cel"':'')+' loading="lazy" src="'+p.img+'" alt="Passo '+(n+1)+': '+esc(p.titulo)+'">' : p.semPrint ? '' : '<div class="sem-img">Imagem deste passo ainda não capturada.</div>')
       + (p.atencao ? '<div class="caixa aten">'+SVG_ATEN+'<div><b>Atenção:</b> '+esc(p.atencao)+'</div></div>' : '')
       + (p.dica ? '<div class="caixa dica">'+SVG_DICA+'<div><b>Dica:</b> '+esc(p.dica)+'</div></div>' : '')
       + '</section>').join('')
