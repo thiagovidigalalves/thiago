@@ -315,9 +315,16 @@ async function executar(page, acao, roteiro) {
   if (acao.opcional && acao.alvo && !(await achar(page, acao.alvo).waitFor({ state: 'visible', timeout: 2500 }).then(() => true).catch(() => false))) return;
   if (acao.tipo === 'tecla') { await page.keyboard.press(acao.tecla); await page.waitForTimeout(acao.espera || 900); return; }
   // `rolar`: rola a tela com a roda do mouse (ex.: DRE, onde a tabela fica abaixo de um aviso).
-  if (acao.tipo === 'rolar') { await page.mouse.move(900, 500); await page.mouse.wheel(0, acao.y || 600); await page.waitForTimeout(acao.espera || 900); return; }
+  if (acao.tipo === 'rolar') { const vp = page.viewportSize() || { width: 1366, height: 768 }; await page.mouse.move(vp.width / 2, vp.height * 0.6); await page.mouse.wheel(0, acao.y || 600); await page.waitForTimeout(acao.espera || 900); return; }
   // `esperar`: tela que demora a abrir; espera o alvo aparecer (até 40 s) antes de seguir.
   if (acao.tipo === 'esperar') { await achar(page, acao.alvo).waitFor({ state: 'visible', timeout: acao.limite || 40000 }).catch(() => console.log('   (não apareceu a tempo)')); await page.waitForTimeout(acao.espera || 500); return; }
+  // `assinar`: desenha uma assinatura com o dedo (mouse com toque) dentro do quadro (canvas) alvo.
+  if (acao.tipo === 'assinar') {
+    const cv = achar(page, acao.alvo); await cv.scrollIntoViewIfNeeded().catch(() => {}); const b = await cv.boundingBox();
+    if (b) { const pts = [[.14, .6], [.22, .3], [.3, .72], [.4, .28], [.48, .68], [.58, .34], [.68, .64], [.78, .4], [.88, .52]]; const xy = ([x, y]) => [b.x + b.width * x, b.y + b.height * y];
+      await page.mouse.move(...xy(pts[0])); await page.mouse.down(); for (const q of pts) await page.mouse.move(...xy(q), { steps: 10 }); await page.mouse.up(); }
+    await page.waitForTimeout(acao.espera || 800); return;
+  }
   const el = achar(page, acao.alvo);
   if (acao.clicar !== undefined || acao.tipo === 'clicar') {
     const texto = (await el.innerText().catch(() => '')) + ' ' + (await el.getAttribute('aria-label').catch(() => '') || '');
@@ -340,7 +347,7 @@ async function executar(page, acao, roteiro) {
   } else if (acao.tipo === 'preencher') {
     await el.fill(acao.valor || '');
   } else if (acao.tipo === 'escolher') {
-    await el.selectOption({ label: acao.valor });
+    await el.selectOption(acao.indice !== undefined ? { index: acao.indice } : { label: acao.valor }); // `indice`: escolhe pela posição (os nomes na tela viram fictícios)
   } else if (acao.tipo === 'tecla') {
     await page.keyboard.press(acao.tecla);
   }

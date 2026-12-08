@@ -3,14 +3,15 @@
 // Uso: node tutoriais/testar-roteiro.js <id> [até-o-passo] [print-final.png]
 // ATENÇÃO: lança de verdade (como o vídeo). Só na Demonstração (ou Thiago Informática com gravaNaThiago).
 const C = require('./capturar.js'); const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const dir = path.join(__dirname, 'roteiros');
+const dir = process.env.TUTORIAL_ROTEIROS ? path.resolve(process.env.TUTORIAL_ROTEIROS) : path.join(__dirname, 'roteiros');
+const CEL = process.env.TUTORIAL_CELULAR === '1';
 const [id, ate, out] = process.argv.slice(2);
 const f = fs.readdirSync(dir).find(f => f.endsWith('.js') && require(path.join(dir, f)).id === id);
 if (!f) { console.log('roteiro não achado: ' + id); process.exit(1); }
 const r = require(path.join(dir, f));
 process.env.TUTORIAL_VER_EMPRESA = r.empresa || process.env.TUTORIAL_VER_EMPRESA || 'EMP_DEMOTHGE_STOR01';
 (async () => {
-  const b = await chromium.launch(); const ctx = await b.newContext({ storageState: C.SESSAO, viewport: { width: 1366, height: 768 }, locale: 'pt-BR' });
+  const b = await chromium.launch(); const ctx = await b.newContext({ storageState: C.SESSAO, viewport: CEL ? { width: 720, height: 1280 } : { width: 1366, height: 768 }, ...(CEL ? { isMobile: true, hasTouch: true } : {}), locale: 'pt-BR' });
   const p = await ctx.newPage(); p.on('dialog', d => d.accept().catch(() => {}));
   let falhas = 0; const n = Math.min(Number(ate || r.passos.length), r.passos.length);
   for (let i = 0; i < n; i++) {

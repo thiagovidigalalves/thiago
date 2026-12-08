@@ -30,7 +30,10 @@ const RAIZ = path.resolve(__dirname, '..');
 const SAIDA = path.join(RAIZ, 'ajuda', 'videos');
 const CACHE = path.join(__dirname, '.cache-audio');
 const SONS = path.join(__dirname, 'audio');
-const W = 1366, H = 768;
+// MODO CELULAR (TUTORIAL_CELULAR=1): grava a tela em pé 720x1280 com toque e entrega 1080x1920 (App do Técnico, PDV móvel...).
+const CEL = process.env.TUTORIAL_CELULAR === '1';
+const W = CEL ? 720 : 1366, H = CEL ? 1280 : 768;
+const OW = CEL ? 1080 : W, OH = CEL ? 1920 : H;
 
 const duracao = f => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim()) || 0;
 const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -54,6 +57,7 @@ function scriptDaPagina(logoDataUri) {
   const extras = C.lerExtrasPrivacidade();
   return `
   (() => {
+    window.__CEL = ${CEL ? 'true' : 'false'};
     window.__desfocar = ${C.desfocarNaPagina.toString()};
     window.__desfArgs = { extras: ${JSON.stringify(extras)}, tudo: true, campos: true, fantasia: ${process.env.TUTORIAL_FANTASIA !== '0'} }; // começa no modo mais rígido
     const css = \`
@@ -76,6 +80,7 @@ function scriptDaPagina(logoDataUri) {
       @keyframes __onda{to{transform:scale(4);opacity:0}}
       #__tutorial_marcas > *{animation:__pop .35s cubic-bezier(.3,1.6,.5,1)}
       @keyframes __pop{from{transform:scale(.6);opacity:0}}
+      ${CEL ? '#__legenda{font-size:25px;width:92vw;padding:18px 22px;border-radius:22px}#__legenda b{font-size:29px}#__legenda .n{width:50px;height:50px;line-height:50px;font-size:26px}.__onda{width:30px;height:30px;margin:-15px 0 0 -15px}#__cortina b{font-size:50px}#__cortina span{font-size:26px}#__cortina img{height:150px}' : ''}
     \`;
     let pend = false, livreEm = 0;
     // Tela pesada (milhares de linhas): se uma passada demora, espera antes da próxima (não trava a página).
@@ -86,6 +91,7 @@ function scriptDaPagina(logoDataUri) {
       for (let n; (n = w.nextNode());) { if (!/Modo superadmin/i.test(n.textContent)) continue; let el = n.parentElement;
         while (el.parentElement && el.parentElement !== document.body && el.parentElement.getBoundingClientRect().height < 140) el = el.parentElement;
         el.style.setProperty('display','none','important'); }
+      ${CEL ? "document.querySelectorAll('[aria-label=\"Abrir suporte\"]').forEach(b => { let x = b; while (x.parentElement && x.parentElement !== document.body && getComputedStyle(x).position !== 'fixed') x = x.parentElement; x.style.setProperty('display', 'none', 'important'); }); const w2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n; (n = w2.nextNode());) { if (!/Precisa de ajuda\\?/.test(n.textContent)) continue; let el = n.parentElement; while (el.parentElement && el.parentElement !== document.body && getComputedStyle(el).position !== 'fixed') el = el.parentElement; el.style.setProperty('display', 'none', 'important'); }" : ''}
     } catch (e) {} const d = performance.now() - t0; livreEm = d > 40 ? performance.now() + d * 6 : 0; };
     // MutationObserver roda antes da tela ser pintada: o dado novo já aparece desfocado.
     new MutationObserver(() => { if (!pend) { pend = true; queueMicrotask(tick); } })
@@ -101,6 +107,7 @@ function scriptDaPagina(logoDataUri) {
       const cur = document.createElement('div'); cur.id = '__cursor';
       cur.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>';
       cur.style.left = (sessionStorage.getItem('__cx') || ${W / 2}) + 'px'; cur.style.top = (sessionStorage.getItem('__cy') || ${H / 2}) + 'px';
+      ${CEL ? "cur.innerHTML = '<div style=\"width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.55);border:5px solid rgba(37,99,235,.95);box-shadow:0 0 0 8px rgba(37,99,235,.25);margin:-20px 0 0 -20px\"></div>';" : ''}
       document.body.appendChild(cur);
       const l = document.createElement('div'); l.id = '__legenda'; l.className = 'oculta'; l.innerHTML = '<div class="n"></div><div><b></b><span></span></div>';
       document.body.appendChild(l);
@@ -129,6 +136,8 @@ async function legenda(page, n, titulo, texto) {
     l.querySelector('.n').textContent = n; l.querySelector('.n').style.display = n ? 'block' : 'none';
     l.querySelector('b').textContent = titulo; l.querySelector('span').textContent = texto || '';
     l.classList.remove('oculta');
+    // Celular: com uma janela de baixo aberta (Sheet), a legenda sobe pro topo para não tampar o que está sendo preenchido.
+    if (window.__CEL) l.classList.toggle('topo', !!document.querySelector('[role="dialog"]'));
   }, [n, titulo, texto]).catch(() => {});
 }
 
@@ -393,7 +402,7 @@ async function gravar(r, s) {
     const img = [path.join(__dirname, '.limpo', r.id, 'passo-1.png'), path.join(RAIZ, 'ajuda', 'img', r.id, 'passo-1.png')].find(f => fs.existsSync(f));
     const dados = { titulo: r.titulo, grupo: r.grupo, resumo: r.resumo, img: img ? path.relative(path.join(__dirname, 'animacoes'), img) : '', fala: textoIntro, falaDur: falaIntro.dur };
     try {
-      execFileSync('node', [path.join(__dirname, 'animar.js'), 'abertura-tutorial', JSON.stringify(dados), 'abertura'], { env: { ...process.env, ANIMAR_SAIDA: dirAbertura }, stdio: ['ignore', 'ignore', 'inherit'] });
+      execFileSync('node', [path.join(__dirname, 'animar.js'), CEL ? 'abertura-celular' : 'abertura-tutorial', JSON.stringify(dados), 'abertura'], { env: { ...process.env, ANIMAR_SAIDA: dirAbertura }, stdio: ['ignore', 'ignore', 'inherit'] });
       abertura = path.join(dirAbertura, 'abertura.mp4');
       console.log('   ✨ abertura animada pronta');
     } catch (e) { console.log('   (sem abertura animada: ' + String(e.message).split('\n')[0] + ')'); }
@@ -408,7 +417,7 @@ async function gravar(r, s) {
   const dirTmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'video-'));
   const browser = await chromium.launch();
   const context = await browser.newContext({
-    viewport: { width: W, height: H }, locale: 'pt-BR', recordVideo: { dir: dirTmp, size: { width: W, height: H } },
+    viewport: { width: W, height: H }, locale: 'pt-BR', recordVideo: { dir: dirTmp, size: { width: W, height: H } }, ...(CEL ? { isMobile: true, hasTouch: true, deviceScaleFactor: 1 } : {}),
     ...(fs.existsSync(C.SESSAO) ? { storageState: C.SESSAO } : {}),
   });
   await context.addInitScript({ content: scriptDaPagina(logoUri) });
@@ -512,7 +521,7 @@ async function gravar(r, s) {
       let posFala = 0;
       for (const a of p.antes || []) {
         // Clique junto com a voz: se a fala diz o nome do botão ("clica em Nova conta"), espera essa hora (no máx. 6 s).
-        const nomeAlvo = a.tipo === 'clicar' && a.alvo && typeof a.alvo.nome === 'string' ? a.alvo.nome : null;
+        const nomeAlvo = a.quando || (a.tipo === 'clicar' && a.alvo && typeof a.alvo.nome === 'string' ? a.alvo.nome : null); // `quando`: palavra da fala em que a ação acontece (qualquer tipo de ação)
         const q = nomeAlvo ? quandoDiz(fala, nomeAlvo, posFala) : null;
         if (q) { posFala = q.fim; const falta = inicio + q.t - 0.6 - agora(); if (falta > 0) await espera(Math.min(6, falta) * 1000); }
         // Espera de tela (IA pesquisando, salvando): o tempo parado depois da fala é cortado do vídeo.
@@ -520,6 +529,7 @@ async function gravar(r, s) {
         else await executarVisivel(page, a, r, som, s.clique);
       }
       await C.prepararTela(page);
+      if (CEL) await page.evaluate(() => { const l = document.getElementById('__legenda'); if (l && document.querySelector('[role="dialog"]')) l.classList.add('topo'); else if (l) l.classList.remove('topo'); }).catch(() => {});
       await espera(400);
       // Página recarregou sozinha no meio do passo (ex.: limite de acessos, tela que recarrega): tira a cortina.
       await cortina(page, false);
@@ -602,7 +612,7 @@ async function gravar(r, s) {
     const junto = final.replace(/\.mp4$/, '.tmp.mp4');
     const todas = [...partes, final];
     const ent = todas.flatMap(f => ['-i', f]);
-    const fil = todas.map((_, k) => `[${k}:v]scale=${W}:${H},fps=25,setsar=1[v${k}];[${k}:a]aresample=44100[a${k}]`).join(';') + ';' + todas.map((_, k) => `[v${k}][a${k}]`).join('') + `concat=n=${todas.length}:v=1:a=1[v][a]`;
+    const fil = todas.map((_, k) => `[${k}:v]scale=${OW}:${OH}:flags=lanczos,fps=25,setsar=1[v${k}];[${k}:a]aresample=44100[a${k}]`).join(';') + ';' + todas.map((_, k) => `[v${k}][a${k}]`).join('') + `concat=n=${todas.length}:v=1:a=1[v][a]`;
     execFileSync('ffmpeg', ['-y', '-v', 'error', ...ent, '-filter_complex', fil,
       '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', junto], { stdio: 'inherit' });
     fs.renameSync(junto, final);
