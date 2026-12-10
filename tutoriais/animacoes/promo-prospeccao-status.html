@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Thiago Informática · Propaganda de prospecção (status e Instagram)</title>
+<meta name="tamanho" content="1080x1920">
+<!-- Propaganda de PROSPECÇÃO em pé (1080x1920, ~58 s) para Status do WhatsApp e Stories/Reels, na voz do Thiago (pedido do dono, 10/12/2026,
+     pela ferramenta de prospecção: docs/agentes/TUTORIAL_PROSPECCAO.md). Telas reais da Demonstração (.limpo), dados fictícios.
+     Textos dentro da área segura (longe das bordas de cima e de baixo, onde ficam os botões do Instagram). Legendas grandes: muita gente vê sem som.
+     Falas em promo-prospeccao-falas.json, durações em promo-prospeccao-dur.json. Gravar: node tutoriais/animar.js promo-prospeccao-status -->
+<style>
+  :root{--azul-0:#020823;--azul-1:#04103a;--azul-2:#0c2a7a;--azul-3:#1f56c8;--ciano:#38bdf8;--vermelho:#ef4444;--verde:#22c55e;--ouro:#fbbf24;--roxo:#8b5cf6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--azul-0);font-family:"Inter",system-ui,sans-serif;color:#fff}
+  #fundo{position:fixed;inset:0;background:radial-gradient(1200px 1400px at 40% 30%,#123a9c 0%,#071a55 45%,var(--azul-0) 100%)}
+  #part{position:fixed;inset:0}
+  .cena{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .cena.ativa{opacity:1}
+  .cena.saindo{animation:sai .5s cubic-bezier(.6,0,.9,.4) forwards}
+  @keyframes sai{to{opacity:0;transform:scale(1.15);filter:blur(14px)}}
+  .cam{position:absolute;inset:0;transform-origin:50% 45%}
+  .ativa .cam{animation:foco 1s cubic-bezier(.2,.8,.2,1) both, dolly 9s 1s linear both}
+  @keyframes foco{from{filter:blur(18px) brightness(1.4);transform:scale(1.2)}to{filter:none;transform:scale(1.02)}}
+  @keyframes dolly{from{transform:scale(1.02)}to{transform:scale(1.06)}}
+  @keyframes sobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+  @keyframes pulso{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+  @keyframes carro{from{offset-distance:0%}to{offset-distance:100%}}
+  #vinheta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);z-index:50}
+  #grao{position:fixed;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:51;opacity:.07;mix-blend-mode:overlay}
+  #luz{position:fixed;inset:-20%;pointer-events:none;z-index:49;background:linear-gradient(100deg,transparent 35%,rgba(120,180,255,.18) 45%,rgba(255,220,160,.14) 50%,transparent 60%);transform:translateX(-100%)}
+  #luz.passa{animation:luz 1.5s ease-in-out}
+  @keyframes luz{to{transform:translateX(100%)}}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:60;pointer-events:none}
+  #flash.on{animation:flash .45s ease-out}
+  @keyframes flash{0%{opacity:.8}100%{opacity:0}}
+  #marca{position:fixed;left:50px;top:130px;z-index:56;display:flex;align-items:center;gap:16px;opacity:0;transition:opacity .6s}
+  #marca img{height:78px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.55))}
+  #marca span{font:700 22px/1.2 "Inter";opacity:.92;border-left:2px solid rgba(255,255,255,.3);padding-left:16px}
+  #marca.on{opacity:1}
+  #progresso{position:fixed;left:0;bottom:0;height:6px;width:0;background:linear-gradient(90deg,var(--azul-3),var(--ciano),var(--ouro));z-index:57}
+  .tag{display:inline-flex;align-items:center;gap:12px;font:800 28px/1 "Inter";letter-spacing:.12em;text-transform:uppercase;color:var(--ciano);background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.45);padding:13px 24px;border-radius:999px}
+  .tag i{width:12px;height:12px;border-radius:50%;background:var(--ciano);box-shadow:0 0 14px var(--ciano)}
+  .tag.ouro{color:#fde68a;background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.55)}.tag.ouro i{background:var(--ouro);box-shadow:0 0 14px var(--ouro)}
+  .tag.verde{color:#86efac;background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.55)}.tag.verde i{background:var(--verde);box-shadow:0 0 14px var(--verde)}
+  h2{font:900 88px/1.04 "Inter";letter-spacing:-.02em;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+  h2 em{font-style:normal;background:linear-gradient(90deg,var(--ouro),#fff3c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2 em.c{background:linear-gradient(90deg,#38bdf8,#e0f2fe);-webkit-background-clip:text;background-clip:text}
+  .titulo{position:absolute;left:70px;right:70px;top:250px;z-index:10}
+  .titulo>*{opacity:0}
+  .ativa .titulo>*{animation:sobe .7s cubic-bezier(.2,1.2,.4,1) forwards}
+  .ativa .titulo>*:nth-child(2){animation-delay:.2s}
+  .titulo h2{margin-top:22px}
+  .vidro{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.22);border-radius:40px;backdrop-filter:blur(8px);box-shadow:0 40px 100px rgba(0,0,0,.45)}
+  /* logo */
+  #c0{background:#01040f}
+  #c0 .logo{position:absolute;left:110px;top:560px;width:860px;opacity:0;filter:drop-shadow(0 14px 40px rgba(0,0,0,.7))}
+  .ativa#c0 .logo{animation:logoEntra 1.6s .2s cubic-bezier(.2,1.2,.3,1) forwards}
+  @keyframes logoEntra{0%{opacity:0;transform:scale(2.2);filter:blur(30px) brightness(3)}60%{opacity:1;filter:blur(0) brightness(1.6) drop-shadow(0 0 60px rgba(56,189,248,.9))}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 14px 40px rgba(0,0,0,.7))}}
+  #c0 .anel{position:absolute;left:540px;top:800px;width:20px;height:20px;margin:-10px;border-radius:50%;border:4px solid var(--ciano);opacity:0}
+  .ativa#c0 .anel{animation:anel 1.6s .9s ease-out forwards}
+  @keyframes anel{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(90)}}
+  #c0 .let{position:absolute;left:60px;right:60px;top:1090px;text-align:center;font:900 82px/1.05 "Inter";letter-spacing:-.02em;opacity:0;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+  #c0 .let em{font-style:normal;color:var(--ouro)}
+  .ativa#c0 .let{animation:sobe .8s 1.7s forwards}
+  /* tela real recortada */
+  .tela{position:absolute;left:60px;right:60px;top:600px;height:760px;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.25),0 0 80px rgba(56,189,248,.3);opacity:0}
+  .ativa .tela{animation:telaEntra 1s .3s cubic-bezier(.2,1,.3,1) forwards}
+  @keyframes telaEntra{from{opacity:0;transform:translateY(140px) scale(.9)}to{opacity:1;transform:none}}
+  .tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform 3s cubic-bezier(.4,0,.2,1),opacity .5s}
+  .tela.zoom img{transform:scale(var(--z,1.15))}
+  .tela.larga{height:540px}.tela.doc{height:630px}.tela.pdv{height:700px}.tela img.cont{object-fit:contain;background:#fff}
+  .tela img.b{opacity:0}
+  .tela.troca img.a{opacity:0}.tela.troca img.b{opacity:1}
+  .alvo{position:absolute;border:6px solid var(--ouro);border-radius:16px;box-shadow:0 0 0 4000px rgba(2,8,35,.4),0 0 40px rgba(251,191,36,.95);opacity:0;pointer-events:none;transition:all .5s cubic-bezier(.3,1.2,.4,1)}
+  .alvo.on{opacity:1}
+  /* chips grandes (legenda) */
+  .fila{position:absolute;left:60px;right:60px;top:1420px;display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+  .cp{padding:24px 38px;border-radius:999px;font:900 44px/1 "Inter";background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.32);opacity:0;transform:scale(.5);text-shadow:0 4px 14px rgba(0,0,0,.4)}
+  .cp.on{animation:pop .5s cubic-bezier(.2,1.7,.4,1) forwards}
+  .cp.v{background:linear-gradient(90deg,#16a34a,#22c55e);border-color:transparent}.cp.a{background:linear-gradient(90deg,#2563eb,#38bdf8);border-color:transparent}.cp.o{background:linear-gradient(90deg,#f59e0b,#fbbf24);border-color:transparent;color:#1c1917;text-shadow:none}.cp.r{background:linear-gradient(90deg,#dc2626,#f87171);border-color:transparent}.cp.p{background:linear-gradient(90deg,#7c3aed,#a78bfa);border-color:transparent}
+  .nota{position:absolute;left:70px;right:70px;text-align:center;font:900 70px/1.12 "Inter";opacity:0;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .nota em{font-style:normal;color:var(--ouro)}
+  .nota.on{animation:sobe .6s forwards}
+  /* mosaico de ramos */
+  .mosaico{position:absolute;left:60px;right:60px;top:600px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .ramo{height:250px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:900 50px/1 "Inter";opacity:0;transform:scale(.5) rotate(-4deg)}
+  .ramo b{font-size:112px;line-height:1;font-weight:400}
+  .ramo.on{animation:pop .55s cubic-bezier(.2,1.7,.4,1) forwards}
+  /* selo */
+  .selo{position:absolute;right:90px;top:1170px;padding:22px 34px;border-radius:24px;background:linear-gradient(90deg,#16a34a,#22c55e);font:900 50px/1 "Inter";transform:rotate(-6deg) scale(.3);opacity:0;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .selo.on{animation:carimbo .5s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes carimbo{to{opacity:1;transform:rotate(-6deg) scale(1)}}
+  /* cartões ilustrados: ponto e rastreamento */
+  .cart{position:absolute;left:60px;right:60px;height:430px;border-radius:40px;overflow:hidden;opacity:0;transform:translateY(80px)}
+  .cart.on{animation:sobe .7s cubic-bezier(.2,1.2,.4,1) forwards}
+  #pt{top:600px;display:flex;align-items:center;gap:40px;padding:40px 50px}
+  .face{flex:0 0 250px;height:250px;border-radius:50%;border:8px solid var(--verde);display:grid;place-items:center;font-size:140px;position:relative;box-shadow:0 0 60px rgba(34,197,94,.55);background:rgba(34,197,94,.12)}
+  .face::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:4px solid var(--verde);animation:pulso 1.6s ease-out infinite}
+  .hora b{display:block;font:900 130px/1 "Inter";letter-spacing:-.03em}
+  .hora small{display:block;font:800 40px/1.2 "Inter";color:#86efac;margin-top:10px}
+  .hora span{display:block;font:700 34px/1.2 "Inter";color:#bfdbfe;margin-top:10px}
+  #mp{top:1070px}
+  #mp svg{position:absolute;inset:0;width:100%;height:100%}
+  .carro{position:absolute;left:0;top:0;font-size:84px;offset-path:path("M 70 340 C 250 360, 300 180, 480 230 S 760 120, 900 90");offset-rotate:0deg;offset-anchor:50% 50%;animation:carro 3.2s .3s ease-in-out forwards;opacity:0}
+  .cart.on .carro{opacity:1}
+  .lbl{position:absolute;left:34px;top:26px;font:900 44px/1 "Inter";text-shadow:0 4px 14px rgba(0,0,0,.6)}
+  .lbl2{position:absolute;right:34px;bottom:26px;font:800 36px/1 "Inter";color:#bbf7d0;background:rgba(0,0,0,.45);padding:12px 20px;border-radius:16px}
+  /* suporte */
+  .pino{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:330px;line-height:1;opacity:0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+  .pino.on{animation:pop .7s cubic-bezier(.2,1.7,.4,1) forwards}
+  .onda{position:absolute;left:540px;top:830px;width:60px;height:60px;margin:-30px;border-radius:50%;border:6px solid var(--ouro);opacity:0}
+  .onda.on{animation:pulso 1.8s ease-out infinite}
+  .sup{position:absolute;left:60px;right:60px;top:1060px;display:flex;flex-direction:column;gap:22px;align-items:center}
+  /* final */
+  #c8 .logo{position:absolute;left:150px;top:300px;width:780px;filter:drop-shadow(0 14px 40px rgba(0,0,0,.7));opacity:0}
+  .ativa#c8 .logo{animation:logoEntra 1.4s .1s cubic-bezier(.2,1.2,.3,1) forwards}
+  #c8 .frase{position:absolute;left:60px;right:60px;top:760px;text-align:center;font:900 100px/1.05 "Inter";letter-spacing:-.02em;opacity:0;text-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #c8 .frase em{font-style:normal;color:var(--ouro)}
+  .ativa#c8 .frase{animation:sobe .8s .9s forwards}
+  #c8 .fone{position:absolute;left:70px;right:70px;top:1150px;display:flex;align-items:center;gap:30px;padding:36px 46px;border-radius:999px;background:linear-gradient(90deg,#15803d,#22c55e);box-shadow:0 30px 80px rgba(34,197,94,.45);opacity:0;transform:scale(.6)}
+  #c8 .fone i{font-style:normal;font-size:96px}
+  #c8 .fone small{display:block;font:700 38px/1 "Inter";color:#dcfce7}
+  #c8 .fone b{display:block;white-space:nowrap;font:900 76px/1.05 "Inter";letter-spacing:-.01em;margin-top:6px}
+  #c8 .fone.on{animation:pop .7s cubic-bezier(.2,1.5,.4,1) forwards}
+  #c8 .sub{position:absolute;left:0;right:0;top:1450px;text-align:center;font:700 38px/1.3 "Inter";color:#cbd5e1;opacity:0}
+  #c8 .sub.on{animation:sobe .7s forwards}
+</style>
+</head>
+<body>
+<div id="fundo"></div><canvas id="part" width="1080" height="1920"></canvas>
+
+<!-- 0: abertura -->
+<section class="cena" id="c0"><div class="cam">
+  <img class="logo" src="logo.png" alt="Thiago Informática Sistemas"><div class="anel"></div>
+  <div class="let">Sua empresa<br><em>no controle.</em></div>
+</div></section>
+
+<!-- 1: serve para qualquer negócio -->
+<section class="cena" id="c1"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Pra qualquer negócio</div><h2>Serve pro <em>seu</em> também.</h2></div>
+  <div class="mosaico">
+    <div class="ramo vidro" id="r1"><b>🛒</b>Mercado</div>
+    <div class="ramo vidro" id="r2"><b>🔧</b>Oficina</div>
+    <div class="ramo vidro" id="r3"><b>📱</b>Assistência</div>
+    <div class="ramo vidro" id="r4"><b>🍽️</b>Restaurante</div>
+    <div class="ramo vidro" id="r5"><b>🚗</b>Autoescola</div>
+    <div class="ramo vidro" id="r6"><b>🏊</b>Piscina</div>
+  </div>
+  <div class="nota" id="n1" style="top:1450px">E o <em>seu</em> também. ✅</div>
+</div></section>
+
+<!-- 2: caixa e estoque -->
+<section class="cena" id="c2"><div class="cam">
+  <div class="titulo"><div class="tag"><i></i>Vendas e estoque</div><h2>Caixa rápido,<br><em>estoque certinho.</em></h2></div>
+  <div class="tela pdv" id="t2" style="--ox:20%;--oy:9%"><img class="a" src="../.limpo/promo-loja/pdv.png" alt="" style="transform:scale(1.9)"><img class="b cont" src="../.limpo/promo-loja/grade.png" alt=""></div>
+  <div class="fila" style="top:1360px"><div class="cp a" id="c2a">⚡ Caixa rápido</div><div class="cp o" id="c2b">📦 Estoque certinho</div><div class="cp v" id="c2c">🤝 Fiado sob controle</div></div>
+</div></section>
+
+<!-- 3: financeiro -->
+<section class="cena" id="c3"><div class="cam">
+  <div class="titulo"><div class="tag verde"><i></i>Financeiro completo</div><h2>Quanto entrou,<br>saiu e <em>sobrou.</em></h2></div>
+  <div class="tela larga" id="t3" style="--z:1.06"><img class="a" src="../.limpo/promo-liberado/fluxo.png" alt=""></div>
+  <div class="fila" style="top:1240px"><div class="cp v" id="c3a">⬆️ Entrou</div><div class="cp r" id="c3b">⬇️ Saiu</div><div class="cp a" id="c3c">💰 Sobrou</div></div>
+</div></section>
+
+<!-- 4: nota fiscal -->
+<section class="cena" id="c4"><div class="cam">
+  <div class="titulo"><div class="tag ouro"><i></i>Fiscal</div><h2>Nota fiscal<br><em>sem complicação.</em></h2></div>
+  <div class="tela doc" id="t4" style="--z:1.05"><img class="a" src="../.limpo/promo-liberado/documento.png" alt=""></div>
+  <div class="selo" id="selo4">✅ Autorizada</div>
+  <div class="fila"><div class="cp o" id="c4a">🧾 NFC-e</div><div class="cp p" id="c4b">📄 NF-e</div><div class="cp v" id="c4c">Poucos cliques</div></div>
+</div></section>
+
+<!-- 5: WhatsApp com IA (o diferencial) -->
+<section class="cena" id="c5"><div class="cam">
+  <div class="titulo"><div class="tag ouro"><i></i>O diferencial</div><h2>WhatsApp com <em>inteligência artificial.</em></h2></div>
+  <div class="tela larga" id="t5" style="--z:1.06"><img class="a" src="../.limpo/promo/cobrancas.png" alt=""></div>
+  <div class="fila" style="top:1240px"><div class="cp v" id="c5a">💬 Atende no WhatsApp</div><div class="cp p" id="c5b">🤖 Inteligência artificial</div><div class="cp a" id="c5c">⚡ Responde na hora</div><div class="cp o" id="c5d">🔔 Mensagens automáticas</div></div>
+</div></section>
+
+<!-- 6: ponto e rastreamento -->
+<section class="cena" id="c6"><div class="cam">
+  <div class="titulo" style="top:210px"><div class="tag"><i></i>Também tem</div><h2>Ponto e <em class="c">rastreamento.</em></h2></div>
+  <div class="cart vidro" id="pt" style="top:560px">
+    <div class="face">🙂</div>
+    <div class="hora"><b>08:02</b><small>✅ Ponto registrado</small><span>⏱️ Ponto dos funcionários</span></div>
+  </div>
+  <div class="cart vidro" id="mp" style="top:1040px;background:linear-gradient(160deg,#0e2f6e,#0a1d4a)">
+    <svg viewBox="0 0 960 430" preserveAspectRatio="none">
+      <defs><pattern id="gr" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/></pattern></defs>
+      <rect width="960" height="430" fill="url(#gr)"/>
+      <path d="M70 340 C 250 360, 300 180, 480 230 S 760 120, 900 90" fill="none" stroke="#38bdf8" stroke-width="10" stroke-dasharray="6 18" stroke-linecap="round"/>
+      <circle cx="900" cy="90" r="16" fill="#22c55e"/><circle cx="70" cy="340" r="14" fill="#ef4444"/>
+    </svg>
+    <div class="carro">🚗</div>
+    <div class="lbl">📍 Rastreamento de veículos</div>
+    <div class="lbl2">● Ao vivo no mapa</div>
+  </div>
+</div></section>
+
+<!-- 7: suporte pessoalmente em Prata -->
+<section class="cena" id="c7"><div class="cam">
+  <div class="titulo"><div class="tag verde"><i></i>Suporte de verdade</div><h2>Pessoalmente,<br>em <em>Prata.</em></h2></div>
+  <div class="onda" id="o7"></div><div class="pino" id="p7">📍</div>
+  <div class="sup">
+    <div class="cp r" id="s7a" style="font-size:50px">🚫 Sem robô de outro estado</div>
+    <div class="cp v" id="s7b" style="font-size:50px">🤝 Equipe pronta pra te atender</div>
+  </div>
+</div></section>
+
+<!-- 8: final -->
+<section class="cena" id="c8"><div class="cam">
+  <img class="logo" src="logo.png" alt="Thiago Informática Sistemas">
+  <div class="frase">Quer ver<br><em>funcionando?</em></div>
+  <div class="fone" id="fn8"><i>💬</i><div><small>Me chama no WhatsApp</small><b>(34) 99777-3262</b></div></div>
+  <div class="sub" id="sb8">THGestor · Thiago Informática<br>Do jeito que você precisar, a gente monta.</div>
+</div></section>
+
+<div id="luz"></div><div id="vinheta"></div><canvas id="grao" width="480" height="854"></canvas><div id="flash"></div>
+<div id="marca"><img src="logo.png" alt=""><span>THGestor<br>Sistema de Gestão</span></div>
+<div id="progresso"></div>
+<script>
+  const F = [
+  "Oi! Eu sou o Thiago, da Thiago Informática, aqui de Prata.",
+  "Eu tenho um sistema que serve pra qualquer negócio: mercado, oficina, assistência, restaurante… o seu também.",
+  "Caixa rápido, estoque certinho, cobrança do fiado sem dor de cabeça.",
+  "O financeiro completo: você sabe quanto entrou, quanto saiu e quanto sobrou.",
+  "Nota fiscal em poucos cliques, sem complicação.",
+  "E o diferencial: atendimento pelo WhatsApp com inteligência artificial, que responde seu cliente na hora, e mensagens automáticas.",
+  "Tem também o ponto dos funcionários e o rastreamento dos seus carros.",
+  "E aqui você não fala com robô de outro estado: o suporte é pessoalmente, em Prata, com equipe pronta.",
+  "Quer ver funcionando? Me chama no WhatsApp! Do jeito que você precisar, a gente monta."
+];
+  const DUR = [4.05, 7.55, 4.99, 5.56, 3.4, 8.05, 4.21, 6.77, 5.15];
+  const ini = [0.3]; for (let k = 1; k < DUR.length; k++) ini.push(+(ini[k - 1] + DUR[k - 1] + 0.4).toFixed(2));
+  const CENAS = ini.map((t, k) => ['c' + k, k ? t - 0.15 : 0]);
+  window.DURACAO = Math.ceil(ini[ini.length - 1] + DUR[DUR.length - 1] + 2.8);
+  window.CAPA = ini[5] + 4.5;
+  window.MUSICA = 'musica-empolgante';
+  window.VOL_MUSICA = 0.5;
+  window.DUCK = true;
+  // efeitos tonais (nada de "sopro"): [atraso em s depois da fala começar, som, volume]
+  const efeitos = {
+    0: [[0, 'pop', .5], [.3, 'impacto', .5], [1.7, 'sino', .5]],
+    1: [[3.0, 'pop', .6], [3.9, 'pop', .6], [4.6, 'pop', .6], [5.6, 'pop', .6], [6.0, 'pop', .6], [6.3, 'pop', .6], [6.6, 'fx-ding', .7]],
+    2: [[.9, 'brilho', .5], [1.1, 'pop', .6], [2.2, 'clique', .7], [2.4, 'pop', .6], [3.5, 'pop', .6], [4.2, 'moeda', .6]],
+    3: [[.8, 'brilho', .5], [2.4, 'pop', .6], [3.4, 'pop', .6], [4.5, 'moeda', .8]],
+    4: [[.8, 'brilho', .5], [1.5, 'clique', .7], [2.0, 'fx-ding', .8], [2.2, 'pop', .6], [2.6, 'pop', .6]],
+    5: [[.8, 'brilho', .5], [2.2, 'pop', .6], [3.9, 'pop', .6], [5.3, 'pop', .6], [6.6, 'zap', .7]],
+    6: [[.8, 'pop', .6], [1.0, 'clique', .6], [2.3, 'pop', .6], [3.0, 'fx-ding', .6]],
+    7: [[1.6, 'pop', .5], [3.8, 'sino', .7], [5.0, 'pop', .6]],
+    8: [[0, 'impacto', .5], [1.0, 'pop', .7], [2.5, 'sino', .6]],
+  };
+  window.SONS = [{ t: 0.2, som: 'impacto', vol: .5 }, { t: 1.0, som: 'brilho', vol: .5 }];
+  ini.forEach((t, k) => { window.SONS.push({ t, fala: F[k] }); if (k) window.SONS.push({ t: Math.max(0, t - .15), som: 'toque', vol: .7 }); (efeitos[k] || []).forEach(([d, som, vol]) => window.SONS.push({ t: t + d, som, vol: vol ?? 1 })); });
+
+  const cv = document.getElementById('part'), g = cv.getContext('2d');
+  const P = Array.from({ length: 110 }, () => ({ x: Math.random() * 1080, y: Math.random() * 1920, r: .8 + Math.random() * 2.6, v: .2 + Math.random() * .9, a: .15 + Math.random() * .5 }));
+  const gr = document.getElementById('grao'), gg = gr.getContext('2d'), ruido = gg.createImageData(480, 854);
+  (function quadro() {
+    g.clearRect(0, 0, 1080, 1920);
+    for (const p of P) { p.y -= p.v; if (p.y < -10) { p.y = 1930; p.x = Math.random() * 1080; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = `rgba(160,200,255,${p.a})`; g.fill(); }
+    for (let i = 0; i < ruido.data.length; i += 4) { const v = Math.random() * 255; ruido.data[i] = ruido.data[i + 1] = ruido.data[i + 2] = v; ruido.data[i + 3] = 255; }
+    gg.putImageData(ruido, 0, 0); requestAnimationFrame(quadro);
+  })();
+  const $ = id => document.getElementById(id);
+  const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  const luz = () => { const l = $('luz'); l.classList.remove('passa'); void l.offsetWidth; l.classList.add('passa'); };
+  const on = (id, c = 'on') => $(id).classList.add(c);
+  const zoom = id => $(id).classList.add('zoom');
+  const troca = id => $(id).classList.add('troca');
+
+  // Ações de cada cena (ms depois que a cena entra), alinhadas às palavras da fala.
+  const ACOES = {
+    c0: [],
+    c1: [[3000, () => on('r1')], [3900, () => on('r2')], [4600, () => on('r3')], [5600, () => on('r4')], [6000, () => on('r5')], [6300, () => on('r6')], [6600, () => { on('n1'); flash(); }]],
+    c2: [[1100, () => on('c2a')], [2200, () => troca('t2')], [2400, () => on('c2b')], [3500, () => on('c2c')]],
+    c3: [[900, () => zoom('t3')], [2400, () => on('c3a')], [3400, () => on('c3b')], [4500, () => { on('c3c'); flash(); }]],
+    c4: [[900, () => zoom('t4')], [1500, () => on('c4a')], [2000, () => { on('selo4'); flash(); }], [2200, () => on('c4b')], [2600, () => on('c4c')]],
+    c5: [[900, () => zoom('t5')], [2200, () => on('c5a')], [3900, () => on('c5b')], [5300, () => on('c5c')], [6600, () => { on('c5d'); flash(); }]],
+    c6: [[800, () => on('pt')], [2300, () => on('mp')]],
+    c7: [[1600, () => on('s7a')], [3800, () => { on('p7'); on('o7'); flash(); }], [5000, () => on('s7b')]],
+    c8: [[1000, () => on('fn8')], [2500, () => on('sb8')]],
+  };
+
+  window.comecar = () => {
+    const t0 = performance.now();
+    (function barra() { const k = Math.min(1, (performance.now() - t0) / (window.DURACAO * 1000)); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
+    CENAS.forEach(([id, t], k) => setTimeout(() => {
+      const anterior = k ? $(CENAS[k - 1][0]) : null;
+      if (anterior) { anterior.classList.add('saindo'); setTimeout(() => anterior.classList.remove('ativa', 'saindo'), 560); }
+      $(id).classList.add('ativa');
+      if (k > 0) { flash(); luz(); }
+      $('marca').classList.toggle('on', k > 0 && id !== 'c8');
+      (ACOES[id] || []).forEach(([ms, fn]) => setTimeout(fn, ms));
+    }, t * 1000));
+  };
+</script>
+</body>
+</html>

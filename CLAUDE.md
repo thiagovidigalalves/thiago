@@ -142,3 +142,6 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
   O Thiaguinho do Super Admin também envia: "manda o vídeo da grade para 34 99999-0000" (ou "... pra Maria 34...").
   POR ENQUANTO vai só a mensagem com o link (pedido do dono). A chave "Mandar o arquivo do vídeo junto"
   (Super Admin › Vídeos do Thiaguinho, `SystemSettings.videos_whatsapp_com_arquivo`) liga o vídeo + capa ▶ (`capa_mini`).
+- PROPAGANDA DE PROSPECÇÃO (pedido do dono pela ferramenta de prospecção, 10/12/2026): `promo-prospeccao-status` (animação `tutoriais/animacoes/promo-prospeccao-status.html`,
+  falas em `promo-prospeccao-falas.json`, durações em `promo-prospeccao-dur.json`; pedido original em `docs/agentes/TUTORIAL_PROSPECCAO.md` do app). 57 s em pé, cortes `-parte1/-parte2`
+  (até 30 s, para o Status). Usa prints de `.limpo/` (Demonstração). Pendentes do dono: foto da equipe (a cena "Suporte em Prata" usa letreiro, sem foto) e confirmar o número na tela (34) 99777-3262.
