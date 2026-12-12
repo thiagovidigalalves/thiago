@@ -27,7 +27,7 @@ const dados = roteiros.map(r => ({
   destaque: !!r.destaque, celular: !!r.celular,
   // Na Central vai a cópia leve (videos-web, cabe no limite da página e carrega rápido no celular).
   video: fs.existsSync(path.join(RAIZ, 'ajuda', 'videos-web', r.id + '.mp4')) ? `videos-web/${r.id}.mp4` : '',
-  capa: fs.existsSync(path.join(RAIZ, 'ajuda', 'videos-web', r.id + '.jpg')) ? `videos-web/${r.id}.jpg` : '',
+  capa: '', // sem capa: a página da Central tem limite de 511 arquivos (as capas .jpg ficam só no repositório)
   passos: r.passos.map((p, i) => {
     const png = `img/${r.id}/passo-${i + 1}.png`, webp = `img-web/${r.id}/passo-${i + 1}.webp`;
     const img = web && fs.existsSync(path.join(RAIZ, 'ajuda', webp)) ? webp : png;
@@ -259,7 +259,7 @@ function tutorial(t){
   $('#conteudo').innerHTML = '<article class="tutorial">'
    + '<a class="voltar" href="#">← Todos os tutoriais</a>'
    + '<div class="cab-tut"><div class="ic">'+ic(t.grupo)+'</div><div><small>'+esc(t.grupo)+' · '+passosCom(t)+'</small><h2>'+esc(t.titulo)+'</h2><p class="resumo">'+esc(t.resumo)+'</p></div></div>'
-   + (t.video ? '<div class="video"><video controls preload="none" playsinline'+(t.capa?' poster="'+t.capa+'"':'')+' src="'+t.video+'"></video><small>Assista ao vídeo com narração ou siga os passos com imagens logo abaixo.</small></div>' : '')
+   + (t.video ? '<div class="video"><video controls preload="metadata" playsinline'+(t.capa?' poster="'+t.capa+'"':'')+' src="'+t.video+'"></video><small>Assista ao vídeo com narração ou siga os passos com imagens logo abaixo.</small></div>' : '')
    + (t.antes ? '<div class="antes"><b>Antes de começar:</b> '+esc(t.antes)+'</div>' : '')
    + '<div class="indice"><b>Neste tutorial</b><ol>'+t.passos.map((p,n)=>'<li><a href="#'+t.id+'/'+(n+1)+'">'+esc(p.titulo)+'</a></li>').join('')+'</ol></div>'
    + t.passos.map((p,n) => '<section class="passo" id="p'+(n+1)+'"><div class="passo-topo"><div class="num">'+(n+1)+'</div><div>'

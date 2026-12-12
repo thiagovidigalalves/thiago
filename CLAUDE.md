@@ -47,6 +47,12 @@ do sistema THGestor, para a Central de Ajuda dos clientes.
   `bash tutoriais/lote-videos.sh <ids>`). Antes de gravar cadastro, renomear na Demonstração o que o teste criou (nome igual
   bloqueia o Cadastrar). Faltam: entrada-nfe (Thiago Informática + estorno), emitir-nota, os só-mostrar e os do Super Admin.
   Os vídeos entrar-no-sistema e esqueci-a-senha no repositório foram gravados no teste (não publicados): regravar.
+- LOTE DE ESTOQUE (pedido do dono, 12/12/2026): gravados no estilo sem zoom, publicados no Thiaguinho e na Central, com prints novos: a-comprar-chegou, lista-a-comprar,
+  cadastrar-produto, grade-de-produtos, ajuste-estoque, etiquetas, perdas-e-consumo, balanco, devolucao-fornecedor. A Central tem limite de 511 arquivos por versão:
+  por isso as capas `.jpg` dos vídeos NÃO vão mais para a página (`gerar-ajuda.js`, vídeo com `preload="metadata"`); as capas continuam em `ajuda/videos-web/` no repositório.
+  Para o a-comprar-chegou funcionar, a Demonstração precisa de 2 itens "comprado" na lista A comprar (Fone TWS M25 x10 e Emenda RJ45 x50, fornecedor Distribuidora Exemplo);
+  depois de gravar, devolver o Fone para "comprado". Ajuda de dentro do sistema: textos e prints novos aplicados no app (p1/p2/p3/p5/imagens.js, teste = 77 tutoriais), SEM publicar o app.
+  Ainda sem vídeo no estilo novo: entrada-nfe, emitir-nota, os só-mostrar e os do Super Admin, os financeiros/funcionários da lista de `tutoriais/lote-videos.sh`.
 - PROPAGANDA DO SISTEMA DE PONTO (pedido do dono, 30/11/2026): `promo-ponto-status` (animação em `tutoriais/animacoes/promo-ponto-status.html`,
   falas em `promo-ponto-falas.json`, durações em `promo-ponto-dur.json`). Produto revendido pela Thiago Informática (iDFace da Control iD),
   NÃO é tela do THGestor. Só afirmar o que está no modelo de proposta (`base44/shared/propostaProduto.js`). A frase "Conforme a Portaria
