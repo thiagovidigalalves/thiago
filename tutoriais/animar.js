@@ -46,8 +46,12 @@ function garantirSons() {
   if (tam) { W = +tam[1]; H = +tam[2]; }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'anim-'));
   const browser = await chromium.launch();
-  const context = await browser.newContext({ viewport: { width: W, height: H }, recordVideo: { dir: tmp, size: { width: W, height: H } } });
+  // ANIMAR_HQ=1: qualidade máxima (Instagram/turbinar). Em vez de gravar a tela (o gravador do navegador limita a ~1 Mb/s),
+  // controla o relógio da página quadro a quadro e tira um print de cada quadro (30 fps exatos), depois codifica em H.264 de alto bitrate.
+  const HQ = process.env.ANIMAR_HQ === '1';
+  const context = await browser.newContext(HQ ? { viewport: { width: W, height: H } } : { viewport: { width: W, height: H }, recordVideo: { dir: tmp, size: { width: W, height: H } } });
   const page = await context.newPage();
+  if (HQ) await page.clock.install({ time: 0 });
   const t0 = Date.now();
   await page.goto('file://' + html + (params ? '#' + encodeURIComponent(params) : ''), { waitUntil: 'load' });
   await page.waitForLoadState('networkidle').catch(() => {});
@@ -60,17 +64,34 @@ function garantirSons() {
   const volMusica = await page.evaluate(() => window.VOL_MUSICA || 0.18);
   // window.DUCK: a música abaixa sozinha enquanto a voz fala e sobe nas pausas (sidechain), para música animada.
   const duck = await page.evaluate(() => !!window.DUCK).catch(() => false);
-  const inicio = (Date.now() - t0) / 1000;
+  let inicio = (Date.now() - t0) / 1000;
+  let video = null, bruto = null, quadros = null;
   await page.evaluate(() => window.comecar && window.comecar());
-  if (capa != null) {
+  if (HQ) {
+    inicio = 0;
+    quadros = path.join(tmp, 'q'); fs.mkdirSync(quadros);
+    const total = Math.round(dur * 30), dt = 1000 / 30;
+    for (let n = 0; n < total; n++) {
+      await page.clock.runFor(dt);
+      await page.evaluate((agora) => {
+        window.__ini = window.__ini || new Map();
+        for (const a of document.getAnimations()) {
+          if (!window.__ini.has(a)) window.__ini.set(a, agora - (Number(a.currentTime) || 0));
+          a.pause(); a.currentTime = agora - window.__ini.get(a);
+        }
+      }, (n + 1) * dt);
+      await page.screenshot({ path: path.join(quadros, String(n).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 96 });
+      if (n % 150 === 0) console.log(`   quadro ${n}/${total}`);
+    }
+    if (capa != null) { fs.mkdirSync(SAIDA, { recursive: true }); }
+    await context.close(); await browser.close();
+  } else if (capa != null) {
     await espera(capa * 1000);
     fs.mkdirSync(SAIDA, { recursive: true });
     await page.screenshot({ path: path.join(SAIDA, `${saidaNome}.png`) });
     await espera(Math.max(0, (dur - capa) * 1000));
   } else await espera(dur * 1000);
-  const video = page.video();
-  await context.close(); await browser.close();
-  const bruto = await video.path();
+  if (!HQ) { video = page.video(); await context.close(); await browser.close(); bruto = await video.path(); }
 
   // Efeitos padrão da vinheta, se a página não definir os seus.
   const lista = sons || [{ t: 0.25, som: 'transicao' }, { t: 1.05, som: 'impacto' }, { t: 1.55, som: 'brilho' }, { t: 2.6, som: 'pop' }];
@@ -94,12 +115,12 @@ function garantirSons() {
     } else rotulos.push('[mus]');
   } else rotulos.push(...vozes);
   const saida = path.join(SAIDA, `${saidaNome}.mp4`);
-  const args = ['-y', '-v', 'error', '-ss', inicio.toFixed(2), '-i', bruto, ...entradas];
+  const args = ['-y', '-v', 'error', ...(HQ ? ['-framerate', '30', '-i', path.join(quadros, '%05d.jpg')] : ['-ss', inicio.toFixed(2), '-i', bruto]), ...entradas];
   if (rotulos.length) {
     filtros.push(`${rotulos.join('')}amix=inputs=${rotulos.length}:normalize=0${duck ? ',alimiter=limit=0.7:level=false,loudnorm=I=-14:TP=-1.5:LRA=9' : ''},apad[a]`); // padrão novo (com DUCK): volume final nivelado
-    args.push('-filter_complex', filtros.join(';'), '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '160k');
+    args.push('-filter_complex', filtros.join(';'), '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', HQ ? '256k' : '160k', ...(HQ ? ['-ar', '48000'] : []));
   }
-  args.push('-t', String(dur), '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', saida);
+  args.push('-t', String(dur), '-r', '30', '-c:v', 'libx264', ...(HQ ? ['-preset', 'slow', '-crf', '15', '-maxrate', '16M', '-bufsize', '32M', '-profile:v', 'high', '-level', '4.2'] : ['-preset', 'medium', '-crf', '20']), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', saida);
   execFileSync('ffmpeg', args, { stdio: 'inherit' });
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(`✅ ${path.relative(RAIZ, saida)} · ${duracao(saida).toFixed(1)} s · ${(fs.statSync(saida).size / 1048576).toFixed(1)} MB`);
