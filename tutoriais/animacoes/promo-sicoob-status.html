@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Parceria Thiago Informática + Sicoob Coopacredi (status, voz do Thiago)</title>
+<meta name="tamanho" content="1080x1920">
+<!-- Propaganda de STATUS/Reels (1080x1920, ~32 s), pedido do dono em 14/12/2026: parceria Thiago Informática + Sicoob Coopacredi.
+     Voz do Thiago (clone profissional). Telas SIMULADAS sobre a foto real da maquininha (sicoob/maquininha.jpg); dados fictícios.
+     Afirmações (Pix/boleto via API sem remessa e retorno, PDV → maquininha Smart com baixa, sistema dentro da maquininha: delivery,
+     pedidos, garçom, caixa, estoque) vieram do próprio dono: ele confirma antes de postar. Logo Sicoob: print enviado por ele.
+     Falas: promo-sicoob-falas.json · durações: promo-sicoob-dur.json · gravar: ANIMAR_HQ=1 node tutoriais/animar.js promo-sicoob-status "" sicoob -->
+<style>
+  :root{--bg:#04141a;--verde:#00ae9d;--verde2:#7dc242;--laranja:#ff8a2a;--ouro:#ffd08a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:"Inter",system-ui,sans-serif;color:#fff}
+  .cena{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .cena.ativa{opacity:1;animation:entra .7s ease-out}
+  .cena.saindo{animation:sai .5s ease-in forwards}
+  @keyframes entra{from{opacity:0}to{opacity:1}}
+  @keyframes sai{to{opacity:0}}
+  @keyframes sobe{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+  #fundo{position:fixed;inset:0;background:radial-gradient(900px 900px at 80% 12%,rgba(0,174,157,.45),transparent 60%),radial-gradient(900px 900px at 10% 90%,rgba(255,138,42,.22),transparent 60%),linear-gradient(180deg,#05202a,#04141a 60%,#020b0f)}
+  #grade{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 75%)}
+  #part{position:fixed;inset:0}
+  #vinheta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.55) 100%)}
+  #progresso{position:fixed;left:0;bottom:0;height:8px;width:0;background:linear-gradient(90deg,var(--verde),var(--laranja));z-index:50}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
+  #flash.on{animation:fl .6s ease-out}
+  @keyframes fl{0%{opacity:.5}100%{opacity:0}}
+  /* selo das duas marcas no topo */
+  #topo{position:fixed;left:0;right:0;top:70px;display:flex;justify-content:center;align-items:center;gap:26px;z-index:20;opacity:0;transition:opacity .6s}
+  #topo.on{opacity:1}
+  #topo img.t{height:78px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+  #topo img.s{height:70px;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.5)}
+  #topo b{font:800 40px "Inter";color:var(--ouro)}
+  .tit{position:absolute;left:70px;right:70px;top:190px;font:900 82px/1.06 "Inter";letter-spacing:-.02em;text-shadow:0 8px 40px rgba(0,0,0,.7);opacity:0}
+  .tit em{font-style:normal;background:linear-gradient(90deg,#5ff0dc,var(--verde2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tit small{display:block;margin-top:16px;font:600 40px/1.25 "Inter";color:#bfe9e3;letter-spacing:0}
+  .ativa .tit{animation:sobe 1s .15s cubic-bezier(.2,.9,.3,1) forwards}
+  /* cena 1: abertura */
+  #c0 .logos{position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;gap:34px}
+  #c0 .logos .t{width:680px;filter:drop-shadow(0 14px 40px rgba(0,0,0,.7));opacity:0}
+  #c0 .logos .s{width:680px;border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 90px rgba(0,174,157,.45);opacity:0}
+  #c0 .x{font:900 120px/1 "Inter";color:var(--ouro);opacity:0;text-shadow:0 0 40px rgba(255,208,138,.6)}
+  .ativa#c0 .t{animation:pop .9s .2s cubic-bezier(.2,.9,.3,1) forwards}
+  .ativa#c0 .x{animation:pop .7s .7s forwards}
+  .ativa#c0 .s{animation:pop .9s 1.0s cubic-bezier(.2,.9,.3,1) forwards}
+  #c0 .parc{position:absolute;left:0;right:0;top:1330px;text-align:center;font:900 98px/1.05 "Inter";letter-spacing:-.02em;opacity:0}
+  #c0 .parc em{font-style:normal;background:linear-gradient(90deg,var(--ouro),var(--laranja));-webkit-background-clip:text;background-clip:text;color:transparent}
+  #c0 .parc small{display:block;margin-top:22px;font:600 44px "Inter";color:#bfe9e3;letter-spacing:0}
+  .ativa#c0 .parc{animation:sobe 1s 1.6s forwards}
+  /* cena 2: WhatsApp */
+  .zap{position:absolute;left:60px;right:60px;top:560px;height:1050px;border-radius:44px;background:#0b141a;border:2px solid rgba(255,255,255,.12);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 100px rgba(0,174,157,.28);overflow:hidden;display:flex;flex-direction:column}
+  .zap .cab{background:#1f2c34;padding:26px 34px;display:flex;align-items:center;gap:22px}
+  .zap .av{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,var(--verde),#087a6e);display:grid;place-items:center;font:800 36px "Inter"}
+  .zap .nome{font:700 38px "Inter"}.zap .on{font:400 27px "Inter";color:#8fd9a8}
+  .zap .corpo{flex:1;padding:30px 28px;display:flex;flex-direction:column;gap:20px;background:#0b141a;background-image:radial-gradient(rgba(255,255,255,.04) 2px,transparent 2px);background-size:34px 34px}
+  .bolha{max-width:78%;padding:22px 28px;border-radius:26px;font:500 36px/1.3 "Inter";opacity:0;transform:translateY(20px);transition:all .5s cubic-bezier(.2,.9,.3,1)}
+  .bolha.v{opacity:1;transform:none}
+  .cli{align-self:flex-end;background:#005c4b;border-bottom-right-radius:6px}
+  .bot{align-self:flex-start;background:#202c33;border-bottom-left-radius:6px}
+  .bot b{color:#5ff0dc}
+  .bot .val{font:900 50px "Inter";color:#fff;margin:6px 0}
+  .pixcard{display:flex;gap:24px;align-items:center}
+  #qr{width:190px;height:190px;border-radius:14px;background:#fff;padding:10px;flex:none}
+  .pixcard .tx{font:600 30px/1.3 "Inter"}.pixcard .tx span{display:block;font:500 26px "Inter";color:#9fb3ad;margin-top:8px}
+  .btn{display:inline-block;margin-top:12px;background:var(--verde);color:#00282a;font:800 32px "Inter";padding:14px 28px;border-radius:14px}
+  .pago{align-self:center;background:linear-gradient(90deg,#10b981,#7dc242);color:#05260f;font:900 40px "Inter";padding:22px 36px;border-radius:24px;max-width:none;box-shadow:0 0 60px rgba(125,194,66,.55)}
+  .chips{position:absolute;left:60px;right:60px;top:1650px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0}
+  .chips span{background:rgba(0,174,157,.22);border:2px solid rgba(95,240,220,.55);color:#cffaf3;font:800 30px "Inter";padding:10px 20px;border-radius:40px;white-space:nowrap}
+  .ativa .chips{animation:sobe .9s 2.4s forwards}
+  /* maquininha */
+  .mq{position:absolute;left:50%;top:450px;width:730px;height:1935px;transform:translateX(-50%) scale(.78);transform-origin:50% 0;border-radius:46px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 140px rgba(0,174,157,.4);opacity:0}
+  .mq img{position:absolute;inset:0;width:100%;height:100%}
+  .ativa .mq{animation:mqin 1s .1s cubic-bezier(.2,.9,.3,1) forwards}
+  @keyframes mqin{from{opacity:0;transform:translateX(-50%) translateY(120px) scale(.7)}to{opacity:1;transform:translateX(-50%) scale(.78)}}
+  .tela{position:absolute;left:84px;top:560px;width:564px;height:1310px;border-radius:26px;overflow:hidden;background:#07151b}
+  .estado{position:absolute;inset:0;padding:40px 34px;opacity:0;transition:opacity .45s;display:flex;flex-direction:column}
+  .estado.v{opacity:1}
+  .st{font:700 30px "Inter";color:#7fb3ab;display:flex;justify-content:space-between;margin-bottom:30px}
+  .big{font:900 62px/1.08 "Inter";margin:10px 0 14px}
+  .valor{font:900 120px/1 "Inter";color:#fff;letter-spacing:-.03em;margin:28px 0}
+  .linha{display:flex;justify-content:space-between;font:600 34px "Inter";padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#cfe6e2}
+  .env{margin-top:auto;background:var(--verde);color:#00282a;font:900 44px "Inter";text-align:center;padding:30px;border-radius:22px}
+  .nfc{margin:60px auto 20px;width:300px;height:300px;border-radius:50%;border:8px solid var(--verde);display:grid;place-items:center;font:900 140px "Inter";color:var(--verde);box-shadow:0 0 0 0 rgba(0,174,157,.6);animation:onda 1.4s infinite}
+  @keyframes onda{0%{box-shadow:0 0 0 0 rgba(0,174,157,.65)}100%{box-shadow:0 0 0 90px rgba(0,174,157,0)}}
+  .ok{margin:70px auto 20px;width:300px;height:300px;border-radius:50%;background:linear-gradient(135deg,#10b981,#7dc242);display:grid;place-items:center;font:900 190px "Inter";color:#05260f;box-shadow:0 0 90px rgba(125,194,66,.7)}
+  .cen{text-align:center}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .tile{height:260px;border-radius:30px;background:linear-gradient(145deg,#0f3a42,#0a2229);border:2px solid rgba(95,240,220,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:800 38px "Inter";opacity:.35;transition:all .4s}
+  .tile i{font-style:normal;font-size:90px}
+  .tile.v{opacity:1;background:linear-gradient(145deg,#0c8f83,#0a5a54);border-color:#5ff0dc;box-shadow:0 0 50px rgba(0,174,157,.7);transform:scale(1.05)}
+  /* aviso flutuante de baixa */
+  .aviso{position:absolute;left:70px;right:70px;top:1560px;background:rgba(5,38,15,.92);border:3px solid #7dc242;border-radius:30px;padding:30px 36px;font:800 44px/1.2 "Inter";color:#d9ffb9;box-shadow:0 0 70px rgba(125,194,66,.5);opacity:0;transform:translateY(40px);transition:all .6s cubic-bezier(.2,.9,.3,1);z-index:5}
+  .aviso.v{opacity:1;transform:none}
+  /* final */
+  #c4 .logos{position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;gap:30px}
+  #c4 .t{width:680px;filter:drop-shadow(0 14px 40px rgba(0,0,0,.7))}
+  #c4 .s{width:680px;border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 100px rgba(0,174,157,.5)}
+  #c4 .x{font:900 110px/1 "Inter";color:var(--ouro)}
+  #c4 .fim{position:absolute;left:60px;right:60px;top:1340px;text-align:center;font:900 100px/1.05 "Inter";letter-spacing:-.02em}
+  #c4 .fim em{font-style:normal;background:linear-gradient(90deg,#5ff0dc,var(--verde2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  #c4 .fim small{display:block;margin-top:26px;font:700 46px/1.25 "Inter";color:var(--ouro);letter-spacing:0}
+  #c4 .logos>*,#c4 .fim{opacity:0}
+  .ativa#c4 .logos>*{animation:pop .9s cubic-bezier(.2,.9,.3,1) forwards}
+  .ativa#c4 .x{animation-delay:.25s}.ativa#c4 .s{animation-delay:.5s}
+  .ativa#c4 .fim{animation:sobe 1s 1s forwards}
+</style>
+</head>
+<body>
+<div id="fundo"></div><div id="grade"></div><canvas id="part" width="1080" height="1920"></canvas>
+<div id="topo"><img class="t" src="logo.png" alt=""><b>×</b><img class="s" src="sicoob/logo-sicoob.jpg" alt=""></div>
+
+<!-- 1. abertura -->
+<section class="cena" id="c0">
+  <div class="logos"><img class="t" src="logo.png" alt=""><div class="x">×</div><img class="s" src="sicoob/logo-sicoob.jpg" alt=""></div>
+  <div class="parc">PARCERIA<br><em>pra facilitar a vida</em><small>do seu cliente</small></div>
+</section>
+
+<!-- 2. Pix e boleto por API, pelo WhatsApp -->
+<section class="cena" id="c1">
+  <div class="tit">Pix e boleto <em>automáticos</em><small>por API · sem remessa e sem retorno</small></div>
+  <div class="zap">
+    <div class="cab"><div class="av">M</div><div><div class="nome">Cliente</div><div class="on">online</div></div></div>
+    <div class="corpo">
+      <div class="bolha cli" id="b1">Oi! Estou devendo alguma coisa?</div>
+      <div class="bolha bot" id="b2"><b>Olá!</b> Você tem 1 conta em aberto:<div class="val">R$ 189,90</div>vence hoje</div>
+      <div class="bolha bot" id="b3"><div class="pixcard"><canvas id="qr" width="170" height="170"></canvas><div class="tx">Pix Sicoob<br>copia e cola<span>ou boleto em PDF</span><div class="btn">Pagar agora</div></div></div></div>
+      <div class="bolha pago" id="b4">✔ Pago! Baixa na hora</div>
+    </div>
+  </div>
+  <div class="chips"><span>⚡ Pix automático</span><span>📄 Boleto via API</span><span>✔ Baixa na hora</span></div>
+</section>
+
+<!-- 3. PDV → maquininha -->
+<section class="cena" id="c2">
+  <div class="tit">Vendeu no caixa?<br><em>Vai direto pra maquininha</em></div>
+  <div class="mq"><img src="sicoob/maquininha.jpg" alt="">
+    <div class="tela">
+      <div class="estado" id="e1"><div class="st"><span>THGestor · PDV</span><span>Caixa 01</span></div><div class="big">Venda finalizada</div>
+        <div class="linha"><span>Camiseta</span><span>2x</span></div><div class="linha"><span>Boné</span><span>1x</span></div>
+        <div class="valor">R$ 80,00</div><div class="env">Enviando pra maquininha…</div></div>
+      <div class="estado" id="e2"><div class="st"><span>Pagamento</span><span>Smart</span></div><div class="big cen">Aproxime<br>o cartão</div><div class="nfc">))</div><div class="valor cen" style="font-size:90px">R$ 80,00</div></div>
+      <div class="estado" id="e3"><div class="st"><span>Pagamento</span><span>Smart</span></div><div class="ok">✔</div><div class="big cen" style="color:#9bf27a">Aprovado!</div><div class="valor cen" style="font-size:90px">R$ 80,00</div></div>
+    </div>
+  </div>
+  <div class="aviso" id="av1">✔ Baixa automática no sistema<br><span style="font:600 34px Inter;color:#bfe9e3">Caixa, financeiro e estoque atualizados</span></div>
+</section>
+
+<!-- 4. sistema dentro da maquininha -->
+<section class="cena" id="c3">
+  <div class="tit">O sistema <em>dentro da maquininha</em><small>pra empresas menores</small></div>
+  <div class="mq"><img src="sicoob/maquininha.jpg" alt="">
+    <div class="tela"><div class="estado v"><div class="st"><span>THGestor</span><span>Sicoob Smart</span></div>
+      <div class="grid">
+        <div class="tile" id="t1"><i>🛵</i>Delivery</div><div class="tile" id="t2"><i>📋</i>Pedidos</div>
+        <div class="tile" id="t3"><i>🍽️</i>Garçom</div><div class="tile" id="t4"><i>💰</i>Caixa</div>
+        <div class="tile" id="t5"><i>📦</i>Estoque</div><div class="tile" id="t6"><i>💳</i>Pagamento</div>
+      </div></div></div>
+  </div>
+</section>
+
+<!-- 5. final -->
+<section class="cena" id="c4">
+  <div class="logos"><img class="t" src="logo.png" alt=""><div class="x">×</div><img class="s" src="sicoob/logo-sicoob.jpg" alt=""></div>
+  <div class="fim"><em>Tudo na palma</em><br>da mão<small>Parceria que facilita a vida do seu cliente</small></div>
+</section>
+
+<div id="vinheta"></div><div id="flash"></div><div id="progresso"></div>
+<script>
+  const F = JSON.parse(`["Thiago Informática e Sicub: parceria pra facilitar a vida do seu cliente.", "O cliente pergunta no WhatsApp se está devendo? O sistema manda o Pix e o boleto por A-P-I, sem remessa, e dá baixa na hora.", "Finalizou a venda no caixa? Vai direto pra maquininha Smart, e o pagamento já dá baixa sozinho.", "Nas empresas menores, o sistema roda na própria maquininha: delivery, pedidos, garçom, caixa e estoque.", "Thiago Informática e Sicub. Tudo na palma da mão."]`);
+  const DUR = JSON.parse(`[5.15, 8.12, 5.8, 7.31, 3.97]`);
+  const GAP = 0.15;
+  const ini = [0.4]; for (let k = 1; k < DUR.length; k++) ini.push(+(ini[k - 1] + DUR[k - 1] + GAP).toFixed(2));
+  const CENAS = ini.map((t, k) => ['c' + k, k ? t - 0.25 : 0]);
+  window.DURACAO = Math.ceil(ini[ini.length - 1] + DUR[DUR.length - 1] + 1.0);
+  window.CAPA = ini[1] + 6.5;
+  window.MUSICA = 'musica-empolgante';
+  window.VOL_MUSICA = 0.5;
+  window.DUCK = true;
+  const efeitos = { 0: [[.2, 'brilho', .6], [1.0, 'pop', .5]], 1: [[.6, 'pop', .6], [2.4, 'pop', .6], [4.0, 'pop', .6], [6.0, 'fx-ding', .7]],
+    2: [[.2, 'transicao', .4], [2.2, 'toque', .7], [3.6, 'fx-ding', .7]], 3: [[.2, 'transicao', .4], [3.6, 'pop', .5], [4.3, 'pop', .5], [5.0, 'pop', .5], [5.7, 'pop', .5], [6.3, 'pop', .5]], 4: [[.2, 'sino', .7], [.6, 'brilho', .6]] };
+  window.SONS = [];
+  ini.forEach((t, k) => { window.SONS.push({ t, fala: F[k] }); (efeitos[k] || []).forEach(([d, som, vol]) => window.SONS.push({ t: t + d, som, vol })); });
+
+  // QR decorativo (fictício)
+  (function () { const c = $('qr'), x = c.getContext('2d'), n = 25, s = 170 / n; let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 170, 170); x.fillStyle = '#000';
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (r() > .52) x.fillRect(i * s, j * s, s, s);
+    [[0, 0], [n - 7, 0], [0, n - 7]].forEach(([a, b]) => { x.fillStyle = '#fff'; x.fillRect(a * s - 1, b * s - 1, 7 * s + 2, 7 * s + 2); x.fillStyle = '#000'; x.fillRect(a * s, b * s, 7 * s, 7 * s); x.fillStyle = '#fff'; x.fillRect((a + 1) * s, (b + 1) * s, 5 * s, 5 * s); x.fillStyle = '#000'; x.fillRect((a + 2) * s, (b + 2) * s, 3 * s, 3 * s); });
+  })();
+  function $(id) { return document.getElementById(id); }
+  // partículas
+  const cv = $('part'), g = cv.getContext('2d');
+  const P = Array.from({ length: 50 }, () => ({ x: Math.random() * 1080, y: Math.random() * 1920, r: 1 + Math.random() * 2.4, v: .3 + Math.random() * .9, a: .15 + Math.random() * .45 }));
+  (function quadro() { g.clearRect(0, 0, 1080, 1920);
+    for (const p of P) { p.y -= p.v; if (p.y < -10) { p.y = 1930; p.x = Math.random() * 1080; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = `rgba(95,240,220,${p.a})`; g.shadowColor = '#00ae9d'; g.shadowBlur = 12; g.fill(); }
+    requestAnimationFrame(quadro); })();
+  const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  const em = (k, s, fn) => setTimeout(fn, (ini[k] + s) * 1000);
+  window.comecar = () => {
+    const t0 = performance.now();
+    (function barra() { const k = Math.min(1, (performance.now() - t0) / (window.DURACAO * 1000)); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
+    CENAS.forEach(([id, t], k) => setTimeout(() => {
+      const ant = k ? $(CENAS[k - 1][0]) : null;
+      if (ant) { ant.classList.add('saindo'); setTimeout(() => ant.classList.remove('ativa', 'saindo'), 550); }
+      $(id).classList.add('ativa');
+      $('topo').classList.toggle('on', k >= 1 && k <= 3);
+      if (k === 4) flash();
+    }, t * 1000));
+    // cena 2: conversa
+    em(1, 0.6, () => $('b1').classList.add('v')); em(1, 2.4, () => $('b2').classList.add('v'));
+    em(1, 4.0, () => $('b3').classList.add('v')); em(1, 6.0, () => { $('b4').classList.add('v'); flash(); });
+    // cena 3: venda → maquininha
+    const est = n => ['e1', 'e2', 'e3'].forEach((e, i) => $(e).classList.toggle('v', i === n - 1));
+    em(2, 0.5, () => est(1)); em(2, 2.0, () => est(2)); em(2, 3.6, () => { est(3); flash(); }); em(2, 4.0, () => $('av1').classList.add('v'));
+    // cena 4: tiles acompanham as palavras
+    [3.6, 4.3, 5.0, 5.7, 6.3].forEach((s, i) => em(3, s, () => $('t' + (i + 1)).classList.add('v')));
+    em(3, 6.9, () => $('t6').classList.add('v'));
+  };
+</script>
+</body>
+</html>
