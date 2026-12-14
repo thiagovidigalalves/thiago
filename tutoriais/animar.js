@@ -66,6 +66,7 @@ function garantirSons() {
   const duck = await page.evaluate(() => !!window.DUCK).catch(() => false);
   let inicio = (Date.now() - t0) / 1000;
   let video = null, bruto = null, quadros = null;
+  if (HQ) { const agora = await page.evaluate(() => Date.now()); await page.clock.pauseAt(agora + 50); } // relógio da página só anda nos quadros
   await page.evaluate(() => window.comecar && window.comecar());
   if (HQ) {
     inicio = 0;
