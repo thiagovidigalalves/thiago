@@ -171,8 +171,8 @@
 
 <div id="vinheta"></div><div id="flash"></div><div id="progresso"></div>
 <script>
-  const F = JSON.parse(`["Thiago Informática e Sicub: parceria pra facilitar a vida do seu cliente.", "O cliente pergunta no WhatsApp se está devendo? O sistema manda o Pix e o boleto por A-P-I, sem remessa, e dá baixa na hora.", "Finalizou a venda no caixa? Vai direto pra maquininha Smart, e o pagamento já dá baixa sozinho.", "Nas empresas menores, o sistema roda na própria maquininha: delivery, pedidos, garçom, caixa e estoque.", "Thiago Informática e Sicub. Tudo na palma da mão."]`);
-  const DUR = JSON.parse(`[5.15, 8.12, 5.8, 7.31, 3.97]`);
+  const F = JSON.parse(`["Thiago Informática e Sicoobi, Copa Cred. Parceria pra facilitar a vida do cliente.", "O cliente pergunta no WhatsApp se está devendo? O sistema manda o Pix e o boleto por A-P-I, sem remessa, e dá baixa na hora.", "Finalizou a venda no caixa? Vai direto pra maquininha Smart, e o pagamento já dá baixa sozinho.", "Nas empresas menores, o sistema roda na própria maquininha: delivery, pedidos, garçom, caixa e estoque.", "Thiago Informática e Sicoobi, Copa Cred. Tudo na palma da mão."]`);
+  const DUR = JSON.parse(`[6.03, 8.12, 5.8, 7.31, 4.68]`);
   const GAP = 0.15;
   const ini = [0.4]; for (let k = 1; k < DUR.length; k++) ini.push(+(ini[k - 1] + DUR[k - 1] + GAP).toFixed(2));
   const CENAS = ini.map((t, k) => ['c' + k, k ? t - 0.25 : 0]);
