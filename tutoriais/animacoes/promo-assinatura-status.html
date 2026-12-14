@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assinatura digital no tablet (status, voz do Thiago)</title>
+<meta name="tamanho" content="1080x1920">
+<!-- Propaganda de STATUS/Reels (1080x1920, ~42 s), pedido do dono em 14/12/2026: nova função "assinatura digital no tablet do balcão" + avaliação do atendimento.
+     As telas são GRAVAÇÕES REAIS do sistema (PDV na Demonstração + THColetor), cortadas em quadros por tutoriais/montar-assinatura.py (assinatura/q/<clip>/NNNN.jpg, 20 fps).
+     Fotos de ambiente geradas no ElevenLabs. Dados fictícios. Falas: promo-assinatura-falas.json · durações: promo-assinatura-dur.json
+     Gravar: ANIMAR_HQ=1 node tutoriais/animar.js promo-assinatura-status "" assinatura-hq  (depois recodificar a ~9 Mbps CBR) -->
+<style>
+  :root{--bg:#06182e;--azul:#1e90ff;--ciano:#38d6ff;--ouro:#ffd08a;--verde:#35e08a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:"Inter",system-ui,sans-serif;color:#fff}
+  #fundo{position:fixed;inset:0;background:radial-gradient(1000px 900px at 85% 6%,rgba(56,214,255,.35),transparent 62%),radial-gradient(900px 900px at 8% 95%,rgba(30,144,255,.35),transparent 60%),linear-gradient(180deg,#0a2748,#06182e 60%,#04101f)}
+  .bg{position:fixed;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) brightness(.38) saturate(1.2);opacity:0;transition:opacity .7s}
+  .bg.v{opacity:1}
+  #grade{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 75%)}
+  #part{position:fixed;inset:0}
+  #vinheta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,10,30,.45) 100%)}
+  #progresso{position:fixed;left:0;bottom:0;height:8px;width:0;background:linear-gradient(90deg,var(--azul),var(--ciano));z-index:50}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
+  #flash.on{animation:fl .6s ease-out}
+  @keyframes fl{0%{opacity:.45}100%{opacity:0}}
+  .cena{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .cena.ativa{opacity:1;animation:entra .6s ease-out}
+  .cena.saindo{animation:sai .45s ease-in forwards}
+  @keyframes entra{from{opacity:0}to{opacity:1}}
+  @keyframes sai{to{opacity:0}}
+  @keyframes sobe{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+  #logo{position:fixed;left:0;right:0;top:56px;display:flex;justify-content:center;z-index:20}
+  #logo img{height:120px;filter:drop-shadow(0 4px 16px rgba(0,0,0,.7))}
+  .tit{position:absolute;left:60px;right:60px;top:210px;text-align:center;font:900 76px/1.05 "Inter";letter-spacing:-.02em;filter:drop-shadow(0 8px 30px rgba(0,0,0,.7));opacity:0}
+  .tit em{font-style:normal;background:linear-gradient(90deg,#fff,#8be4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tit small{display:block;margin-top:14px;font:600 38px/1.2 "Inter";color:#bfe3ff;letter-spacing:0}
+  .ativa .tit{animation:sobe .9s .15s cubic-bezier(.2,.9,.3,1) forwards}
+  /* aparelhos */
+  .mon{position:absolute;left:50%;top:470px;width:960px;margin-left:-480px;opacity:0}
+  .ativa .mon,.ativa .tab{animation:pop .8s .1s cubic-bezier(.2,.9,.3,1) forwards}
+  .mon .moldura{background:#0d1117;border:14px solid #1b222c;border-bottom-width:30px;border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 90px rgba(56,214,255,.28);overflow:hidden;line-height:0}
+  .mon canvas{width:932px;height:524px;display:block}
+  .mon .pe{width:200px;height:70px;margin:0 auto;background:linear-gradient(#2a3340,#171c24);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+  .mon .base{width:420px;height:16px;margin:0 auto;border-radius:10px;background:linear-gradient(#323b49,#1a2029);box-shadow:0 14px 30px rgba(0,0,0,.6)}
+  .tab{position:absolute;left:50%;top:460px;width:960px;margin-left:-480px;opacity:0}
+  .tab .moldura{background:#0b0e13;border:26px solid #1a1f27;border-radius:46px;box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 90px rgba(30,144,255,.35);overflow:hidden;line-height:0;outline:2px solid #394352}
+  .tab canvas{width:908px;height:567px;display:block;border-radius:14px}
+  .cap{position:absolute;left:60px;right:60px;top:1180px;display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0}
+  .ativa .cap{animation:sobe .9s .6s cubic-bezier(.2,.9,.3,1) forwards}
+  .chip{background:linear-gradient(90deg,rgba(30,144,255,.35),rgba(56,214,255,.25));border:2px solid rgba(140,225,255,.6);color:#e6f7ff;font:800 42px/1.15 "Inter";padding:16px 34px;border-radius:50px;text-align:center;box-shadow:0 0 40px rgba(56,214,255,.3)}
+  .chip.verde{background:linear-gradient(90deg,rgba(53,224,138,.35),rgba(120,240,170,.2));border-color:rgba(130,255,190,.7);box-shadow:0 0 40px rgba(53,224,138,.35)}
+  .foto{position:absolute;left:60px;right:60px;top:1450px;height:380px;border-radius:34px;background-size:cover;background-position:center;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 3px rgba(255,255,255,.14);opacity:0}
+  .ativa .foto{animation:sobe 1s .9s cubic-bezier(.2,.9,.3,1) forwards}
+  /* abertura e fim */
+  #c0 .big,#c6 .big{position:absolute;left:50px;right:50px;text-align:center;font:900 112px/1.02 "Inter";letter-spacing:-.03em;filter:drop-shadow(0 10px 40px rgba(0,0,0,.75));opacity:0}
+  #c0 .big{top:640px} #c6 .big{top:560px}
+  #c0 .big em,#c6 .big em{font-style:normal;background:linear-gradient(90deg,#fff,#7fdcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #c0 .sub,#c6 .sub{position:absolute;left:30px;right:30px;text-align:center;font:700 46px/1.2 "Inter";color:var(--ouro);opacity:0}
+  #c0 .sub{top:1010px} #c6 .sub{top:930px}
+  #c0 .foto,#c6 .foto{top:1260px;height:520px}
+  .ativa#c0 .big,.ativa#c6 .big{animation:pop .9s .2s cubic-bezier(.2,.9,.3,1) forwards}
+  .ativa#c0 .sub,.ativa#c6 .sub{animation:sobe .9s .9s forwards}
+  #c6 .logofim{position:absolute;left:0;right:0;top:230px;text-align:center;opacity:0}
+  #c6 .logofim img{width:760px;filter:drop-shadow(0 14px 40px rgba(0,0,0,.75))}
+  .ativa#c6 .logofim{animation:pop .9s .1s forwards}
+  #c0 .papel{position:absolute;left:0;right:0;top:300px;text-align:center;font:900 190px/1 "Inter";opacity:0}
+  .ativa#c0 .papel{animation:pop .8s .1s forwards}
+</style>
+</head>
+<body>
+<div id="fundo"></div>
+<div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+<div id="grade"></div><canvas id="part" width="1080" height="1920"></canvas>
+<div id="logo"><img src="logo.png" alt=""></div>
+
+<section class="cena" id="c0">
+  <div class="papel">📄✖</div>
+  <div class="big">Esqueça<br><em>o papel</em></div>
+  <div class="sub">Assinatura digital direto no tablet</div>
+  <div class="foto" style="background-image:url(assinatura/foto-assinando.png)"></div>
+</section>
+
+<section class="cena" id="c1">
+  <div class="tit">Vendeu no <em>crediário?</em><small>Escolha: no tablet do balcão</small></div>
+  <div class="mon"><div class="moldura"><canvas id="cv1" width="960" height="540"></canvas></div><div class="pe"></div><div class="base"></div></div>
+  <div class="cap"><div class="chip">💳 Crediário ou boleto</div><div class="chip">📱 No tablet do balcão</div></div>
+  <div class="foto" style="background-image:url(assinatura/foto-balcao.png)"></div>
+</section>
+
+<section class="cena" id="c2">
+  <div class="tit">O tablet <em>acorda na hora</em><small>resumo da compra e assinatura com o dedo</small></div>
+  <div class="tab"><div class="moldura"><canvas id="cv2" width="960" height="600"></canvas></div></div>
+  <div class="cap"><div class="chip">✍️ O cliente assina na tela</div></div>
+  <div class="foto" style="background-image:url(assinatura/foto-assinando.png)"></div>
+</section>
+
+<section class="cena" id="c3">
+  <div class="tit">Assinatura <em>já na venda</em><small>no caixa, sem papel e sem correria</small></div>
+  <div class="mon"><div class="moldura"><canvas id="cv3" width="960" height="540"></canvas></div><div class="pe"></div><div class="base"></div></div>
+  <div class="cap"><div class="chip verde">✔ Assinado!</div><div class="chip">🖨️ Imprime só se quiser</div></div>
+  <div class="foto" style="background-image:url(assinatura/foto-balcao.png)"></div>
+</section>
+
+<section class="cena" id="c4">
+  <div class="tit">E o tablet pede <em>a avaliação</em><small>nota, indicação e quem atendeu</small></div>
+  <div class="tab"><div class="moldura"><canvas id="cv4" width="960" height="600"></canvas></div></div>
+  <div class="cap"><div class="chip">⭐ Avalie o atendimento</div></div>
+  <div class="foto" style="background-image:url(assinatura/foto-atendente.png)"></div>
+</section>
+
+<section class="cena" id="c5">
+  <div class="tit">Tudo no painel, <em>por funcionário</em><small>acompanhe o desempenho de cada um</small></div>
+  <div class="mon"><div class="moldura"><canvas id="cv5" width="960" height="540"></canvas></div><div class="pe"></div><div class="base"></div></div>
+  <div class="cap"><div class="chip verde">📊 Ranking e notas</div></div>
+  <div class="foto" style="background-image:url(assinatura/foto-atendente.png)"></div>
+</section>
+
+<section class="cena" id="c6">
+  <div class="logofim"><img src="logo.png" alt=""></div>
+  <div class="big">Sem papel.<br><em>Mais rápido.</em></div>
+  <div class="sub">Mais uma funcionalidade do TH Gestor</div>
+  <div class="foto" style="background-image:url(assinatura/foto-atendente.png)"></div>
+</section>
+
+<div id="vinheta"></div><div id="flash"></div><div id="progresso"></div>
+<script>
+  const F = JSON.parse(`["Esqueça o papel. Agora o cliente assina direto no tablet.", "Fechou a venda no crediário ou no boleto? É só escolher: no tablet do balcão.", "O tablet acorda na hora, mostra o resumo da compra, e o cliente assina com o dedo.", "A assinatura já fica na venda, no caixa. Sem papel, sem correria. Se quiser imprimir, é só clicar.", "Em seguida, o próprio tablet pede a avaliação do atendimento: nota, indicação, e quem atendeu.", "Tudo fica registrado no painel, e você acompanha o desempenho de cada funcionário.", "Mais uma funcionalidade do TH Gestor, pra agilizar a sua loja."]`);
+  const DUR = [3.97, 5.25, 5.07, 6.77, 6.53, 4.91, 4.21];
+  const CLIPS = { 1: ['s1', 138], 2: ['s2', 99], 3: ['s3', 124], 4: ['s4', 128], 5: ['s5', 72] };
+  const CLIPDUR = { 1: 6.9, 2: 4.95, 3: 6.2, 4: 6.4, 5: 3.6 };
+  const VOZ = 0.3;
+  const compr = DUR.map((d, k) => +Math.max(d + 0.6, (CLIPDUR[k] || 0) + 0.4).toFixed(2));
+  const ini = [0]; for (let k = 1; k < compr.length; k++) ini.push(+(ini[k - 1] + compr[k - 1]).toFixed(2));
+  window.DURACAO = Math.ceil(ini[6] + compr[6]);
+  window.CAPA = ini[1] + 3;
+  window.MUSICA = 'musica-empolgante';
+  window.VOL_MUSICA = 0.5;
+  window.DUCK = true;
+  const efeitos = { 0: [[.2, 'brilho', .6], [.9, 'pop', .5]], 1: [[.3, 'transicao', .4], [3.0, 'toque', .7]], 2: [[.3, 'transicao', .4], [2.8, 'toque', .6]],
+    3: [[.3, 'transicao', .4], [.9, 'fx-ding', .7], [4.2, 'pop', .5]], 4: [[.3, 'transicao', .4], [3.0, 'pop', .5], [5.0, 'pop', .5]], 5: [[.3, 'transicao', .4], [2.5, 'fx-ding', .6]], 6: [[.2, 'sino', .7], [.6, 'brilho', .6]] };
+  window.SONS = [];
+  ini.forEach((t, k) => { window.SONS.push({ t: t + VOZ, fala: F[k] }); (efeitos[k] || []).forEach(([d, som, vol]) => window.SONS.push({ t: t + d, som, vol })); });
+  function $(id) { return document.getElementById(id); }
+
+  // quadros reais carregados
+  const IMG = {};
+  const carregar = () => Promise.all(Object.entries(CLIPS).flatMap(([k, [nome, n]]) => {
+    IMG[k] = [];
+    return Array.from({ length: n }, (_, i) => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = `assinatura/q/${nome}/${String(i + 1).padStart(4, '0')}.jpg`; IMG[k][i] = im; }));
+  }));
+  window.PRONTO = carregar();
+
+  // fundos desfocados alternados
+  const BG = { 0: 'foto-assinando', 1: 'foto-balcao', 2: 'foto-assinando', 3: 'foto-balcao', 4: 'foto-atendente', 5: 'foto-atendente', 6: 'foto-atendente' };
+  let bgUlt = 'A';
+  function fundo(k) { const n = bgUlt === 'A' ? 'B' : 'A'; const e = $('bg' + n); e.style.backgroundImage = `url(assinatura/${BG[k]}.png)`; e.classList.add('v'); $('bg' + bgUlt).classList.remove('v'); bgUlt = n; }
+
+  // partículas
+  const cv = $('part'), g = cv.getContext('2d');
+  const P = Array.from({ length: 45 }, () => ({ x: Math.random() * 1080, y: Math.random() * 1920, r: 1 + Math.random() * 2.4, v: .3 + Math.random() * .9, a: .15 + Math.random() * .45 }));
+  let t0 = null, cena = -1;
+  function quadro() {
+    g.clearRect(0, 0, 1080, 1920);
+    for (const p of P) { p.y -= p.v; if (p.y < -10) { p.y = 1930; p.x = Math.random() * 1080; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = `rgba(120,215,255,${p.a})`; g.shadowColor = '#38d6ff'; g.shadowBlur = 12; g.fill(); }
+    if (t0 !== null && CLIPS[cena]) {
+      const t = (performance.now() - t0) / 1000 - ini[cena] - 0.3;   // o clipe começa um pouco depois da cena entrar
+      const fr = IMG[cena], lim = cena === 5 ? 11 : fr.length - 1, i = Math.max(0, Math.min(lim, Math.floor(t * 20)));
+      const im = fr[i];
+      if (im && im.complete && im.naturalWidth) $('cv' + cena).getContext('2d').drawImage(im, 0, 0);
+    }
+    requestAnimationFrame(quadro);
+  }
+  quadro();
+  const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  window.comecar = () => {
+    t0 = performance.now();
+    (function barra() { const k = Math.min(1, (performance.now() - t0) / (window.DURACAO * 1000)); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
+    ini.forEach((t, k) => setTimeout(() => {
+      const ant = k ? $('c' + (k - 1)) : null;
+      if (ant) { ant.classList.add('saindo'); setTimeout(() => ant.classList.remove('ativa', 'saindo'), 500); }
+      $('c' + k).classList.add('ativa'); cena = k; fundo(k);
+      $('logo').style.opacity = (k === 0 || k === 6) ? 0 : 1;
+      if (k === 3 || k === 6) flash();
+    }, t * 1000));
+  };
+</script>
+</body>
+</html>
