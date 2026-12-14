@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O sonho de criar um sistema (vídeo emocional, voz do Thiago)</title>
+<meta name="tamanho" content="1080x1920">
+<!-- Vídeo EMOCIONAL de status (1080x1920, ~1 min), pedido do dono em 14/12/2026: o sonho de criar um sistema.
+     Voz do Thiago (clone profissional), SEM logo e SEM telas do sistema (pedido dele). Música de fundo emocional (ElevenLabs Music, audio/musica-sonho.mp3).
+     Imagens: ilustrações geradas (sonho/s1..s5.jpg), sem rosto. Entrega só como arquivo ao dono; não entra na Central nem no Thiaguinho.
+     Falas: promo-sonho-falas.json · durações: promo-sonho-dur.json · gravar: node tutoriais/animar.js promo-sonho-status -->
+<style>
+  :root{--bg:#07080d;--laranja:#ff8a2a;--ouro:#ffd08a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:"Inter",system-ui,sans-serif;color:#fff}
+  .cena{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+  .cena.ativa{opacity:1;animation:entra 1.2s ease-out}
+  .cena.saindo{animation:sai 1s ease-in forwards}
+  @keyframes entra{from{opacity:0}to{opacity:1}}
+  @keyframes sai{to{opacity:0}}
+  @keyframes sobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  .full{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover}
+  .ativa .zin{animation:zin 12s ease-in-out forwards}
+  .ativa .zout{animation:zout 12s ease-in-out forwards}
+  @keyframes zin{from{transform:scale(1.02)}to{transform:scale(1.16) translate(-1%,-1.5%)}}
+  @keyframes zout{from{transform:scale(1.18) translate(1%,1%)}to{transform:scale(1.02)}}
+  .sombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,13,.5) 0%,rgba(7,8,13,0) 24%,rgba(7,8,13,0) 48%,rgba(7,8,13,.94) 100%)}
+  .escuro{position:absolute;inset:0;background:rgba(5,6,12,.38)}
+  .leg{position:absolute;left:80px;right:80px;bottom:290px;font:900 84px/1.08 "Inter";letter-spacing:-.02em;text-shadow:0 8px 44px rgba(0,0,0,.8);opacity:0}
+  .leg em{font-style:normal;background:linear-gradient(90deg,var(--ouro),var(--laranja));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ativa .leg{animation:sobe 1.4s .8s cubic-bezier(.2,.9,.3,1) forwards}
+  /* abertura em preto */
+  #c0 .grande{position:absolute;left:70px;right:70px;top:760px;text-align:center;font:900 130px/1.05 "Inter";letter-spacing:-.03em;opacity:0}
+  .ativa#c0 .grande{animation:sobe 1.6s .3s ease-out forwards}
+  #c0 .fio{position:absolute;left:50%;top:700px;width:3px;height:0;margin-left:-1px;background:linear-gradient(180deg,transparent,var(--laranja),transparent);box-shadow:0 0 30px var(--laranja)}
+  .ativa#c0 .fio{animation:fio 2s ease-out forwards}
+  @keyframes fio{to{height:520px}}
+  /* relógio */
+  #rel{position:absolute;left:0;right:0;top:300px;text-align:center;font:200 190px/1 "Inter";letter-spacing:.04em;color:#fff;text-shadow:0 0 60px rgba(255,140,40,.55);opacity:0;font-variant-numeric:tabular-nums}
+  .ativa #rel{animation:sobe 1.2s .4s forwards}
+  #rel small{display:block;margin-top:14px;font:700 36px/1 "Inter";letter-spacing:.4em;text-transform:uppercase;color:var(--ouro)}
+  /* final */
+  #c9 .final{position:absolute;left:60px;right:60px;top:690px;text-align:center;font:900 112px/1.08 "Inter";letter-spacing:-.02em;text-shadow:0 10px 60px rgba(0,0,0,.7)}
+  #c9 .final span{display:block;opacity:0}
+  #c9 .final .b{background:linear-gradient(90deg,var(--ouro),var(--laranja));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ativa#c9 .final .a{animation:sobe 1.6s .4s forwards}
+  .ativa#c9 .final .b{animation:sobe 1.8s 2.2s forwards}
+  #c9 .luz{position:absolute;left:50%;top:1100px;width:1400px;height:1400px;margin:-700px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,70,.55),rgba(255,120,30,.15) 40%,transparent 68%);opacity:0}
+  .ativa#c9 .luz{animation:luz 5s .2s ease-out forwards}
+  @keyframes luz{0%{opacity:0;transform:scale(.3)}60%{opacity:1}100%{opacity:.85;transform:scale(1)}}
+  /* cinema */
+  #vinheta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.7) 100%);z-index:50}
+  #grao{position:fixed;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:51;opacity:.09;mix-blend-mode:overlay}
+  #grade{position:fixed;inset:0;pointer-events:none;z-index:48;background:linear-gradient(180deg,rgba(255,140,50,.08),rgba(20,40,100,.16));mix-blend-mode:soft-light}
+  #flash{position:fixed;inset:0;background:#ffd9a8;opacity:0;z-index:60;pointer-events:none}
+  #flash.on{animation:flash 1.2s ease-out}
+  @keyframes flash{0%{opacity:.55}100%{opacity:0}}
+  #progresso{position:fixed;left:0;bottom:0;height:5px;width:0;background:linear-gradient(90deg,#f2521d,var(--laranja),var(--ouro));z-index:57}
+  #part{position:fixed;inset:0;z-index:40;pointer-events:none}
+  #barra-t,#barra-b{position:fixed;left:0;right:0;height:0;background:#000;z-index:55}
+  #c10 .luz2{position:absolute;left:50%;top:700px;width:1500px;height:1500px;margin:-750px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,70,.35),rgba(255,120,30,.08) 42%,transparent 68%)}
+  #c10 .msg{position:absolute;left:60px;right:60px;top:430px;text-align:center}
+  #c10 .m1{display:block;font:900 122px/1.06 "Inter";letter-spacing:-.03em;text-shadow:0 10px 60px rgba(0,0,0,.7);opacity:0}
+  #c10 .m2{display:block;margin-top:70px;font:700 58px/1.22 "Inter";color:#f1e6d8;opacity:0}
+  #c10 .m2 em{font-style:normal;color:var(--ouro)}
+  .ativa#c10 .m1{animation:sobe 1.6s .3s forwards}
+  .ativa#c10 .m2{animation:sobe 1.8s 1.9s forwards}
+  #c10 .logoF{position:absolute;left:50%;bottom:210px;width:560px;margin-left:-280px;opacity:0;filter:drop-shadow(0 10px 40px rgba(0,0,0,.8))}
+  .ativa#c10 .logoF{animation:sobe 2s 4.6s forwards}
+  #marca{position:fixed;left:50%;bottom:112px;width:240px;margin-left:-120px;z-index:56;opacity:0;filter:drop-shadow(0 4px 18px rgba(0,0,0,.8));transition:opacity 1.5s}
+  #marca.on{opacity:.82}
+</style>
+</head>
+<body>
+<canvas id="part" width="1080" height="1920"></canvas>
+
+<section class="cena" id="c0"><div class="fio"></div><div class="grande">Eu vim<br><span style="color:var(--laranja)">do nada.</span></div></section>
+
+<section class="cena" id="c1">
+  <img class="full zin" src="sonho/s1.jpg" alt=""><div class="sombra"></div>
+  <div class="leg">Todos os dias, vejo de perto a <em>dificuldade</em> de cada pessoa.</div>
+</section>
+
+<section class="cena" id="c2">
+  <img class="full zin" src="sonho/s2.jpg" alt=""><div class="sombra"></div>
+  <div class="leg">E dói muito <em>depender dos outros.</em></div>
+</section>
+
+<section class="cena" id="c3">
+  <img class="full zout" src="sonho/s5.jpg" alt=""><div class="sombra"></div>
+  <div class="leg">O meu sonho:<br><em>criar um sistema.</em></div>
+</section>
+
+<section class="cena" id="c4">
+  <img class="full zin" src="sonho/s4.jpg" alt=""><div class="sombra"></div>
+  <div class="leg">Não é pelo dinheiro.<br>É pra poder dizer:<br><em>“Eu consigo fazer.”</em></div>
+</section>
+
+<section class="cena" id="c5">
+  <img class="full zout" src="sonho/s2.jpg" alt=""><div class="escuro"></div><div class="sombra"></div>
+  <div id="rel"><span id="hora">01:12</span><small>madrugada</small></div>
+  <div class="leg">Eu estudo.<br><em>Durmo tarde, acordo cedo.</em></div>
+</section>
+
+<section class="cena" id="c6">
+  <img class="full zin" src="sonho/s1.jpg" alt=""><div class="escuro"></div><div class="sombra"></div>
+  <div id="rel" style="top:260px"><span id="hora2">03:40</span><small>de novo</small></div>
+  <div class="leg">Muitas noites<br><em>sem dormir.</em></div>
+</section>
+
+<section class="cena" id="c7">
+  <img class="full zout" src="sonho/s3.jpg" alt=""><div class="sombra"></div>
+  <div class="leg">Aqui até hoje.<br><em>Batalhando até tarde,<br>por causa dos outros.</em></div>
+</section>
+
+<section class="cena" id="c8">
+  <img class="full zin" src="sonho/s5.jpg" alt=""><div class="sombra"></div>
+  <div class="leg">E agora…<br><em>eu estou conseguindo.</em></div>
+</section>
+
+<section class="cena" id="c9">
+  <img class="full zout" src="sonho/s3.jpg" alt="" style="opacity:.55"><div class="luz"></div>
+  <div class="final"><span class="a">O meu sonho</span><span class="b">virou sistema.</span></div>
+</section>
+
+<section class="cena" id="c10">
+  <img class="full zout" src="sonho/s3.jpg" alt="" style="opacity:.4"><div class="luz2"></div>
+  <div class="msg"><span class="m1">Não desista<br>do seu sonho.</span><span class="m2">Às vezes ele não é só seu:<br><em>é pra ajudar outras pessoas.</em></span></div>
+  <img class="logoF" src="logo.png" alt="Thiago Informática">
+</section>
+<img id="marca" src="logo.png" alt="">
+<div id="grade"></div><div id="vinheta"></div><canvas id="grao" width="480" height="854"></canvas><div id="flash"></div>
+<div id="barra-t"></div><div id="barra-b"></div>
+<div id="progresso"></div>
+<script>
+  const F = JSON.parse(`["Eu vim do nada.", "Eu atendo empresas todos os dias, e vejo de perto a dificuldade de cada pessoa.", "E dói muito depender dos outros. Depender de outros desenvolvedores, pra tudo.", "Por isso, o meu sonho sempre foi criar um sistema.", "Não é pra ganhar mais dinheiro. É pra poder olhar pro meu cliente, e dizer: eu consigo fazer.", "Por isso eu estudo. Durmo tarde, acordo cedo.", "Foram muitas noites sem dormir, só pensando.", "É por isso que eu estou aqui até hoje. Batalhando até tarde. Por causa dos outros.", "E agora... eu estou conseguindo.", "O meu sonho... virou sistema.", "Se você tem um sonho, não desiste. Às vezes ele não é só seu: é pra ajudar outras pessoas."]`);
+  const DUR = JSON.parse(`[1.57, 5.33, 5.64, 3.63, 6.11, 3.47, 3.71, 5.56, 3, 2.85, 6.77]`);
+  const GAP = 1.25;
+  const ini = [2.4]; for (let k = 1; k < DUR.length; k++) ini.push(+(ini[k - 1] + DUR[k - 1] + GAP).toFixed(2));
+  // cenas: 0..9 ligadas às falas (a fala 5 e 6 dividem relógio e noites)
+  const CENAS = ini.map((t, k) => ['c' + k, k ? t - 0.5 : 0]);
+  window.DURACAO = Math.ceil(ini[ini.length - 1] + DUR[DUR.length - 1] + 4.5);
+  window.CAPA = ini[3] + 2;
+  window.MUSICA = 'musica-sonho';
+  window.VOL_MUSICA = 0.55;
+  window.DUCK = true;
+  const efeitos = { 10: [[.4, 'sino', .6]], 3: [[.2, 'brilho', .5]], 8: [[.3, 'brilho', .6]], 9: [[.2, 'sino', .7], [2.4, 'fx-ding', .5]] };
+  window.SONS = [];
+  ini.forEach((t, k) => { window.SONS.push({ t, fala: F[k] }); (efeitos[k] || []).forEach(([d, som, vol]) => window.SONS.push({ t: t + d, som, vol })); });
+
+  // brasas subindo, bem devagar
+  const cv = document.getElementById('part'), g = cv.getContext('2d');
+  const P = Array.from({ length: 55 }, () => ({ x: Math.random() * 1080, y: Math.random() * 1920, r: 1 + Math.random() * 2.6, v: .25 + Math.random() * .9, a: .15 + Math.random() * .5 }));
+  const gr = document.getElementById('grao'), gg = gr.getContext('2d'), ruido = gg.createImageData(480, 854);
+  (function quadro() {
+    g.clearRect(0, 0, 1080, 1920);
+    for (const p of P) { p.y -= p.v; p.x += Math.sin(p.y / 70) * .4; if (p.y < -10) { p.y = 1930; p.x = Math.random() * 1080; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = `rgba(255,${140 + (p.r * 25) | 0},60,${p.a})`; g.shadowColor = '#ff8a2a'; g.shadowBlur = 14; g.fill(); }
+    for (let i = 0; i < ruido.data.length; i += 4) { const v = Math.random() * 255; ruido.data[i] = ruido.data[i + 1] = ruido.data[i + 2] = v; ruido.data[i + 3] = 255; }
+    gg.putImageData(ruido, 0, 0); requestAnimationFrame(quadro);
+  })();
+  const $ = id => document.getElementById(id);
+  const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  // relógio da madrugada: sobe devagar
+  function relogio(id, de, ate, seg) {
+    const t0 = performance.now();
+    (function r() { const k = Math.min(1, (performance.now() - t0) / (seg * 1000)); const m = de + (ate - de) * k; const h = Math.floor(m / 60) % 24, mm = Math.floor(m % 60); $(id).textContent = String(h).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); if (k < 1) requestAnimationFrame(r); })();
+  }
+  window.comecar = () => {
+    const t0 = performance.now();
+    (function barra() { const k = Math.min(1, (performance.now() - t0) / (window.DURACAO * 1000)); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
+    // faixas de cinema fechando de leve no começo
+    $('barra-t').style.cssText += ';height:0;top:0;transition:height 3s'; $('barra-b').style.cssText += ';height:0;bottom:0;transition:height 3s';
+    setTimeout(() => { $('barra-t').style.height = '90px'; $('barra-b').style.height = '90px'; }, 100);
+    CENAS.forEach(([id, t], k) => setTimeout(() => {
+      const anterior = k ? $(CENAS[k - 1][0]) : null;
+      if (anterior) { anterior.classList.add('saindo'); setTimeout(() => anterior.classList.remove('ativa', 'saindo'), 1050); }
+      $(id).classList.add('ativa');
+      if (id === 'c5') relogio('hora', 72, 190, 9);
+      if (id === 'c6') relogio('hora2', 220, 290, 7);
+      if (id === 'c8' || id === 'c9') flash();
+      $('marca').classList.toggle('on', k >= 1 && k <= 9);
+    }, t * 1000));
+  };
+</script>
+</body>
+</html>
