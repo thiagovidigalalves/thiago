@@ -56,6 +56,7 @@ function garantirSons() {
   await page.goto('file://' + html + (params ? '#' + encodeURIComponent(params) : ''), { waitUntil: 'load' });
   await page.waitForLoadState('networkidle').catch(() => {});
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.PRONTO).catch(() => {}); // página pode definir window.PRONTO (Promise): espera, por exemplo, carregar os quadros de vídeo
   await espera(600);
   const dur = await page.evaluate(() => window.DURACAO || 5);
   const capa = await page.evaluate(() => window.CAPA || null);
