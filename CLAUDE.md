@@ -151,3 +151,7 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
 - PROPAGANDA DE PROSPECÇÃO (pedido do dono pela ferramenta de prospecção, 10/12/2026): `promo-prospeccao-status` (animação `tutoriais/animacoes/promo-prospeccao-status.html`,
   falas em `promo-prospeccao-falas.json`, durações em `promo-prospeccao-dur.json`; pedido original em `docs/agentes/TUTORIAL_PROSPECCAO.md` do app). 57 s em pé, cortes `-parte1/-parte2`
   (até 30 s, para o Status). Usa prints de `.limpo/` (Demonstração). Pendentes do dono: foto da equipe (a cena "Suporte em Prata" usa letreiro, sem foto) e confirmar o número na tela (34) 99777-3262.
+- ENTRADA POR FOTO/PDF (pedido do dono, 17/12/2026): roteiros `61b-entrada-foto.js` (deitado) e `61c-entrada-foto-celular.js` (em pé, `celular:true`), prints do pedido fictício em `tutoriais/entrada-foto/` (gerador `.gerar-pedidos-extra.py`).
+  REGRA: cada gravação real precisa de um pedido com produtos NOVOS e total/nº novos (senão "já foi lançada" ou "Marcar todos" desabilitado). Ação `anexar` no `capturar.js`; `video.js` fecha sozinho o popup "Começar o dia" (`FECHAR_RESUMO`).
+  Propaganda `promo-entrada-foto-status` (55 s): `ANIMAR_HQ=1` + reencode CBR 9 Mbps (vide `montar-foto.py` para os clipes reais). `publicar-video.js` sobe `<id>-celular.mp4` como `video_celular`; o app escolhe pelo aparelho (`src/lib/videoCelular.js`).
+  Ajuda do sistema: `p7.js` + rota; app NÃO publicado. Central: limite de 256 MB (publicar só os arquivos novos com `files`).
