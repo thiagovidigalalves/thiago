@@ -319,6 +319,11 @@ async function executar(page, acao, roteiro) {
   if (acao.tipo === 'rolar') { const vp = page.viewportSize() || { width: 1366, height: 768 }; await page.mouse.move(vp.width / 2, vp.height * 0.6); await page.mouse.wheel(0, acao.y || 600); await page.waitForTimeout(acao.espera || 900); return; }
   // `esperar`: tela que demora a abrir; espera o alvo aparecer (até 40 s) antes de seguir.
   if (acao.tipo === 'esperar') { await achar(page, acao.alvo).waitFor({ state: 'visible', timeout: acao.limite || 40000 }).catch(() => console.log('   (não apareceu a tempo)')); await page.waitForTimeout(acao.espera || 500); return; }
+  // `anexar`: escolhe um arquivo no campo de envio (foto/PDF de verdade). TUTORIAL_PEDIDO troca o arquivo (testes).
+  if (acao.tipo === 'anexar') {
+    const arq = path.resolve(__dirname, process.env.TUTORIAL_PEDIDO || acao.arquivo);
+    await page.setInputFiles(acao.css || 'input[type=file]', arq); await page.waitForTimeout(acao.espera || 1200); return;
+  }
   // `assinar`: desenha uma assinatura com o dedo (mouse com toque) dentro do quadro (canvas) alvo.
   if (acao.tipo === 'assinar') {
     const cv = achar(page, acao.alvo); await cv.scrollIntoViewIfNeeded().catch(() => {}); const b = await cv.boundingBox();

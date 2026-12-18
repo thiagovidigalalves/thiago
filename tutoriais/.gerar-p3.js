@@ -1,0 +1,1 @@
+const {chromium}=require('/opt/node-tools/node_modules/playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1240,height:1754}});await p.goto('file:///home/user/thiago/tutoriais/entrada-foto/pedido-promo2.html');await p.screenshot({path:'/home/user/thiago/tutoriais/entrada-foto/pedido-promo2.png'});await b.close()})()

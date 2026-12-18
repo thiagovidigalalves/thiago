@@ -31,6 +31,8 @@ const SAIDA = path.join(RAIZ, 'ajuda', 'videos');
 const CACHE = path.join(__dirname, '.cache-audio');
 const SONS = path.join(__dirname, 'audio');
 // MODO CELULAR (TUTORIAL_CELULAR=1): grava a tela em pé 720x1280 com toque e entrega 1080x1920 (App do Técnico, PDV móvel...).
+// Resumo do dia ("Começar o dia"): fecha sozinho nos vídeos (aparece na primeira tela do dia e cobriria o caminho pelo menu).
+const FECHAR_RESUMO = () => setInterval(() => { const b = [...document.querySelectorAll('button')].find(x => /^Começar o dia$/.test((x.innerText || '').trim())); if (b) b.click(); }, 250);
 const CEL = process.env.TUTORIAL_CELULAR === '1';
 const W = CEL ? 720 : 1366, H = CEL ? 1280 : 768;
 const OW = CEL ? 1080 : W, OH = CEL ? 1920 : H;
@@ -423,6 +425,7 @@ async function gravar(r, s) {
     ...(fs.existsSync(C.SESSAO) ? { storageState: C.SESSAO } : {}),
   });
   await context.addInitScript({ content: scriptDaPagina(logoUri) });
+  await context.addInitScript({ content: '(' + FECHAR_RESUMO.toString() + ')()' });
   const page = await context.newPage();
   // Pergunta do navegador ("Tem certeza?"): só aceita se o roteiro pedir (ex.: ligar o Modo treino do PDV).
   page.on('dialog', d => (r.aceitarConfirmacao ? d.accept() : d.dismiss()).catch(() => {}));
