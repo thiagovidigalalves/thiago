@@ -1538,5 +1538,41 @@
  "img-web/perdas-e-consumo/passo-9.webp": {
   "sha": "3b720c49e3d61bfea6d7f528f83068610833e7a0",
   "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/ee27689b8fc5d9ddc6157906de10067b_passo-9.webp"
+ },
+ "img-web/app-do-dono/passo-1.webp": {
+  "sha": "465588014295b604d6290dda8ad53ae17662520b",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/64773c1b5ea071db488728aaa52823f4_passo-1.webp"
+ },
+ "img-web/app-do-dono/passo-2.webp": {
+  "sha": "61f58c823ed841d87269614124d0a1e8551de1f6",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/d73020dcab078c816c8d8e7807fff433_passo-2.webp"
+ },
+ "img-web/app-do-dono/passo-3.webp": {
+  "sha": "47479dda6b3ba9dd627d391e06938df878bc9755",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/cf39e3856187e62082bac5ef56bdce83_passo-3.webp"
+ },
+ "img-web/app-do-dono/passo-4.webp": {
+  "sha": "28386294e1b9362775eac4a26c93b8fd8daaae0a",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/1356891bd6c29e98d18c3db8f4a7cc68_passo-4.webp"
+ },
+ "img-web/app-do-dono/passo-5.webp": {
+  "sha": "06a62e3a44f2fc0a4f7460d0bb3541716d766616",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/aecfa7e708c78ef15066d90fa3c28830_passo-5.webp"
+ },
+ "img-web/app-do-dono/passo-6.webp": {
+  "sha": "07fd831562270aafc02b2c878b59572d417cefdd",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/6c6768b992bbc122284f13e61769d5a0_passo-6.webp"
+ },
+ "img-web/app-do-dono/passo-7.webp": {
+  "sha": "f4cb5bce9c57ab25b1581762ae0a28719d4fa28b",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/f5c0ea0a03655ff6b979f5a2bab3842e_passo-7.webp"
+ },
+ "img-web/app-do-dono/passo-8.webp": {
+  "sha": "3c4e8caa177ef2e27a289cd191f0164946eaf5ad",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/457658b2b7bf030c082583383911182f_passo-8.webp"
+ },
+ "img-web/app-do-dono/passo-9.webp": {
+  "sha": "9a7b2b171192a5518c55a31058aced2f813dd7f1",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/8523895d8b4d798d47ddc055136bac89_passo-9.webp"
  }
 }

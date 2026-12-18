@@ -1,0 +1,91 @@
+// Painel do dono (App do Dono): o dono vê a loja no celular ou no computador (pedido do dono, 18/12/2026).
+// TUTORIAL = sempre PAISAGEM (regra permanente). Grava na DEMONSTRAÇÃO, dados fictícios; salva a meta do mês de verdade.
+// NÃO clica em "Gerar dicas" (gasta crédito de IA) nem em "Abrir ›" (sai da tela).
+module.exports = {
+  id: 'app-do-dono',
+  ordem: 91.5,
+  grupo: 'Relatórios',
+  titulo: 'Painel do dono: a loja na palma da mão',
+  resumo: 'Faturamento, lucro, meta do mês, horário de pico, formas de pagamento, vendedores, contas e OS em uma tela só, ao vivo.',
+  fala: 'Oi! Aqui é o Thiago, da Thiago Informática. Neste vídeo eu vou te mostrar o Painel do Dono: a sua loja inteira numa tela só, ao vivo, no computador ou no celular. Bora lá!',
+  gravaDados: true,
+  valoresReais: true,
+  empresa: 'EMP_DEMOTHGE_STOR01',
+  antesDeComecar: 'O Painel do dono é liberado por empresa. Se não aparecer no menu Relatórios, chame o suporte.',
+  assunto: { chave: ['painel do dono', 'app do dono', 'appdono', 'painel dono', 'ver a loja no celular', 'faturamento do dia', 'meta do mês', 'meta de vendas', 'horário de pico'], acoes: ['ver', 'abrir', 'usar', 'acompanhar', 'definir', 'como'], rotas: ['/appdono'] },
+  passos: [
+    {
+      ir: '/appdono', espera: 15000,
+      titulo: 'Abra o Painel do dono',
+      texto: 'No menu, clique em Relatórios, Gestão, Painel do dono. Em cima fica o nome da loja e a palavra "Ao vivo": os números atualizam sozinhos a cada minuto.',
+      fala: 'No menu, clica em Relatórios, Gestão, Painel do dono. Olha aqui em cima: o nome da loja, e o aviso Ao vivo. Quer dizer que os números se atualizam sozinhos, a cada minuto.',
+      marcar: [{ alvo: { texto: 'Ao vivo' }, legenda: 'Ao vivo' }],
+    },
+    {
+      titulo: 'Escolha o período',
+      texto: 'Lá em cima, toque no período que você quer ver: Hoje, Ontem, 7 dias, Este mês ou Mês passado. Tudo se recalcula na hora.',
+      fala: 'Pra mudar o período, é só tocar aqui em cima. Ontem. Sete dias. Este mês. E volta pro Hoje. Tudo recalcula na hora.',
+      antes: [
+        { tipo: 'clicar', alvo: { papel: 'button', nome: 'Ontem' }, seguro: true, espera: 2500 },
+        { tipo: 'clicar', alvo: { papel: 'button', nome: '7 dias' }, seguro: true, espera: 2500 },
+        { tipo: 'clicar', alvo: { papel: 'button', nome: 'Este mês' }, seguro: true, espera: 2500 },
+      ],
+      marcar: [{ alvo: { papel: 'button', nome: 'Este mês' }, legenda: 'Período' }],
+      dica: 'Em "📅 Período" você escolhe qualquer data inicial e final. O comparativo usa o mesmo número de dias logo antes.',
+    },
+    {
+      titulo: 'Faturamento e comparação',
+      texto: 'O quadro azul mostra o faturamento do período e compara com o período anterior: a seta verde sobe, a vermelha cai. O gráfico mostra a venda hora a hora.',
+      fala: 'O quadro azul é o faturamento. E ele já compara com antes: seta verde, está vendendo mais, seta vermelha, vendendo menos. O gráfico mostra a venda hora por hora.',
+      antes: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'Acumulado' }, seguro: true, espera: 1800 }, { tipo: 'clicar', alvo: { papel: 'button', nome: /^Por (hora|dia)$/ }, seguro: true, espera: 1500 }],
+      marcar: [{ alvo: { texto: 'Faturamento', exato: true }, legenda: 'Faturamento' }],
+    },
+    {
+      titulo: 'Vendas, ticket médio e lucro',
+      texto: 'Logo abaixo: quantas vendas, o ticket médio, o lucro bruto com a margem, e quanto foi recebido de parcelas. Cada quadro mostra a variação contra o período anterior.',
+      fala: 'Logo abaixo, os indicadores: quantas vendas, o ticket médio, o lucro bruto com a margem, e o quanto você recebeu de parcelas. Cada um com a variação em relação ao período anterior.',
+      antes: [{ tipo: 'rolar', y: 420, espera: 1500 }],
+      marcar: [{ alvo: { texto: 'Ticket médio' }, legenda: 'Ticket médio' }, { alvo: { texto: 'Lucro bruto' }, legenda: 'Lucro' }],
+    },
+    {
+      titulo: 'Dicas da IA',
+      texto: 'Toque em Gerar dicas e a inteligência artificial lê os números do período e diz, em poucas linhas, o que está bom, o que precisa de atenção e o que fazer. Usa crédito de IA, então gere quando precisar.',
+      fala: 'Aqui, as Dicas da IA. É só tocar em Gerar dicas, e a inteligência artificial lê os números e te diz o que está bom, o que precisa de atenção, e o que fazer. Gere quando você precisar, porque ela usa crédito de IA.',
+      antes: [{ tipo: 'rolar', y: 380, espera: 1500 }],
+      marcar: [{ alvo: { papel: 'button', nome: /Gerar dicas|Atualizar/ }, legenda: 'Dicas da IA' }],
+    },
+    {
+      titulo: 'Defina a meta do mês',
+      texto: 'Toque em Definir meta (ou em Mudar, se a meta já existe), digite quanto a loja quer vender no mês e toque em Salvar meta. O painel mostra o quanto já vendeu, se vai bater a meta no ritmo atual e quanto falta vender por dia.',
+      fala: 'Agora a meta do mês. Toca em Mudar, que se ainda não tem meta aparece Definir meta, e digita quanto a loja quer vender. Aqui, oitenta mil. Salvar meta. Pronto: o painel mostra quanto já vendeu, se no ritmo de hoje a meta vai ser batida, e quanto falta vender por dia.',
+      antes: [
+        { tipo: 'rolar', y: 300, espera: 1200 },
+        { tipo: 'clicar', alvo: { papel: 'button', nome: /Definir meta|Mudar/ }, seguro: true, espera: 1500 },
+        { tipo: 'preencher', alvo: { placeholder: /Ex\.: 80000/ }, valor: '80000', espera: 1200 },
+      ],
+      marcar: [{ alvo: { papel: 'button', nome: 'Salvar meta' }, legenda: 'Salvar meta' }],
+      depois: [{ tipo: 'clicar', alvo: { papel: 'button', nome: 'Salvar meta' }, espera: 3500 }],
+    },
+    {
+      titulo: 'Quando a loja mais vende',
+      texto: 'O mapa de calor mostra os dias da semana e as horas: quanto mais azul, mais vendas. O painel avisa o pico, um bom horário para ter mais gente no balcão.',
+      fala: 'Aqui o mapa de calor: quanto mais azul, mais a loja vende naquela hora. E o painel já te avisa o horário de pico, pra você colocar mais gente no balcão.',
+      antes: [{ tipo: 'rolar', y: 640, espera: 1500 }],
+      marcar: [{ alvo: { texto: 'Quando a loja mais vende' }, legenda: 'Mapa de calor' }],
+    },
+    {
+      titulo: 'Formas de pagamento, mais vendidos e vendedores',
+      texto: 'Embaixo você vê como os clientes pagaram (Pix, cartão, dinheiro), os produtos que mais vendem, com o lucro de cada um, e o ranking dos vendedores.',
+      fala: 'Descendo, como os clientes pagaram: Pix, cartão, dinheiro. Os produtos que mais vendem, com o lucro de cada um. E o ranking dos vendedores, com a comparação do período anterior.',
+      antes: [{ tipo: 'rolar', y: 560, espera: 1800 }, { tipo: 'rolar', y: 520, espera: 1800 }],
+      marcar: [{ alvo: { texto: 'Mais vendidos' }, legenda: 'Mais vendidos' }],
+    },
+    {
+      titulo: 'A receber, a pagar, OS e clientes',
+      texto: 'Por último: o dinheiro a receber e a pagar (hoje, na semana e o que já venceu), as ordens de serviço em aberto e atrasadas, e a satisfação dos clientes (NPS).',
+      fala: 'E por último: o dinheiro a receber e a pagar, hoje, na semana, e o que já venceu. As ordens de serviço, em aberto e atrasadas. E a satisfação dos clientes. Tudo isso numa tela só. Qualquer dúvida, é só chamar no grupo de suporte.',
+      antes: [{ tipo: 'rolar', y: 700, espera: 1800 }, { tipo: 'rolar', y: 700, espera: 1800 }],
+      marcar: [{ alvo: { texto: 'Ordens de serviço', exato: true }, legenda: 'Ordens de serviço' }, { alvo: { texto: 'NPS', ignorarCaso: true }, legenda: 'Satisfação' }],
+    },
+  ],
+};
