@@ -138,12 +138,6 @@ async function api(metodo, rota, tok, corpo) {
       video, video_leve, capa, capa_mini, gerado_pelo_robo: true,
       ...(r.somente_admin ? { somente_admin: true } : {}), // só o Super Admin vê (nunca as empresas)
     };
-    // Versão em pé para celular (ajuda/videos/<id>-celular.mp4): o player escolhe pelo aparelho.
-    const cel = path.join(RAIZ, 'ajuda', 'videos', id + '-celular.mp4'), celJpg = path.join(RAIZ, 'ajuda', 'videos', id + '-celular.jpg');
-    if (fs.existsSync(cel)) {
-      item.video_celular = await subir(cel, tok);
-      if (fs.existsSync(celJpg)) item.capa_celular = await subir(celJpg, tok);
-    }
     videos = [...videos.filter(v => v.id !== item.id), item];
     console.log(`✅ ${id} → Thiaguinho (${item.rotas.join(', ')})`);
   }

@@ -151,7 +151,13 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
 - PROPAGANDA DE PROSPECÇÃO (pedido do dono pela ferramenta de prospecção, 10/12/2026): `promo-prospeccao-status` (animação `tutoriais/animacoes/promo-prospeccao-status.html`,
   falas em `promo-prospeccao-falas.json`, durações em `promo-prospeccao-dur.json`; pedido original em `docs/agentes/TUTORIAL_PROSPECCAO.md` do app). 57 s em pé, cortes `-parte1/-parte2`
   (até 30 s, para o Status). Usa prints de `.limpo/` (Demonstração). Pendentes do dono: foto da equipe (a cena "Suporte em Prata" usa letreiro, sem foto) e confirmar o número na tela (34) 99777-3262.
-- ENTRADA POR FOTO/PDF (pedido do dono, 17/12/2026): roteiros `61b-entrada-foto.js` (deitado) e `61c-entrada-foto-celular.js` (em pé, `celular:true`), prints do pedido fictício em `tutoriais/entrada-foto/` (gerador `.gerar-pedidos-extra.py`).
-  REGRA: cada gravação real precisa de um pedido com produtos NOVOS e total/nº novos (senão "já foi lançada" ou "Marcar todos" desabilitado). Ação `anexar` no `capturar.js`; `video.js` fecha sozinho o popup "Começar o dia" (`FECHAR_RESUMO`).
-  Propaganda `promo-entrada-foto-status` (55 s): `ANIMAR_HQ=1` + reencode CBR 9 Mbps (vide `montar-foto.py` para os clipes reais). `publicar-video.js` sobe `<id>-celular.mp4` como `video_celular`; o app escolhe pelo aparelho (`src/lib/videoCelular.js`).
-  Ajuda do sistema: `p7.js` + rota; app NÃO publicado. Central: limite de 256 MB (publicar só os arquivos novos com `files`).
+- ENTRADA POR FOTO/PDF (17/12/2026): roteiro `61b-entrada-foto.js`; pedido fictício em `tutoriais/entrada-foto/` (gerador `.gerar-pedidos-extra.py`).
+  Cada gravação real precisa de pedido com produtos NOVOS e total/nº novos (senão "já foi lançada" ou "Marcar todos" desabilitado). Ação `anexar` no `capturar.js`; `video.js` fecha o popup "Começar o dia".
+  Propaganda `promo-entrada-foto-status` (em pé, 55 s): `ANIMAR_HQ=1` + reencode CBR 9 Mbps; clipes reais por `montar-foto.py`. Ajuda do sistema: `p7.js` + rota (app publicado pelo dono). Central: limite 256 MB (publicar só os arquivos novos com `files`).
+
+## REGRA PERMANENTE: PROPAGANDA x TUTORIAL SÃO COISAS DIFERENTES (pedido do dono, 18/12/2026)
+- **PROPAGANDA** (quando o dono pedir "propaganda"/"status"): SÓ no formato STATUS, em pé 1080x1920 (~50 s, música, efeitos, voz dele). NUNCA fazer versão deitada de propaganda.
+- **TUTORIAL / EXPLICAÇÃO** ("como faz": abre aqui, clica ali): SÓ no formato PAISAGEM 16:9 (`video.js`, 1366x768), para TODOS os clientes. Quem vê no celular gira o aparelho.
+  NUNCA fazer versão em pé do tutorial, NUNCA `video_celular`, NUNCA escolher vídeo pelo aparelho. Um tutorial = um vídeo deitado.
+- Nunca misturar: tutorial não é propaganda (sem música empolgante/ofertas) e propaganda não ensina passo a passo.
+- (O TH Técnico, gravado em pé, é a exceção antiga: o app em si é de celular. Não criar outros assim sem o dono pedir.)
