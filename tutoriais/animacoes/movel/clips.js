@@ -1,0 +1,1 @@
+window.CLIPS={"c1": {"nome": "c1", "quadros": 154, "fps": 20, "dur": 7.7}, "c2": {"nome": "c2", "quadros": 134, "fps": 20, "dur": 6.7}, "c3": {"nome": "c3", "quadros": 85, "fps": 20, "dur": 4.25}, "c4": {"nome": "c4", "quadros": 113, "fps": 20, "dur": 5.65}};
