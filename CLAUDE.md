@@ -162,6 +162,10 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
   `https://thgestor.thiagoinformatica.com.br/loja/demo-moda` (a loja de informática de `EMP_DEMOTHGE_STOR01` NÃO serve para propaganda de loja). Pedido de verdade com cliente fictício (Marina Duarte);
   o painel do dono grava em viewport 1606 e corta a barra lateral. O aviso de etapa ao cliente NÃO sai sozinho: o sistema deixa pronto no WhatsApp (botão "Avisar no WhatsApp"). mp4 em `ajuda/loja-moda/` (fora do git).
 
+- PREÇO + COMPRA INTELIGENTE (19/12/2026): propaganda `promo-preco-status` (animação `tutoriais/animacoes/promo-preco-status.html`, falas `promo-preco-falas.json`, clipes por `tutoriais/montar-preco.py`;
+  gravação `tutoriais/gravar-preco.js` na Demonstração `EMP_DEMOTHGE_STOR01`: Preço em janela 1400x1000 e Compra em 1200x1000 para o texto ficar legível em pé; digita margem/quantidade mas NUNCA clica em Aplicar, Pôr na lista nem Mandar no WhatsApp;
+  não usar a aba "Alterações de preço" (mostra o nome de quem alterou). mp4 em `ajuda/preco/` (fora do git).
+
 ## REGRA PERMANENTE: PROPAGANDA x TUTORIAL SÃO COISAS DIFERENTES (pedido do dono, 18/12/2026)
 - **PROPAGANDA** (quando o dono pedir "propaganda"/"status"): SÓ no formato STATUS, em pé 1080x1920 (~50 s, música, efeitos, voz dele). NUNCA fazer versão deitada de propaganda.
 - **TUTORIAL / EXPLICAÇÃO** ("como faz": abre aqui, clica ali): SÓ no formato PAISAGEM 16:9 (`video.js`, 1366x768), para TODOS os clientes. Quem vê no celular gira o aparelho.
