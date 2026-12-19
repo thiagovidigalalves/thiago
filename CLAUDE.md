@@ -157,6 +157,11 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
   Cada gravação real precisa de pedido com produtos NOVOS e total/nº novos (senão "já foi lançada" ou "Marcar todos" desabilitado). Ação `anexar` no `capturar.js`; `video.js` fecha o popup "Começar o dia".
   Propaganda `promo-entrada-foto-status` (em pé, 55 s): `ANIMAR_HQ=1` + reencode CBR 9 Mbps; clipes reais por `montar-foto.py`. Ajuda do sistema: `p7.js` + rota (app publicado pelo dono). Central: limite 256 MB (publicar só os arquivos novos com `files`).
 
+- LOJA ONLINE (19/12/2026): propaganda `promo-loja-moda-status` (animação `tutoriais/animacoes/promo-loja-moda-status.html`, falas `promo-loja-moda-falas.json`, clipes por `tutoriais/montar-loja.py`
+  com `KPC=0.93`; gravações `gravar-loja-cel.js` e `gravar-loja-pc.js`). O dono mandou usar a LOJA DE ROUPA da Demonstração: empresa `EMP_DEMOMODA_LOJA01` (Vila Bela Moda), site real
+  `https://thgestor.thiagoinformatica.com.br/loja/demo-moda` (a loja de informática de `EMP_DEMOTHGE_STOR01` NÃO serve para propaganda de loja). Pedido de verdade com cliente fictício (Marina Duarte);
+  o painel do dono grava em viewport 1606 e corta a barra lateral. O aviso de etapa ao cliente NÃO sai sozinho: o sistema deixa pronto no WhatsApp (botão "Avisar no WhatsApp"). mp4 em `ajuda/loja-moda/` (fora do git).
+
 ## REGRA PERMANENTE: PROPAGANDA x TUTORIAL SÃO COISAS DIFERENTES (pedido do dono, 18/12/2026)
 - **PROPAGANDA** (quando o dono pedir "propaganda"/"status"): SÓ no formato STATUS, em pé 1080x1920 (~50 s, música, efeitos, voz dele). NUNCA fazer versão deitada de propaganda.
 - **TUTORIAL / EXPLICAÇÃO** ("como faz": abre aqui, clica ali): SÓ no formato PAISAGEM 16:9 (`video.js`, 1366x768), para TODOS os clientes. Quem vê no celular gira o aparelho.
