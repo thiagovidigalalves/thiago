@@ -1574,5 +1574,73 @@
  "img-web/app-do-dono/passo-9.webp": {
   "sha": "9a7b2b171192a5518c55a31058aced2f813dd7f1",
   "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/8523895d8b4d798d47ddc055136bac89_passo-9.webp"
+ },
+ "img-web/alteracao-em-lote/passo-1.webp": {
+  "sha": "35105448268f5f37c231413b63bf60da5e55f278",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/b220714c01bd71476eb6d51c33574029_passo-1.webp"
+ },
+ "img-web/alteracao-em-lote/passo-10.webp": {
+  "sha": "77d68ff5ee260fe11029945b8c07e4cdcf1699ce",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/c96dc1035d86d2e91f2f8c96e9366efa_passo-10.webp"
+ },
+ "img-web/alteracao-em-lote/passo-2.webp": {
+  "sha": "33ec9304bb5af3bf55ab7dbba3954d7da7ba2a92",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/c5dd7f2b8f02dbdbd7896a30ab1de5e3_passo-2.webp"
+ },
+ "img-web/alteracao-em-lote/passo-3.webp": {
+  "sha": "3d46ccf591116bf3d8955e97f93ede805c2b53bf",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/3c11eea9a4f82e581e23cc96955484f8_passo-3.webp"
+ },
+ "img-web/alteracao-em-lote/passo-4.webp": {
+  "sha": "a8e05aca6549f595a983d233770ab99fae617df9",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/5687ab0107465c76ee79b724a47487c4_passo-4.webp"
+ },
+ "img-web/alteracao-em-lote/passo-5.webp": {
+  "sha": "88e0ec33731c2b9fe202abbf415bdf56c8a5fc2b",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/ddd0573fab27e4cade50594bb397232a_passo-5.webp"
+ },
+ "img-web/alteracao-em-lote/passo-6.webp": {
+  "sha": "d5e25198122f45d9129c4e4135dd2dae99c24771",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/a165ea33f926ebd30a332bb7161788dd_passo-6.webp"
+ },
+ "img-web/alteracao-em-lote/passo-7.webp": {
+  "sha": "b58f64d828da122cdc867368e26fe59bd9040f0c",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/19ac345d913c5a233fb4849d32902d57_passo-7.webp"
+ },
+ "img-web/alteracao-em-lote/passo-8.webp": {
+  "sha": "cbf8b078e03daacf91e04b73c84cab6d696dc4dc",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/165a86e6438d7ce58da7003d370cb148_passo-8.webp"
+ },
+ "img-web/alteracao-em-lote/passo-9.webp": {
+  "sha": "74110301c527a2f5c5d4f018567dea426cdce632",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/f30e83d0fb897ea6ebf8a6bf8ff36f1e_passo-9.webp"
+ },
+ "img-web/saude-fiscal/passo-1.webp": {
+  "sha": "82286cf74418d55072c26c16ddd579b108ea2667",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/7190e9fbe2961ec00fdf91c06b111ac3_passo-1.webp"
+ },
+ "img-web/saude-fiscal/passo-2.webp": {
+  "sha": "3c0662c7c2799f74a0fdd7ca8748b5b1a14d374d",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/1f22f4da15ad4ccc029698c4575e043d_passo-2.webp"
+ },
+ "img-web/saude-fiscal/passo-3.webp": {
+  "sha": "0eb8c33345a94edd47f1f0c0dca627bf2bbc4935",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/26ea610867135f5f82948573b8353319_passo-3.webp"
+ },
+ "img-web/saude-fiscal/passo-4.webp": {
+  "sha": "ab49d4df5fb15f653559d60235821ae560f50ce5",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/eb18b1383d35e462e5924482afd36ae1_passo-4.webp"
+ },
+ "img-web/saude-fiscal/passo-5.webp": {
+  "sha": "1c3084faf7b5bf96fd0260f1409c9733b4dc7ffb",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/254980dbac3a02e7cbac6b05ef55cf73_passo-5.webp"
+ },
+ "img-web/saude-fiscal/passo-6.webp": {
+  "sha": "3a2acdeb1326fde9a3b070f2914ebff604f8a00e",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/c28012bb2730ea3b954665a4beff8c4c_passo-6.webp"
+ },
+ "img-web/saude-fiscal/passo-7.webp": {
+  "sha": "cb08dc39e5a13ceebacb870adf2b8b362ce2e1fd",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/91c23d862d2fff0a861bb73ebac0cc2c_passo-7.webp"
  }
 }
