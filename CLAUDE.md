@@ -165,6 +165,8 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
 - PREÇO + COMPRA INTELIGENTE (19/12/2026): propaganda `promo-preco-status` (animação `tutoriais/animacoes/promo-preco-status.html`, falas `promo-preco-falas.json`, clipes por `tutoriais/montar-preco.py`;
   gravação `tutoriais/gravar-preco.js` na Demonstração `EMP_DEMOTHGE_STOR01`: Preço em janela 1400x1000 e Compra em 1200x1000 para o texto ficar legível em pé; digita margem/quantidade mas NUNCA clica em Aplicar, Pôr na lista nem Mandar no WhatsApp;
   não usar a aba "Alterações de preço" (mostra o nome de quem alterou). mp4 em `ajuda/preco/` (fora do git).
+- SAÚDE FISCAL (19/12/2026): propaganda `promo-saude-status` (animação `tutoriais/animacoes/promo-saude-status.html`, falas `promo-saude-falas.json`, clipes por `tutoriais/montar-saude.py`;
+  gravação `tutoriais/gravar-saude.js`, janela 1200x1000, SÓ LEITURA: só passa o mouse e clica em "Conferir de novo"; nunca em Corrigir produtos/Atualizar certificado). mp4 em `ajuda/saude-fiscal-promo/` (fora do git).
 
 ## REGRA PERMANENTE: PROPAGANDA x TUTORIAL SÃO COISAS DIFERENTES (pedido do dono, 18/12/2026)
 - **PROPAGANDA** (quando o dono pedir "propaganda"/"status"): SÓ no formato STATUS, em pé 1080x1920 (~50 s, música, efeitos, voz dele). NUNCA fazer versão deitada de propaganda.
