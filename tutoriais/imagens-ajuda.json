@@ -1642,5 +1642,41 @@
  "img-web/saude-fiscal/passo-7.webp": {
   "sha": "cb08dc39e5a13ceebacb870adf2b8b362ce2e1fd",
   "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/91c23d862d2fff0a861bb73ebac0cc2c_passo-7.webp"
+ },
+ "img-web/alterar-preco-produto/passo-1.webp": {
+  "sha": "d4ef08192ff3e3679bd3d098a9bb4a5d3a42d0d1",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/d026b6029b092e02f7fc91939f416f86_passo-1.webp"
+ },
+ "img-web/alterar-preco-produto/passo-2.webp": {
+  "sha": "15f475176fa9d68d2b6aac7b4daf779d883d59b2",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/26f6c2ae5e4125883629df0956e7151f_passo-2.webp"
+ },
+ "img-web/alterar-preco-produto/passo-3.webp": {
+  "sha": "60779910a70f7ea8fd4c82462069620527df1788",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/323465440475faee025f0b4ebe76ab69_passo-3.webp"
+ },
+ "img-web/alterar-preco-produto/passo-4.webp": {
+  "sha": "cbefe911985946101c501bca04b2e968dedc2237",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/bbf1d1d41ae1f3abcf37837a6e730955_passo-4.webp"
+ },
+ "img-web/alterar-preco-produto/passo-5.webp": {
+  "sha": "351473384d28cdfd2efefb863bb24d8dc85b8d58",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/8c77647ad0b56b99b4614c7fc9cc3c62_passo-5.webp"
+ },
+ "img-web/alterar-preco-produto/passo-6.webp": {
+  "sha": "92570e6823e8366581d74dab3526d658ccdf21b5",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/f7da3f83ff6e14ba2a1acfb32e37eb6e_passo-6.webp"
+ },
+ "img-web/alterar-preco-produto/passo-7.webp": {
+  "sha": "45422349c384ff5b63b2989f03d71d566b1c1520",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/ed554bbf39d765dc9db37eb172f14be7_passo-7.webp"
+ },
+ "img-web/alterar-preco-produto/passo-8.webp": {
+  "sha": "f34eac2e50b4cd9d3339f9ef9f71de5c9ff7c727",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/e1e91dd89519720b4fd6bf895c49f5c0_passo-8.webp"
+ },
+ "img-web/alterar-preco-produto/passo-9.webp": {
+  "sha": "9c49623a13911e2c0fda971bb2abb9b02f3cfddb",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/8941b927a9285b67f01c46bc699acfcf_passo-9.webp"
  }
 }
