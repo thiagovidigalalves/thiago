@@ -174,3 +174,5 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
   NUNCA fazer versão em pé do tutorial, NUNCA `video_celular`, NUNCA escolher vídeo pelo aparelho. Um tutorial = um vídeo deitado.
 - Nunca misturar: tutorial não é propaganda (sem música empolgante/ofertas) e propaganda não ensina passo a passo.
 - (O TH Técnico, gravado em pé, é a exceção antiga: o app em si é de celular. Não criar outros assim sem o dono pedir.)
+
+- TH ATENDIMENTO (20/12/2026): propaganda `promo-atende-status` (animação `tutoriais/animacoes/promo-atende-status.html`, falas `promo-atende-falas.json`, durações `promo-atende-dur.json`, fotos em `tutoriais/animacoes/atende/`: jogo da Demonstração e fotos de OS sem pessoas). Conversa SIMULADA, dados fictícios (Carlos Mendes, Loja Exemplo); só afirma o que a IA do THAtende faz (`atendeIA.ts`). HQ para Instagram: `ANIMAR_HQ=1` + CBR 9 Mbps. mp4 em `ajuda/atende-promo/` (fora do git).
