@@ -40,6 +40,102 @@
   .ativa .mon{animation:pop .8s .1s cubic-bezier(.2,.9,.3,1) forwards}
   .mon .moldura{background:#0d1117;border:14px solid #1f2c38;border-radius:34px;box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 110px rgba(37,211,102,.38);overflow:hidden;line-height:0}
   .mon canvas{width:932px;display:block}
+
+  /* ===== cenas animadas (v3) ===== */
+  .bgimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;filter:brightness(.55) saturate(1.1)}
+  .ativa .bgimg{animation:kb 12s linear forwards,entra 1s forwards}
+  @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.18)}}
+  .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,19,15,.85) 0,rgba(3,19,15,.25) 35%,rgba(3,19,15,.75) 100%)}
+  .hero{position:absolute;left:0;right:0;top:420px;height:640px}
+  .ins{position:absolute;left:130px;width:820px;top:1100px;opacity:0}
+  .ativa .ins{animation:insIn 1s .5s cubic-bezier(.2,.9,.3,1) forwards}
+  @keyframes insIn{from{opacity:0;transform:translateY(80px) perspective(1200px) rotateX(20deg)}to{opacity:1;transform:none}}
+  .ins .moldura{background:#0d1117;border:12px solid #1f2c38;border-radius:30px;box-shadow:0 26px 80px rgba(0,0,0,.75),0 0 90px rgba(37,211,102,.4);overflow:hidden;line-height:0}
+  .ins canvas{width:796px;height:504px;display:block}
+  .ins .sel{position:absolute;top:-30px;left:24px;z-index:3;background:#25d366;color:#04281c;font:900 26px "Inter";padding:8px 22px;border-radius:30px;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+  .cap{top:1730px}
+  .orb{position:absolute;left:50%;top:250px;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dffb4,#16a34a 60%,#0a5b30);display:flex;align-items:center;justify-content:center;font:900 100px "Inter";color:#04281c;box-shadow:0 0 120px rgba(37,211,102,.85);opacity:0}
+  .ativa .orb{animation:pop .9s .3s forwards}
+  .orb i{position:absolute;inset:-30px;border-radius:50%;border:4px solid rgba(37,211,102,.7);animation:anel 2.4s infinite}
+  .orb i:nth-child(2){animation-delay:.8s}.orb i:nth-child(3){animation-delay:1.6s}
+  @keyframes anel{from{transform:scale(.8);opacity:.9}to{transform:scale(2.1);opacity:0}}
+  .fb{position:absolute;max-width:470px;background:#202c33;color:#e9edef;font:600 38px/1.25 "Inter";padding:18px 26px;border-radius:30px;box-shadow:0 14px 40px rgba(0,0,0,.6);opacity:0}
+  .fb s{display:block;text-decoration:none;font:800 26px "Inter";color:#25d366;margin-top:6px}
+  .ativa .fb{animation:pop .7s var(--d) forwards,flut 4s var(--d) ease-in-out infinite}
+  @keyframes flut{50%{translate:0 -14px}}
+  .bub{position:absolute;max-width:640px;font:600 40px/1.25 "Inter";padding:20px 30px;border-radius:32px;box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0}
+  .bub.c{background:#005c4b;color:#e9edef;border-top-right-radius:8px}
+  .bub.b{background:#202c33;color:#e9edef;border-top-left-radius:8px}
+  .ativa .bub{animation:sobe .7s var(--d) forwards}
+  .pcard{position:absolute;left:150px;width:780px;top:150px;background:#fff;color:#0b2b4d;border-radius:36px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 90px rgba(37,211,102,.35);opacity:0}
+  .ativa .pcard{animation:pop .9s 1.2s forwards}
+  .pcard .ph{position:relative;height:270px;overflow:hidden}.pcard .ph img{width:100%;height:100%;object-fit:cover;animation:kb 8s linear forwards}
+  .scan{position:absolute;left:0;right:0;height:8px;background:#25d366;box-shadow:0 0 40px #25d366;animation:scan 1.6s 1.8s 2}
+  @keyframes scan{from{top:0}to{top:262px}}
+  .pcard .pi{padding:18px 30px 6px;font:800 38px/1.15 "Inter"}.pcard .pi span{display:block;font:600 28px "Inter";color:#4d6a8a;margin-top:4px}
+  .preco{position:absolute;right:26px;bottom:20px;background:#16a34a;color:#fff;font:900 52px "Inter";padding:10px 26px;border-radius:24px;box-shadow:0 12px 30px rgba(22,163,74,.5);opacity:0}
+  .ativa .preco{animation:pop .7s 2.6s forwards}
+  .selo{position:absolute;left:150px;top:100px;background:rgba(37,211,102,.22);border:3px solid #25d366;color:#c9ffdf;font:800 34px "Inter";padding:10px 26px;border-radius:40px;opacity:0}
+  .ativa .selo{animation:sobe .7s .5s forwards}
+  .rec{position:absolute;left:120px;right:120px;top:60px;background:#fff;color:#0b2b4d;border-radius:34px;padding:30px 40px;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 90px rgba(255,211,106,.25);opacity:0}
+  .ativa .rec{animation:pop .8s .5s forwards}
+  .rec .rh{font:700 32px/1.25 "Inter";color:#4d6a8a;border-bottom:2px dashed #cfdceb;padding-bottom:16px;margin-bottom:6px}
+  .rec .rl{display:flex;justify-content:space-between;font:600 38px/1.55 "Inter";opacity:0}
+  .ativa .rec .rl{animation:sobe .6s var(--d) forwards}
+  .rec .rt{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:14px;border-top:3px solid #0b2b4d;font:900 52px/1.2 "Inter";color:#16a34a;opacity:0}
+  .ativa .rec .rt{animation:pop .7s 3.3s forwards}
+  .pix{position:absolute;left:110px;right:110px;top:230px;background:#fff;color:#0b2b4d;border-radius:36px;padding:22px 30px;display:flex;gap:34px;align-items:center;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 90px rgba(37,211,102,.35);opacity:0}
+  .ativa .pix{animation:pop .9s 1.8s forwards}
+  .pix .qr{position:relative;width:250px;height:250px;flex:none}.pix .qr img{width:100%;height:100%;display:block}
+  .pix .qr u{position:absolute;left:0;right:0;height:7px;background:#25d366;box-shadow:0 0 30px #25d366;animation:scan2 1.5s 2.6s 3}
+  @keyframes scan2{from{top:0}to{top:243px}}
+  .pix .tx b{display:block;font:900 54px "Inter";color:#16a34a}.pix .tx span{display:block;font:700 26px/1.3 "Inter";color:#4d6a8a;margin:6px 0 14px}
+  .pix .tx em{font-style:normal;display:inline-block;background:#25d366;color:#04281c;font:800 26px "Inter";padding:12px 24px;border-radius:18px}
+  .ok{position:absolute;left:50%;top:0;width:250px;height:250px;margin-left:-125px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dffb4,#16a34a 65%);display:flex;align-items:center;justify-content:center;font:900 150px "Inter";color:#fff;box-shadow:0 0 130px rgba(37,211,102,.9);opacity:0}
+  .ativa .ok{animation:pop .8s .3s forwards}
+  .ok i{position:absolute;inset:-20px;border-radius:50%;border:5px solid rgba(37,211,102,.8);animation:anel 2s infinite}
+  .valor{position:absolute;left:0;right:0;top:290px;text-align:center;font:900 110px "Inter";color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.7);opacity:0}
+  .valor small{display:block;font:800 40px "Inter";color:#9dffc6;letter-spacing:.05em}
+  .ativa .valor{animation:sobe .8s .9s forwards}
+  .fin{position:absolute;left:110px;right:110px;top:490px;background:#fff;color:#0b2b4d;border-radius:30px;padding:24px 34px;box-shadow:0 24px 70px rgba(0,0,0,.65);opacity:0}
+  .ativa .fin{animation:pop .8s 2.0s forwards}
+  .fin small{display:block;font:700 24px "Inter";color:#5b7592;letter-spacing:.06em;text-transform:uppercase}
+  .fin .li{display:flex;justify-content:space-between;align-items:center;font:700 36px/1.4 "Inter"}
+  .fin .li em{font-style:normal;background:#16a34a;color:#fff;font:800 30px "Inter";padding:8px 22px;border-radius:40px}
+  .tl{position:absolute;left:100px;right:100px;top:0;display:flex;justify-content:space-between}
+  .tl:before{content:"";position:absolute;left:70px;right:70px;top:46px;height:8px;background:rgba(255,255,255,.2);border-radius:5px}
+  .tl:after{content:"";position:absolute;left:70px;top:46px;height:8px;width:0;background:#25d366;border-radius:5px;box-shadow:0 0 20px #25d366;animation:enche 3s .8s forwards}
+  .ativa .tl:after{animation:enche 3s .8s forwards}
+  @keyframes enche{to{width:calc(100% - 140px)}}
+  .tl div{position:relative;z-index:2;width:140px;text-align:center;font:800 28px/1.2 "Inter";opacity:0}
+  .ativa .tl div{animation:pop .6s var(--d) forwards}
+  .tl div b{display:flex;width:100px;height:100px;margin:0 auto 10px;border-radius:50%;background:#16313a;border:5px solid #25d366;align-items:center;justify-content:center;font-size:50px}
+  .fotos{position:absolute;left:0;right:0;top:160px;height:380px}
+  .fotos img{position:absolute;width:340px;height:340px;object-fit:cover;border:12px solid #fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.7);opacity:0}
+  .fotos img:nth-child(1){left:90px;top:20px;transform:rotate(-7deg)}.fotos img:nth-child(2){right:90px;top:50px;transform:rotate(6deg)}
+  .ativa .fotos img{animation:fi .8s var(--d) forwards}
+  @keyframes fi{from{opacity:0;translate:0 70px;scale:.7}to{opacity:1;translate:0 0;scale:1}}
+  .osinfo{position:absolute;left:0;right:0;top:545px;text-align:center;opacity:0}
+  .osinfo span{display:inline-block;background:rgba(37,211,102,.25);border:3px solid #25d366;color:#d9ffe8;font:800 38px "Inter";padding:12px 30px;border-radius:44px}
+  .ativa .osinfo{animation:sobe .7s 2.6s forwards}
+  .hand{position:absolute;left:0;right:0;top:20px;display:flex;justify-content:center;align-items:center;gap:40px}
+  .hand .av2{width:210px;height:210px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:110px;opacity:0;box-shadow:0 0 70px rgba(37,211,102,.55)}
+  .hand .ia{background:radial-gradient(circle at 35% 30%,#7dffb4,#16a34a 65%)}.hand .hu{background:radial-gradient(circle at 35% 30%,#bcd8ff,#2563eb 65%);box-shadow:0 0 70px rgba(77,163,255,.55)}
+  .ativa .hand .ia{animation:pop .7s .4s forwards}.ativa .hand .hu{animation:pop .7s 1.4s forwards}
+  .hand .seta{font:900 100px "Inter";color:#25d366;opacity:0}.ativa .hand .seta{animation:seta 1.6s .8s infinite}
+  @keyframes seta{0%{opacity:0;translate:-30px}40%{opacity:1}100%{opacity:0;translate:30px}}
+  .hand small{position:absolute;top:240px;font:800 32px "Inter";color:#d9ffe8}
+  .resumo{position:absolute;left:90px;right:90px;top:300px;background:#fff;color:#0b2b4d;border-radius:30px;padding:28px 36px;box-shadow:0 26px 80px rgba(0,0,0,.65);opacity:0}
+  .ativa .resumo{animation:pop .8s 2.2s forwards}
+  .resumo small{display:block;font:800 26px "Inter";color:#16a34a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  .resumo p{font:700 38px/1.3 "Inter"}
+  .espera{position:absolute;right:90px;top:250px;background:#fbbf24;color:#3b2a00;font:900 30px "Inter";padding:8px 22px;border-radius:30px;opacity:0;z-index:3}
+  .ativa .espera{animation:pop .6s 3.4s forwards}
+  .feat{position:absolute;left:40px;right:40px;top:1190px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;opacity:0;z-index:3}
+  .feat .chip{font-size:34px;padding:10px 24px}
+  .ativa#c7 .feat{animation:sobe .9s 1.7s forwards}
+  #c7 .sub{top:1470px}#c7 .fone{top:1610px}
+  #c7 .bgimg{filter:brightness(.4)}
   /* (antigo celular desenhado, sem uso) */
   .cel{position:absolute;left:100px;width:880px;top:440px;height:1150px;opacity:0}
   .ativa .cel{animation:pop .8s .1s cubic-bezier(.2,.9,.3,1) forwards}
@@ -101,9 +197,9 @@
   #c7 .sel{position:absolute;left:0;right:0;top:560px;text-align:center;opacity:0;z-index:3}
   #c7 .sel span{display:inline-flex;align-items:center;gap:22px;background:#25d366;color:#04281c;font:900 78px "Inter";padding:22px 54px;border-radius:70px;box-shadow:0 20px 70px rgba(37,211,102,.5)}
   .ativa#c7 .sel{animation:pop .9s .4s forwards}
-  #c7 .big{top:820px}#c7 .sub{top:1330px;font-size:46px}
+  #c7 .big{top:800px}#c7 .sub{top:1480px;font-size:46px}
   .ativa#c7 .big{animation:pop .9s .8s forwards}.ativa#c7 .sub{animation:sobe .9s 1.5s forwards}
-  #c7 .fone{position:absolute;left:100px;right:100px;top:1560px;text-align:center;font:900 54px "Inter";white-space:nowrap;padding:24px;border-radius:999px;background:linear-gradient(90deg,#16a34a,#25d366);color:#04281c;box-shadow:0 20px 60px rgba(37,211,102,.45);opacity:0;z-index:3}
+  #c7 .fone{position:absolute;left:100px;right:100px;top:1610px;text-align:center;font:900 54px "Inter";white-space:nowrap;padding:24px;border-radius:999px;background:linear-gradient(90deg,#16a34a,#25d366);color:#04281c;box-shadow:0 20px 60px rgba(37,211,102,.45);opacity:0;z-index:3}
   .ativa#c7 .fone{animation:sobe .8s 2.2s forwards}
   #c7 .aviso{position:absolute;left:60px;right:60px;top:1790px;text-align:center;font:500 27px "Inter";color:rgba(255,255,255,.62);opacity:0}
   .ativa#c7 .aviso{animation:sobe .8s 2.8s forwards}
@@ -113,31 +209,58 @@
 <div id="fundo"></div><div id="grade"></div><canvas id="part" width="1080" height="1920"></canvas>
 <div id="logo" style="opacity:0"><img src="logo.png" alt=""></div>
 
-<section class="cena" id="c0"><div class="tit">Cliente chamando<br><em>de madrugada</em></div>
-  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv0" width="928" height="1000" style="height:1004px"></canvas></div></div>
+<section class="cena" id="c0"><div class="bgimg" style="background-image:url(atende/hero-noite.jpg)"></div><div class="veu"></div>
+  <div class="tit">Cliente chamando<br><em>de madrugada</em></div>
+  <div class="hero"><div class="orb"><i></i><i></i><i></i>IA</div>
+    <div class="fb" style="left:50px;top:330px;--d:1.0s">Tem esse produto?<s>🤖 respondeu</s></div>
+    <div class="fb" style="right:50px;top:400px;--d:2.0s">Quanto eu devo?<s>🤖 respondeu</s></div>
+    <div class="fb" style="left:90px;top:480px;--d:3.0s">Ficou pronto?<s>🤖 respondeu</s></div>
+    <div class="fb" style="right:70px;top:210px;--d:4.0s">Manda o Pix 💠<s>🤖 respondeu</s></div></div>
+  <div class="ins"><div class="sel">● Tela real do TH Atendimento</div><div class="moldura"><canvas id="cv0" width="928" height="587"></canvas></div></div>
   <div class="cap"><div class="chip">🌙 Fora do horário</div><div class="chip">🤖 Responde sozinha</div></div></section>
 <section class="cena" id="c1"><div class="tit">Pediu produto,<br>chegou a <em>foto</em></div>
-  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv1" width="568" height="680" style="height:1116px"></canvas></div></div>
+  <div class="hero"><div class="bub c" style="left:210px;top:0;--d:.4s">Tem Red Dead 2 pra PS4?</div>
+    <div class="selo">🔎 IA consultou o estoque</div>
+    <div class="pcard" style="top:200px"><div class="ph"><img src="atende/prod-rdr.jpg"><u class="scan"></u><div class="preco">R$ 120,00</div></div><div class="pi">Red Dead Redemption 2 · PS4<span>Usado · 1 em estoque · foto do cadastro</span></div><div style="height:22px"></div></div></div>
+  <div class="ins"><div class="sel">● Tela real do TH Atendimento</div><div class="moldura"><canvas id="cv1" width="568" height="360"></canvas></div></div>
   <div class="cap"><div class="chip">📦 Preço e estoque</div><div class="chip">📸 Foto do cadastro</div></div></section>
 <section class="cena" id="c2"><div class="tit">Quanto estou<br><em>devendo?</em></div>
-  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv2" width="568" height="680" style="height:1116px"></canvas></div></div>
+  <div class="hero"><div class="bub c" style="left:210px;top:0;--d:.4s">Quanto eu tô devendo aí?</div>
+    <div class="rec" style="top:110px"><div class="rh">🤖 Achei o <b>Carlos Mendes</b> pelo telefone</div>
+      <div class="rl" style="--d:1.4s"><span>Parcela 2 de 3 · venceu 08/12</span><b>R$ 150,00</b></div>
+      <div class="rl" style="--d:2.0s"><span>Multa de 2%</span><b>+ R$ 3,00</b></div>
+      <div class="rl" style="--d:2.6s"><span>Juros · 12 dias</span><b>+ R$ 0,60</b></div>
+      <div class="rt"><span>Total hoje</span><b id="tot">R$ 150,00</b></div></div></div>
+  <div class="ins"><div class="sel">● Tela real do TH Atendimento</div><div class="moldura"><canvas id="cv2" width="568" height="360"></canvas></div></div>
   <div class="cap"><div class="chip">🔎 Acha pelo telefone</div><div class="chip az">🧮 Multa e juros</div></div></section>
 <section class="cena" id="c3"><div class="tit">Dúvida? Ela <em>explica</em><br>Quer pagar? <em>Pix</em></div>
-  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv3" width="568" height="680" style="height:1116px"></canvas></div></div>
+  <div class="hero"><div class="bub c" style="left:210px;top:0;--d:.3s">Por que não é R$ 150?</div>
+    <div class="bub b" style="left:60px;top:90px;--d:1.0s;font-size:32px;max-width:700px">Porque venceu há 12 dias: multa 2% + juros 1% ao mês 😉</div>
+    <div class="pix" style="top:230px"><div class="qr"><img src="atende/qr.png"><u></u></div><div class="tx"><b>R$ 153,60</b><span>Pix copia e cola<br>na hora, sem erro</span><em>Copiar código</em></div></div></div>
+  <div class="ins"><div class="sel">● Tela real do TH Atendimento</div><div class="moldura"><canvas id="cv3" width="568" height="360"></canvas></div></div>
   <div class="cap"><div class="chip">💬 Explica o valor</div><div class="chip">💠 Manda o Pix</div></div></section>
 <section class="cena" id="c4"><div class="tit">Pagou?<br><em>Baixa sozinha</em></div>
-  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv4" width="568" height="680" style="height:1116px"></canvas></div></div>
+  <div class="hero"><div class="ok"><i></i>✔</div><div class="valor"><small>PIX RECEBIDO</small>R$ 153,60</div>
+    <div class="fin"><small>Contas a receber · THGestor</small><div class="li"><span>Carlos Mendes · Parcela 2/3</span><em>✔ Baixada</em></div></div></div>
+  <div class="ins"><div class="sel">● Tela real do TH Atendimento</div><div class="moldura"><canvas id="cv4" width="568" height="360"></canvas></div></div>
   <div class="cap"><div class="chip">✅ Pix recebido</div><div class="chip az">📒 Baixa no financeiro</div></div></section>
 <section class="cena" id="c5"><div class="tit">E a <em>ordem de serviço</em>?<br>Com as fotos</div>
-  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv5" width="568" height="680" style="height:1116px"></canvas></div></div>
+  <div class="hero"><div class="tl"><div style="--d:.4s"><b>📥</b>Recebida</div><div style="--d:1.6s"><b>🛠️</b>Em andamento</div><div style="--d:3.0s"><b>✅</b>Concluída</div></div>
+    <div class="fotos"><img src="atende/os-pc.jpg" style="--d:2.6s"><img src="atende/os-usb.jpg" style="--d:3.4s"></div>
+    <div class="osinfo"><span>OS 1042 · aguardando retirada</span></div></div>
+  <div class="ins"><div class="sel">● Tela real do TH Atendimento</div><div class="moldura"><canvas id="cv5" width="568" height="360"></canvas></div></div>
   <div class="cap"><div class="chip">🛠️ Situação da OS</div><div class="chip">📸 Fotos do técnico</div></div></section>
 <section class="cena" id="c6"><div class="tit">Assunto delicado?<br><em>Chama a equipe</em></div>
-  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv6" width="928" height="1000" style="height:1004px"></canvas></div></div>
+  <div class="hero"><div class="hand"><div class="av2 ia">🤖</div><div class="seta">➜</div><div class="av2 hu">👩‍💼</div></div>
+    <div class="espera">12 min esperando</div>
+    <div class="resumo"><small>📝 Resumo da IA</small><p>Cliente quer negociar desconto. Pagamento em dia. Passar para vendas.</p></div></div>
+  <div class="ins"><div class="sel">● Tela real do TH Atendimento</div><div class="moldura"><canvas id="cv6" width="928" height="587"></canvas></div></div>
   <div class="cap"><div class="chip az">👤 Atendente assume</div><div class="chip">📝 Resumo pronto</div></div></section>
-<section class="cena" id="c7">
+<section class="cena" id="c7"><div class="bgimg" style="background-image:url(atende/hero-dono.jpg)"></div><div class="veu"></div>
   <div class="logofim"><img src="logo.png" alt=""></div>
   <div class="sel"><span>💬 TH Atendimento</span></div>
   <div class="big">WhatsApp<br>respondendo<br><em>a qualquer hora</em></div>
+  <div class="feat"><div class="chip">🛒 Produtos e fotos</div><div class="chip">💰 Dívida e Pix</div><div class="chip">🛠️ Ordem de serviço</div><div class="chip">🧾 Orçamento</div><div class="chip az">👤 Passa pra equipe</div></div>
   <div class="sub">Sem perder venda. Sem perder cliente.</div>
   <div class="fone">Peça sua demonstração</div>
   <div class="aviso">Conversas simuladas, com dados fictícios, para demonstração.</div></section>
@@ -169,8 +292,8 @@
 
   window.SONS = [];
   function $(id) { return document.getElementById(id); }
-  const efeitos = { 0: [[.2, 'brilho', .6], [2.0, 'pop', .5]], 1: [[.3, 'transicao', .4], [2.4, 'zap', .5], [4.2, 'zap', .5]], 2: [[.3, 'transicao', .4], [2.6, 'zap', .5]], 3: [[.3, 'transicao', .4], [2.2, 'zap', .5], [3.8, 'pop', .5]],
-    4: [[.3, 'transicao', .4], [1.2, 'fx-ding', .7], [1.7, 'moeda', .6]], 5: [[.3, 'transicao', .4], [2.4, 'zap', .5], [4.6, 'zap', .5]], 6: [[.3, 'transicao', .4], [2.6, 'pop', .5]], 7: [[.2, 'sino', .7], [.6, 'brilho', .6]] };
+  const efeitos = { 0: [[.2, 'brilho', .6], [1.0, 'zap', .5], [2.0, 'zap', .5], [3.0, 'zap', .5], [4.0, 'zap', .5]], 1: [[.3, 'transicao', .4], [.6, 'pop', .5], [1.4, 'zap', .5], [2.7, 'fx-ding', .6]], 2: [[.3, 'transicao', .4], [.6, 'pop', .5], [1.6, 'pop', .4], [2.2, 'pop', .4], [2.8, 'pop', .4], [3.4, 'fx-ding', .7]], 3: [[.3, 'transicao', .4], [.5, 'pop', .5], [1.2, 'zap', .5], [2.0, 'brilho', .6]],
+    4: [[.3, 'transicao', .4], [.5, 'fx-ding', .8], [1.2, 'moeda', .7], [2.2, 'pop', .5]], 5: [[.3, 'transicao', .4], [.6, 'pop', .5], [1.8, 'pop', .5], [2.8, 'brilho', .5], [3.2, 'fx-ding', .7]], 6: [[.3, 'transicao', .4], [.5, 'pop', .5], [1.5, 'pop', .5], [2.4, 'fx-ding', .6]], 7: [[.2, 'sino', .7], [.6, 'brilho', .6]] };
   ini.forEach((t, k) => { window.SONS.push({ t: t + VOZ, fala: FALAS[k] }); (efeitos[k] || []).forEach(([d, som, vol]) => window.SONS.push({ t: t + d, som, vol })); });
   const IMG = {};
   let t0 = null, cenaAtual = -1;
@@ -187,9 +310,10 @@
     }
     requestAnimationFrame(quadro);
   })();
+  function contar() { const el = $('tot'); setTimeout(() => { const a = Date.now(); (function f() { const x = Math.min(1, (Date.now() - a) / 1200); el.textContent = 'R$ ' + (150 + 3.6 * x).toFixed(2).replace('.', ','); if (x < 1) requestAnimationFrame(f); })(); }, 3300); }
   const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
   window.PRONTO = Promise.all(Object.entries(CLIPS).flatMap(([cena, c]) => { IMG[cena] = [];
-    return Array.from({ length: c.quadros }, (_, i) => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = `atende/q/${c.nome}/${String(i + 1).padStart(4, '0')}.jpg`; IMG[cena][i] = im; })); }));
+    return [...['hero-noite.jpg','hero-dono.jpg','prod-rdr.jpg','os-pc.jpg','os-usb.jpg','qr.png'].map(n => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = 'atende/' + n; })), ...Array.from({ length: c.quadros }, (_, i) => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = `atende/q/${c.nome}/${String(i + 1).padStart(4, '0')}.jpg`; IMG[cena][i] = im; }))]; }));
   window.comecar = () => {
     t0 = performance.now();
     (function barra() { const k = Math.min(1, (performance.now() - t0) / (window.DURACAO * 1000)); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
@@ -198,6 +322,7 @@
       if (ant) { ant.classList.add('saindo'); setTimeout(() => ant.classList.remove('ativa', 'saindo'), 500); }
       $('c' + k).classList.add('ativa'); cenaAtual = k;
       $('logo').style.opacity = (k >= 1 && k <= 6) ? 1 : 0;
+      if (k === 2) contar();
       if (k === 7) flash();
     }, t * 1000));
   };

@@ -5,15 +5,15 @@ import json, os, shutil, subprocess, sys
 V, M = sys.argv[1], json.load(open(sys.argv[2]))
 OUT = os.path.join(os.path.dirname(__file__), 'animacoes', 'atende'); FPS = 20; D = float(os.environ.get('DELTA', '0.3')); K = float(os.environ.get('K', '1'))
 p = lambda k, o=0: M[k] * K + D + o
-LISTA = 'crop=928:1000:72:0'      # lista + conversa (sem a barra de ícones)
-CHAT = 'crop=568:680:432:80'      # só a conversa, maior
+LISTA = 'crop=928:587:72:0'      # lista + conversa (topo)
+def CH(y): return f'crop=568:360:432:{y}'   # recorte da conversa (inserto)
 CL = {
   'c0': ([(p('lista', -0.4), p('lista2', 0.9), 0.75)], LISTA),
-  'c1': ([(p('saudacao', -0.6), p('foto', 1.3), 1.0)], CHAT),
-  'c2': ([(p('foto', 1.3), p('duvida', -0.1), 0.85)], CHAT),
-  'c3': ([(p('duvida', -0.3), p('pix', 2.2), 1.0)], CHAT),
-  'c4': ([(p('baixa', -1.2), p('baixa', 2.6), 0.8)], CHAT),
-  'c5': ([(p('os', -0.4), p('osfoto', 2.0), 1.0)], CHAT),
+  'c1': ([(p('saudacao', -0.6), p('foto', 1.3), 1.0)], CH(110)),
+  'c2': ([(p('foto', 1.3), p('duvida', -0.1), 0.85)], CH(90)),
+  'c3': ([(p('duvida', -0.3), p('pix', 2.2), 1.0)], CH(330)),
+  'c4': ([(p('baixa', -1.2), p('baixa', 2.6), 0.8)], CH(230)),
+  'c5': ([(p('os', -0.4), p('osfoto', 2.0), 1.0)], CH(110)),
   'c6': ([(p('fila', -0.6), p('fernanda2', 1.6), 1.3)], LISTA),
 }
 info = {}
