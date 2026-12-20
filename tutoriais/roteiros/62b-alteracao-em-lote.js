@@ -12,7 +12,7 @@ module.exports = {
   valoresReais: true,
   empresa: 'EMP_DEMOTHGE_STOR01',
   antesDeComecar: 'A Alteração em lote é liberada por empresa. Se não aparecer no menu Estoque, chame o suporte.',
-  assunto: { chave: ['alteração em lote', 'alterar em lote', 'mudar preço de vários', 'reajuste de preço', 'aumentar preço', 'promoção', 'ponto de restauração', 'restaurar preços', 'planilha do fornecedor'], acoes: ['alterar', 'mudar', 'aumentar', 'reajustar', 'restaurar', 'desfazer', 'como'], rotas: ['/estoque/alteracao-lote'] },
+  assunto: { chave: ['vários', 'lote', 'vez', 'alteração em lote', 'alterar em lote', 'mudar preço de vários', 'reajuste de preço', 'aumentar preço', 'promoção', 'ponto de restauração', 'restaurar preços', 'planilha do fornecedor'], acoes: ['alterar', 'mudar', 'aumentar', 'reajustar', 'restaurar', 'desfazer', 'como'], rotas: ['/estoque/alteracao-lote'] },
   passos: [
     {
       ir: '/estoque/alteracao-lote', espera: 9000,

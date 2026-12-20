@@ -15,7 +15,7 @@ module.exports = {
   aceitarConfirmacao: true,
   manter: ['Power Bank 10000mAh', '48,00', '52,00', '89,90', '99,90', '87,2', '72,8', '92,1'],
   empresa: 'EMP_DEMOTHGE_STOR01',
-  assunto: { chave: ['preço de venda', 'preço de custo', 'alterar preço', 'mudar preço', 'trocar preço', 'preço do produto', 'preço', 'custo', 'valor do produto', 'margem'], acoes: ['alterar', 'mudar', 'trocar', 'editar', 'atualizar', 'corrigir', 'como', 'altero', 'mudo', 'troco'], rotas: ['/cadastros/produtos'] },
+  assunto: { chave: ['preço de venda', 'preço de custo', 'alterar preço', 'mudar preço', 'trocar preço', 'preço do produto', 'preço', 'custo', 'valor', 'produto', 'margem'], acoes: ['alterar', 'altero', 'mudar', 'mudo', 'trocar', 'troco', 'editar', 'edito', 'atualizar', 'atualizo', 'corrigir', 'corrijo', 'aumentar', 'aumento', 'reduzir', 'diminuir', 'subir', 'baixar', 'ajustar', 'ajusto', 'colocar', 'coloco', 'como'], rotas: ['/cadastros/produtos'] },
   antesDeComecar: 'Para mudar o preço de vários produtos de uma vez, use o botão "Alterar em lote", na própria tela de Produtos.',
   passos: [
     {
