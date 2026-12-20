@@ -8,6 +8,7 @@
      Pix com baixa, situação da OS com fotos, passa para a equipe). Conversa SIMULADA com dados fictícios (Carlos Mendes, Loja Exemplo); fotos reais
      da Demonstração (jogo Red Dead 2 e fotos de uma OS sem pessoas) em atende/. Só afirma o que o THAtende faz (atendeIA.ts).
      Falas: promo-atende-falas.json · durações: promo-atende-dur.json -->
+<script src="atende/clips.js"></script>
 <style>
   :root{--bg:#03130f;--zap:#25d366;--zap2:#128c7e;--claro:#d9ffe8;--ouro:#ffd36a;--azul:#4da3ff}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -35,7 +36,11 @@
   .tit em{font-style:normal;background:linear-gradient(90deg,#fff,#8dffb9);-webkit-background-clip:text;background-clip:text;color:transparent}
   .ativa .tit{animation:sobe .9s .15s cubic-bezier(.2,.9,.3,1) forwards}
 
-  /* celular (visto do lado do cliente) */
+  .mon{position:absolute;left:50%;top:430px;margin-left:-480px;width:960px;opacity:0}
+  .ativa .mon{animation:pop .8s .1s cubic-bezier(.2,.9,.3,1) forwards}
+  .mon .moldura{background:#0d1117;border:14px solid #1f2c38;border-radius:34px;box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 110px rgba(37,211,102,.38);overflow:hidden;line-height:0}
+  .mon canvas{width:932px;display:block}
+  /* (antigo celular desenhado, sem uso) */
   .cel{position:absolute;left:100px;width:880px;top:440px;height:1150px;opacity:0}
   .ativa .cel{animation:pop .8s .1s cubic-bezier(.2,.9,.3,1) forwards}
   .cel .moldura{width:100%;height:100%;background:#0b141a;border:16px solid #1f2c38;border-radius:84px;box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 110px rgba(37,211,102,.38);overflow:hidden;position:relative}
@@ -108,26 +113,26 @@
 <div id="fundo"></div><div id="grade"></div><canvas id="part" width="1080" height="1920"></canvas>
 <div id="logo" style="opacity:0"><img src="logo.png" alt=""></div>
 
-<section class="cena" id="c0"><div class="tit">Cliente chamando<br>às <em>2 da manhã</em></div>
-  <div class="cel"><div class="moldura"></div></div>
-  <div class="cap"><div class="chip">🌙 02:14</div><div class="chip">🤖 Responde sozinha</div></div></section>
+<section class="cena" id="c0"><div class="tit">Cliente chamando<br><em>de madrugada</em></div>
+  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv0" width="928" height="1000" style="height:1004px"></canvas></div></div>
+  <div class="cap"><div class="chip">🌙 Fora do horário</div><div class="chip">🤖 Responde sozinha</div></div></section>
 <section class="cena" id="c1"><div class="tit">Pediu produto,<br>chegou a <em>foto</em></div>
-  <div class="cel"><div class="moldura"></div></div>
+  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv1" width="568" height="680" style="height:1116px"></canvas></div></div>
   <div class="cap"><div class="chip">📦 Preço e estoque</div><div class="chip">📸 Foto do cadastro</div></div></section>
 <section class="cena" id="c2"><div class="tit">Quanto estou<br><em>devendo?</em></div>
-  <div class="cel"><div class="moldura"></div></div>
+  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv2" width="568" height="680" style="height:1116px"></canvas></div></div>
   <div class="cap"><div class="chip">🔎 Acha pelo telefone</div><div class="chip az">🧮 Multa e juros</div></div></section>
 <section class="cena" id="c3"><div class="tit">Dúvida? Ela <em>explica</em><br>Quer pagar? <em>Pix</em></div>
-  <div class="cel"><div class="moldura"></div></div>
+  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv3" width="568" height="680" style="height:1116px"></canvas></div></div>
   <div class="cap"><div class="chip">💬 Explica o valor</div><div class="chip">💠 Manda o Pix</div></div></section>
 <section class="cena" id="c4"><div class="tit">Pagou?<br><em>Baixa sozinha</em></div>
-  <div class="cel"><div class="moldura"></div></div>
+  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv4" width="568" height="680" style="height:1116px"></canvas></div></div>
   <div class="cap"><div class="chip">✅ Pix recebido</div><div class="chip az">📒 Baixa no financeiro</div></div></section>
 <section class="cena" id="c5"><div class="tit">E a <em>ordem de serviço</em>?<br>Com as fotos</div>
-  <div class="cel"><div class="moldura"></div></div>
+  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv5" width="568" height="680" style="height:1116px"></canvas></div></div>
   <div class="cap"><div class="chip">🛠️ Situação da OS</div><div class="chip">📸 Fotos do técnico</div></div></section>
 <section class="cena" id="c6"><div class="tit">Assunto delicado?<br><em>Chama a equipe</em></div>
-  <div class="cel"><div class="moldura"></div></div>
+  <div class="mon" style="top:430px"><div class="moldura"><canvas id="cv6" width="928" height="1000" style="height:1004px"></canvas></div></div>
   <div class="cap"><div class="chip az">👤 Atendente assume</div><div class="chip">📝 Resumo pronto</div></div></section>
 <section class="cena" id="c7">
   <div class="logofim"><img src="logo.png" alt=""></div>
@@ -154,7 +159,7 @@
   const FALAS = JSON.parse(document.getElementById('falas').textContent);
   const DUR = [7.63, 7, 8.36, 5.56, 4.83, 7.71, 5.33, 8.36];
   const VOZ = 0.3;
-  const compr = DUR.map(d => +(d + 0.6).toFixed(2));
+  const compr = DUR.map((d, k) => +Math.max(d + 0.6, ((CLIPS['c' + k] || {}).dur || 0) + 0.4).toFixed(2));
   const ini = [0]; for (let k = 1; k < compr.length; k++) ini.push(+(ini[k - 1] + compr[k - 1]).toFixed(2));
   window.DURACAO = Math.ceil(ini[7] + compr[7]);
   window.CAPA = ini[1] + 4.6;
@@ -162,85 +167,36 @@
   window.VOL_MUSICA = 0.5;
   window.DUCK = true;
 
-  // Conversa de cada cena: [tempo, quem(c=cliente,b=IA), tipo, conteúdo]. A IA mostra "digitando…" antes de responder.
-  const H = '02:14';
-  const T = (s) => s;
-  const CENAS = [
-    [[1.0, 'c', 't', 'Boa noite! Vocês ainda atendem? 🙏'], [3.0, 'b', 't', 'Oi! Aqui é a <strong>Bia</strong>, do atendimento da Loja Exemplo 😊<br>Como posso ajudar?']],
-    [[0.7, 'c', 't', 'Tem Red Dead 2 pra PS4?'], [2.3, 'b', 't', 'Tem sim! 🎮 <strong>Red Dead Redemption 2</strong> (usado) por <strong>R$ 120,00</strong>. Temos 1 em estoque.'], [4.3, 'b', 'prod', null], [6.4, 'c', 't', 'Show! Passo aí amanhã 👍']],
-    [[0.7, 'c', 't', 'Quanto eu tô devendo aí?'], [2.2, 'b', 't', 'Achei você, <strong>Carlos</strong>! 😉 Tem 1 parcela em aberto:'], [4.3, 'b', 'deb', null]],
-    [[0.5, 'c', 't', 'Por que não é R$ 150?'], [1.9, 'b', 't', 'Porque venceu há 12 dias: multa de 2% e juros de 1% ao mês, só do atraso 😉'], [3.7, 'c', 't', 'Entendi! Quero pagar'], [4.9, 'b', 'pix', null]],
-    [[0.5, 's', 'sis', '✅ Pix de R$ 153,60 recebido'], [1.5, 'b', 't', 'Pagamento confirmado, Carlos! Obrigada 💚']],
-    [[0.7, 'c', 't', 'Meu computador ficou pronto?'], [2.2, 'b', 't', 'Ficou sim! ✅ A <strong>OS 1042</strong> está concluída e aguardando retirada.'], [4.5, 'b', 'os', null], [6.8, 'c', 't', 'Boa! Passo aí hoje 🙌']],
-    [[0.6, 'c', 't', 'Queria negociar um desconto 😅'], [2.2, 'b', 't', 'Esse eu passo pra nossa equipe! Já levei o resumo da conversa 🤝'], [4.1, 's', 'sisaz', '👤 Transferido para o atendente <b>Ana</b>']],
-    []
-  ];
-  const CARD = {
-    prod: `<div class="m b card"><img class="f" src="atende/prod-rdr.jpg"><div class="t">Red Dead Redemption 2 · PS4 (usado)</div><div class="p">R$ 120,00</div><span class="l">Link do produto, com a logo da loja · 1 em estoque</span></div>`,
-    deb: `<div class="m b deb"><h4>📄 Parcela 2 de 3 · venceu 08/12</h4><div class="r"><span>Valor</span><b>R$ 150,00</b></div><div class="r"><span>Multa 2%</span><b>R$ 3,00</b></div><div class="r"><span>Juros (12 dias)</span><b>R$ 0,60</b></div><div class="tot"><span>Total hoje</span><span>R$ 153,60</span></div></div>`,
-    pix: `<div class="m b pix"><div class="q"><img src="atende/qr.png"></div><div class="v">R$ 153,60</div><small>Pix copia e cola</small><div class="bt">Copiar código Pix</div></div>`,
-    os: `<div class="m b os"><div class="fs"><img src="atende/os-pc.jpg"><img src="atende/os-usb.jpg"></div><div class="t">OS 1042 · Computador</div><div class="st">Concluída · aguardando retirada</div><span class="l">Ver a ordem de serviço, com as fotos do técnico</span></div>`
-  };
-  const SIS = { sis: '<div class="sis">', sisaz: '<div class="sis az">' };
-
-  function montar(k) {
-    const sc = $('c' + k), mol = sc.querySelector('.moldura'); if (!mol) return;
-    mol.innerHTML = `<div class="topo"><div class="av">B</div><div class="nome"><b>Bia · Loja Exemplo</b><small>online<i>atendimento com IA</i></small></div></div><div class="chat${k === 4 ? ' alto' : ''}" id="ch${k}"></div>` +
-      (k === 4 ? `<div class="painel" id="pn4"><small>Contas a receber · THGestor</small><div class="li"><span>Carlos Mendes · Parcela 2/3</span><span>R$ 153,60</span></div><div class="li"><span style="font-weight:500;color:#5b7592;font-size:28px">Baixa automática do Pix</span><span class="ok">✔ Baixada</span></div></div>` : '');
-  }
-  for (let k = 0; k < 7; k++) montar(k);
-
   window.SONS = [];
-  const efeitos = {};
   function $(id) { return document.getElementById(id); }
-  ini.forEach((t, k) => {
-    window.SONS.push({ t: t + VOZ, fala: FALAS[k] });
-    (CENAS[k] || []).forEach(([d, q, tipo]) => {
-      if (q === 'c') window.SONS.push({ t: t + d + 0.25, som: 'pop', vol: .5 });
-      else if (q === 'b') window.SONS.push({ t: t + d, som: 'zap', vol: .6 });
-      else window.SONS.push({ t: t + d, som: 'fx-ding', vol: .7 });
-    });
-    if (k === 0) window.SONS.push({ t: t + .2, som: 'brilho', vol: .6 });
-    if (k >= 1 && k <= 6) window.SONS.push({ t: t + .3, som: 'transicao', vol: .4 });
-    if (k === 4) window.SONS.push({ t: t + 2.6, som: 'moeda', vol: .6 });
-    if (k === 7) { window.SONS.push({ t: t + .2, som: 'sino', vol: .7 }); window.SONS.push({ t: t + .6, som: 'brilho', vol: .6 }); }
-  });
-
-  function cena(k) {
-    const ch = $('ch' + k); if (!ch) return;
-    const hora = '<span class="h">02:14</span>';
-    (CENAS[k] || []).forEach(([d, q, tipo, txt]) => {
-      if (q === 'b') setTimeout(() => { const dg = document.createElement('div'); dg.className = 'dig'; dg.id = 'dg' + k; dg.innerHTML = '<i></i><i></i><i></i>'; ch.appendChild(dg); }, Math.max(0, (d - 1.0)) * 1000);
-      setTimeout(() => {
-        const dg = $('dg' + k); if (dg) dg.remove();
-        let h;
-        if (q === 's') h = SIS[tipo] + txt + '</div>';
-        else if (tipo === 't') h = `<div class="m ${q}">${txt}${hora}</div>`;
-        else h = CARD[tipo];
-        ch.insertAdjacentHTML('beforeend', h);
-        if (k === 4 && q === 'b') setTimeout(() => $('pn4').classList.add('on'), 700);
-      }, d * 1000);
-    });
-  }
-
+  const efeitos = { 0: [[.2, 'brilho', .6], [2.0, 'pop', .5]], 1: [[.3, 'transicao', .4], [2.4, 'zap', .5], [4.2, 'zap', .5]], 2: [[.3, 'transicao', .4], [2.6, 'zap', .5]], 3: [[.3, 'transicao', .4], [2.2, 'zap', .5], [3.8, 'pop', .5]],
+    4: [[.3, 'transicao', .4], [1.2, 'fx-ding', .7], [1.7, 'moeda', .6]], 5: [[.3, 'transicao', .4], [2.4, 'zap', .5], [4.6, 'zap', .5]], 6: [[.3, 'transicao', .4], [2.6, 'pop', .5]], 7: [[.2, 'sino', .7], [.6, 'brilho', .6]] };
+  ini.forEach((t, k) => { window.SONS.push({ t: t + VOZ, fala: FALAS[k] }); (efeitos[k] || []).forEach(([d, som, vol]) => window.SONS.push({ t: t + d, som, vol })); });
+  const IMG = {};
+  let t0 = null, cenaAtual = -1;
   const cv = $('part'), g = cv.getContext('2d');
   const P = Array.from({ length: 45 }, () => ({ x: Math.random() * 1080, y: Math.random() * 1920, r: 1 + Math.random() * 2.4, v: .3 + Math.random() * .9, a: .15 + Math.random() * .45 }));
   (function quadro() {
     g.clearRect(0, 0, 1080, 1920);
     for (const p of P) { p.y -= p.v; if (p.y < -10) { p.y = 1930; p.x = Math.random() * 1080; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = `rgba(170,255,200,${p.a})`; g.shadowColor = '#25d366'; g.shadowBlur = 12; g.fill(); }
+    const key = 'c' + cenaAtual;
+    if (t0 !== null && CLIPS[key]) {
+      const t = (performance.now() - t0) / 1000 - ini[cenaAtual] - 0.3;
+      const fr = IMG[key], i = Math.max(0, Math.min(fr.length - 1, Math.floor(t * CLIPS[key].fps)));
+      const im = fr[i], c = $('cv' + cenaAtual); if (im && im.complete && im.naturalWidth) c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    }
     requestAnimationFrame(quadro);
   })();
   const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
-  window.PRONTO = Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(ok => { im.onload = im.onerror = ok; })));
-  // imagens dos cartões são inseridas depois: pré-carrega
-  window.PRONTO = Promise.all(['prod-rdr.jpg', 'os-pc.jpg', 'os-usb.jpg', 'qr.png'].map(n => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = 'atende/' + n; })));
+  window.PRONTO = Promise.all(Object.entries(CLIPS).flatMap(([cena, c]) => { IMG[cena] = [];
+    return Array.from({ length: c.quadros }, (_, i) => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = `atende/q/${c.nome}/${String(i + 1).padStart(4, '0')}.jpg`; IMG[cena][i] = im; })); }));
   window.comecar = () => {
-    const t0 = performance.now();
+    t0 = performance.now();
     (function barra() { const k = Math.min(1, (performance.now() - t0) / (window.DURACAO * 1000)); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
     ini.forEach((t, k) => setTimeout(() => {
       const ant = k ? $('c' + (k - 1)) : null;
       if (ant) { ant.classList.add('saindo'); setTimeout(() => ant.classList.remove('ativa', 'saindo'), 500); }
-      $('c' + k).classList.add('ativa'); cena(k);
+      $('c' + k).classList.add('ativa'); cenaAtual = k;
       $('logo').style.opacity = (k >= 1 && k <= 6) ? 1 : 0;
       if (k === 7) flash();
     }, t * 1000));
