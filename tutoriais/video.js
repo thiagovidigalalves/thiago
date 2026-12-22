@@ -32,7 +32,22 @@ const CACHE = path.join(__dirname, '.cache-audio');
 const SONS = path.join(__dirname, 'audio');
 // MODO CELULAR (TUTORIAL_CELULAR=1): grava a tela em pé 720x1280 com toque e entrega 1080x1920 (App do Técnico, PDV móvel...).
 // Resumo do dia ("Começar o dia"): fecha sozinho nos vídeos (aparece na primeira tela do dia e cobriria o caminho pelo menu).
-const FECHAR_RESUMO = () => setInterval(() => { const b = [...document.querySelectorAll('button')].find(x => /^Começar o dia$/.test((x.innerText || '').trim())); if (b) b.click(); }, 250);
+const FECHAR_RESUMO = () => setInterval(() => {
+  const b = [...document.querySelectorAll('button')].find(x => /^Começar o dia$/.test((x.innerText || '').trim())); if (b) b.click();
+  // TELAS NA FRENTE (pedido do dono, 22/12/2026): aviso "O caixa está aberto desde...", faixa "WhatsApp desconectado" e qualquer
+  // tela de "Seja bem-vindo" cobriam botões na gravação. Janela de boas-vindas: clica no botão de seguir; o resto é escondido.
+  const alvos = /(caixa está aberto desde|WhatsApp desconectado|Seja bem-vind|Bem-vind[oa] ao )/i;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) {
+    if (!alvos.test(n.textContent)) continue;
+    let el = n.parentElement; if (!el || el.closest('[data-limpo]')) continue;
+    const dlg = el.closest('[role=dialog],[role=alertdialog]');
+    if (dlg && /bem-vind/i.test(dlg.innerText || '')) { const bt = [...dlg.querySelectorAll('button')].find(x => /(come[cç]ar|entendi|pular|fechar|ok|continuar|vamos)/i.test(x.innerText || x.getAttribute('aria-label') || '')); if (bt) bt.click(); continue; }
+    if (dlg) continue;
+    while (el.parentElement && el.parentElement !== document.body && el.parentElement.getBoundingClientRect().height < 140) el = el.parentElement;
+    el.setAttribute('data-limpo', '1'); el.style.setProperty('display', 'none', 'important');
+  }
+}, 250);
 const CEL = process.env.TUTORIAL_CELULAR === '1';
 const W = CEL ? 720 : 1366, H = CEL ? 1280 : 768;
 const OW = CEL ? 1080 : W, OH = CEL ? 1920 : H;
@@ -573,6 +588,7 @@ async function gravar(r, s) {
     som(s.transicao, 0.7); som(falaFim.arquivo);
     await espera((falaFim.dur + 0.8) * 1000);
   } finally {
+    if (process.env.TUTORIAL_DEBUG) await page.screenshot({ path: process.env.TUTORIAL_DEBUG, timeout: 5000 }).catch(() => {});
     var fimWall = agora();
     const video = page.video();
     await context.close(); await browser.close();

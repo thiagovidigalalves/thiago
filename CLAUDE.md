@@ -190,3 +190,14 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
   (`clips.js`, como em `promo-atende-status.html`). Tirar o áudio da cena (a voz é sempre a dele). Rostos mudam de cena para cena: não prometer "a mesma pessoa" em todas.
 - Pessoa gerada é fictícia (nada de rosto de pessoa real nem de cliente). Propaganda com cena de IA continua com o aviso de conteúdo simulado/dados fictícios.
 - TH ATENDIMENTO v4 (22/12/2026): abertura refeita com CENA DE IA (dono gerado falando a frase de gancho com a voz dele: ElevenLabs `bytedance-omnihuman-v1.5`, imagem + fala; quadros em `atende/q/ia0/`, `CLIPS.ia0` no html; fala do c0 trocada no cache de áudio). Custo da cena ≈ US$ 0,70 (com desconto de lançamento).
+
+## TELAS NA FRENTE DA GRAVAÇÃO + VÍDEO CURTO "RECEBER A NOTINHA" (pedido do dono, 22/12/2026)
+- Nas gravações aparecem telas/avisos na frente do que se quer mostrar: "Começar o dia" (resumo diário), "Seja bem-vindo", o aviso "O caixa está aberto desde…",
+  a faixa "WhatsApp desconectado", o "Quem recebeu?" (vendedor) e os pop-ups depois de finalizar ("Imprimir comprovante?", "Assinar o reparcelamento?", "Reparcelado no Crediário: e agora?").
+  O `video.js` (FECHAR_RESUMO) fecha/esconde os avisos sozinho; os pop-ups de finalização o roteiro fecha com `esperar` + `clicar` com `opcional: true`. ANALISAR cada tela nova antes de gravar
+  (`TUTORIAL_DEBUG=<arquivo.png>` no `video.js` salva um print da tela no fim/erro da gravação).
+- Roteiro `tutoriais/roteiros/40c-receber-notinha.js` (id `receber-notinha`, paisagem, ~4 min): F1 Recebimentos → receber tudo / só algumas parcelas / uma parte agora e o resto no Crediário.
+  No F9 NÃO dá para finalizar com valor menor que a notinha: o "pagar um pouco" é parte em Dinheiro + o resto em Crediário (vira nova notinha "Reparcelamento"). Clientes fictícios
+  Carlos, Valdir e Telma Exemplo (notinhas criadas em `FinanceAccount`, origem manual); a gravação dá baixa nelas, então PARA REGRAVAR recriar as notinhas (e uma Telma nova se o histórico poluir).
+  Nome com primeiro nome comum (ex.: "Rafael Exemplo") é trocado pela máscara ao digitar na busca: usar primeiros nomes raros. Passo vindo do PDV usa `semMenu: true`.
+  Falta: prints + tutorial na Central e na Ajuda do sistema (p*.js/rotas/teste), e destacar a linha "Reparcelamento" no passo 8 (o `marcar` não achou o alvo).
