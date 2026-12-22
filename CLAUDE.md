@@ -189,3 +189,4 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
 - Montagem: baixar o mp4 da cena, extrair quadros (`ffmpeg -vf fps=30,scale=...`) para `tutoriais/animacoes/<nome>/q/<cena>/NNNN.jpg` e tocar como os clipes de tela
   (`clips.js`, como em `promo-atende-status.html`). Tirar o áudio da cena (a voz é sempre a dele). Rostos mudam de cena para cena: não prometer "a mesma pessoa" em todas.
 - Pessoa gerada é fictícia (nada de rosto de pessoa real nem de cliente). Propaganda com cena de IA continua com o aviso de conteúdo simulado/dados fictícios.
+- TH ATENDIMENTO v4 (22/12/2026): abertura refeita com CENA DE IA (dono gerado falando a frase de gancho com a voz dele: ElevenLabs `bytedance-omnihuman-v1.5`, imagem + fala; quadros em `atende/q/ia0/`, `CLIPS.ia0` no html; fala do c0 trocada no cache de áudio). Custo da cena ≈ US$ 0,70 (com desconto de lançamento).
