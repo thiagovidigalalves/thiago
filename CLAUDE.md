@@ -176,3 +176,16 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
 - (O TH Técnico, gravado em pé, é a exceção antiga: o app em si é de celular. Não criar outros assim sem o dono pedir.)
 
 - TH ATENDIMENTO (20/12/2026): propaganda `promo-atende-status` (animação `tutoriais/animacoes/promo-atende-status.html`, falas `promo-atende-falas.json`, durações `promo-atende-dur.json`, fotos em `tutoriais/animacoes/atende/`: jogo da Demonstração e fotos de OS sem pessoas). Conversa SIMULADA, dados fictícios (Carlos Mendes, Loja Exemplo); só afirma o que a IA do THAtende faz (`atendeIA.ts`). HQ para Instagram: `ANIMAR_HQ=1` + CBR 9 Mbps. mp4 em `ajuda/atende-promo/` (fora do git).
+
+## REGRA PERMANENTE: CENAS DE IA NOS VÍDEOS (pedido do dono, 22/12/2026)
+- Quando o dono pedir um vídeo "mais profissional" / "com pessoa mexendo, falando" (propaganda ou tutorial), EU gero sozinho as cenas de IA que o vídeo precisar
+  e monto tudo aqui no robô de sempre (animação + voz dele + tela real + música). Ele NÃO manda arquivo nenhum e não opera ferramenta nenhuma. Só quando ele pedir: vídeo comum continua sem cena de IA.
+- Ferramenta: ElevenLabs (conta dele) por `creative_generate_image` (imagem) e `creative_generate_video` (cena). Imagem → vídeo: gerar a imagem, passar o `node_id` em `connect_from`
+  e dizer o movimento. Modelos: `kling-3-pro` (movimento bom, ~US$ 0,93 / 5 s, uso padrão), `veo-3.1-generate-001` (mais realista, com fala/som, ~US$ 2,64 / 6 s),
+  `bytedance-seedance-v2.5` (~US$ 2,55 / 5 s). Pessoa FALANDO com a voz dele: imagem + áudio da voz dele (`falar`) em `bytedance-omnihuman-v1.5` (ou `creatify-aurora`).
+  Runway Gen-4 Turbo exige imagem de partida (`start_frame`). Runway pela API direta é mais barato (US$ 0,05 a 0,12 por segundo) mas precisa de crédito próprio na API.
+- Custo: SEMPRE `estimate_only: true` primeiro. Teto padrão de R$ 50 de cenas por vídeo (US$ 1 = R$ 6): dentro do teto gera sem perguntar; acima disso, avisa o valor e espera.
+  Nunca refazer a mesma cena sem necessidade (cada chamada cobra). Cena de IA é curta (5 a 8 s): entra como parte do vídeo, nunca o vídeo inteiro.
+- Montagem: baixar o mp4 da cena, extrair quadros (`ffmpeg -vf fps=30,scale=...`) para `tutoriais/animacoes/<nome>/q/<cena>/NNNN.jpg` e tocar como os clipes de tela
+  (`clips.js`, como em `promo-atende-status.html`). Tirar o áudio da cena (a voz é sempre a dele). Rostos mudam de cena para cena: não prometer "a mesma pessoa" em todas.
+- Pessoa gerada é fictícia (nada de rosto de pessoa real nem de cliente). Propaganda com cena de IA continua com o aviso de conteúdo simulado/dados fictícios.
