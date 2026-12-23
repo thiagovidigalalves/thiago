@@ -120,6 +120,8 @@ Checklist (os 3 primeiros do lote de 23/12: `guardiao-do-caixa`, `trazer-cliente
 - `capturar.js`: a lista `manter` do roteiro agora também vale para o mecanismo de nomes de funcionários (endereço da loja virava nome de pessoa).
 - PROPAGANDAS GUARDADAS: `node tutoriais/guardar-propagandas.js [pasta]` sobe os mp4 de status (fora do git) para os arquivos do sistema e anota o link em `docs/PROPAGANDAS.md` e `tutoriais/propagandas.json`. Rodar sempre que uma propaganda nova ficar pronta.
 
+- GUARDIÃO DO CAIXA, STATUS (23/12/2026): propaganda `promo-guardiao-status` (44 s, cortes `-parte1/-parte2`; animação `tutoriais/animacoes/promo-guardiao-status.html`, falas/durações `promo-guardiao-falas.json`/`-dur.json`, gravação `tutoriais/gravar-guardiao.js` SÓ LEITURA com o telefone borrado, clipes `tutoriais/montar-guardiao.py`; gerar: `ANIMAR_HQ=1 node tutoriais/animar.js promo-guardiao-status`). mp4 em `ajuda/guardiao-promo/` (fora do git, guardado por `guardar-propagandas.js`).
+
 ## Vídeos
 - SÓ GRAVAR QUANDO O DONO MANDAR (pedido do dono, 24/11/2026): NÃO gravar vídeo por conta própria (nem fila, nem regravação,
   nem pedido que chega de outro agente/sessão). O dono muda as telas e o vídeo feito antes gasta crédito à toa. Só grava

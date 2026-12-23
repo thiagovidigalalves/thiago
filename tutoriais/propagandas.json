@@ -143,5 +143,20 @@
   "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/ca383fff5d6fe64debb6056a1a0322c2_video-emocional-o-sonho.mp4",
   "tamanho": 26077289,
   "guardado_em": "2026-12-23"
+ },
+ "ajuda/guardiao-promo/promo-guardiao-status-parte1.mp4": {
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/e36ca156da3e38c873e3365f336290a1_promo-guardiao-status-parte1.mp4",
+  "tamanho": 4151739,
+  "guardado_em": "2026-12-23"
+ },
+ "ajuda/guardiao-promo/promo-guardiao-status-parte2.mp4": {
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/d8c8a7ecd42a0bf73fa5d1688d7d1abd_promo-guardiao-status-parte2.mp4",
+  "tamanho": 3727145,
+  "guardado_em": "2026-12-23"
+ },
+ "ajuda/guardiao-promo/promo-guardiao-status.mp4": {
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/b4c60a67b7360f4d914d86ad7469bb87_promo-guardiao-status.mp4",
+  "tamanho": 14801495,
+  "guardado_em": "2026-12-23"
  }
 }

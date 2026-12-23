@@ -9,7 +9,7 @@
 const fs = require('fs'), path = require('path');
 const C = require('./capturar.js');
 const APP = '6a8469ea2eec118b03c63b1e', API = `https://base44.app/api/apps/${APP}`, RAIZ = path.resolve(__dirname, '..');
-const PASTAS = ['atende-promo', 'saude-fiscal-promo', 'preco', 'loja-moda', 'movel', 'painel-dono', 'entrada-foto', 'ponto-escala', 'assinatura', 'elmotores'];
+const PASTAS = ['atende-promo', 'saude-fiscal-promo', 'preco', 'loja-moda', 'movel', 'painel-dono', 'entrada-foto', 'ponto-escala', 'assinatura', 'elmotores', 'guardiao-promo'];
 const JSON_ = path.join(__dirname, 'propagandas.json'), MD = path.join(RAIZ, 'docs', 'PROPAGANDAS.md');
 function token() { const s = JSON.parse(fs.readFileSync(C.SESSAO, 'utf8')); for (const o of s.origins || []) for (const i of o.localStorage || []) if (/token/i.test(i.name) && String(i.value || '').length > 40) return i.value.replace(/^"|"$/g, ''); throw new Error('Sem sessão do robô.'); }
 async function subir(arq, tok) { const fd = new FormData(); fd.append('file', new Blob([fs.readFileSync(arq)]), path.basename(arq));
