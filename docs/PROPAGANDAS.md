@@ -1,0 +1,37 @@
+# Propagandas (vídeos de status) guardadas
+
+Os mp4 pesados não ficam no git. Cada um foi enviado para os arquivos do sistema (links abaixo, é só abrir/baixar).
+Guardar um novo: `node tutoriais/guardar-propagandas.js ajuda/<pasta>` (atualiza este arquivo e `tutoriais/propagandas.json`).
+Os que estão no git ficam em `ajuda/videos/promo-*.mp4`.
+
+| Arquivo | Tamanho | Guardado em | Link |
+|---|---|---|---|
+| `ajuda/assinatura/video-assinatura-digital-tablet-deitado.mp4` | 12.9 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/d10b25baa35894a3b198a03208916d0f_video-assinatura-digital-tablet-deitado.mp4) |
+| `ajuda/assinatura/video-assinatura-digital-tablet.mp4` | 47.3 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/d1ff0b325caf6d9947ca5b59e7b40a9d_video-assinatura-digital-tablet.mp4) |
+| `ajuda/atende-promo/promo-atende2-status-parte1.mp4` | 18.0 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/ce9d2a21b95d05435db7db0292d88890_promo-atende2-status-parte1.mp4) |
+| `ajuda/atende-promo/promo-atende2-status-parte2.mp4` | 9.6 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/0737aaea23c6a9510abc635cc982d31c_promo-atende2-status-parte2.mp4) |
+| `ajuda/atende-promo/promo-atende2-status.mp4` | 27.0 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/1bbc9402eb20f518dfca279f5d3caaa7_promo-atende2-status.mp4) |
+| `ajuda/atende-promo/video-atende-status-parte1.mp4` | 32.8 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/3bc9a0eac89343ea6d84639c6822c26a_video-atende-status-parte1.mp4) |
+| `ajuda/atende-promo/video-atende-status-parte2.mp4` | 29.7 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/f43134e591c1d9e44e791e8f107ac532_video-atende-status-parte2.mp4) |
+| `ajuda/atende-promo/video-atende-status.mp4` | 66.8 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/f4bd9e9e035606d6be1c058486a27509_video-atende-status.mp4) |
+| `ajuda/elmotores/promo-eletrica-dos-motores-status.mp4` | 23.3 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/caf9ae97abef5edd575fd813c624c089_promo-eletrica-dos-motores-status.mp4) |
+| `ajuda/elmotores/promo-motores-status.mp4` | 23.3 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/b99b0331f346d475a73ece8b595d1ac9_promo-motores-status.mp4) |
+| `ajuda/elmotores/video-emocional-o-sonho-instagram.mp4` | 64.7 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/17e25384d4a79ff5acf5babf069a14ea_video-emocional-o-sonho-instagram.mp4) |
+| `ajuda/elmotores/video-emocional-o-sonho.mp4` | 24.9 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/ca383fff5d6fe64debb6056a1a0322c2_video-emocional-o-sonho.mp4) |
+| `ajuda/entrada-foto/entrada-foto-hq.mp4` | 19.1 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/d0ce692f3f8048d24f45080ac99dc12c_entrada-foto-hq.mp4) |
+| `ajuda/entrada-foto/video-entrada-foto-status.mp4` | 60.6 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/b67aa87ae64173405d05c2b19782a5b2_video-entrada-foto-status.mp4) |
+| `ajuda/loja-moda/loja-moda-hq.mp4` | 20.6 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/5bd098c7d783a2cb674fb985e74d02b3_loja-moda-hq.mp4) |
+| `ajuda/loja-moda/video-loja-moda-status-parte1.mp4` | 33.7 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/6de39122b1fd626475c3f7dc2b3896cd_video-loja-moda-status-parte1.mp4) |
+| `ajuda/loja-moda/video-loja-moda-status-parte2.mp4` | 33.8 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/bf7de127281d63af2c678d617877ba3f_video-loja-moda-status-parte2.mp4) |
+| `ajuda/loja-moda/video-loja-moda-status.mp4` | 67.3 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/f60feec145074619f935f43434a35107_video-loja-moda-status.mp4) |
+| `ajuda/movel/video-movel-status.mp4` | 49.5 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/7648b081fddfabc6c39b0ba7f743b9d9_video-movel-status.mp4) |
+| `ajuda/painel-dono/video-painel-dono-status.mp4` | 47.3 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/ccf8a6112d0e039aba9762ea7b53a7bb_video-painel-dono-status.mp4) |
+| `ajuda/ponto-escala/video-ponto-escala-5x2.mp4` | 60.8 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/890fddba58e17d18840dacb84444bcb8_video-ponto-escala-5x2.mp4) |
+| `ajuda/preco/preco-hq.mp4` | 17.9 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/098f1d44e12fd784ecbc42676cf76836_preco-hq.mp4) |
+| `ajuda/preco/video-preco-status-parte1.mp4` | 30.4 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/fa2c3bb0eeb40766d1f6fccfb5d6dbc8_video-preco-status-parte1.mp4) |
+| `ajuda/preco/video-preco-status-parte2.mp4` | 26.2 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/4afe6b27cae2dc7a681b95c9add46aee_video-preco-status-parte2.mp4) |
+| `ajuda/preco/video-preco-status.mp4` | 56.2 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/989907287183ccc081f57148f913c99a_video-preco-status.mp4) |
+| `ajuda/saude-fiscal-promo/saude-hq.mp4` | 14.8 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/fdf6e01f3784e7d924ed9ca91a93f06f_saude-hq.mp4) |
+| `ajuda/saude-fiscal-promo/video-saude-status-parte1.mp4` | 29.2 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/8a033f642665957036d60ea3bb3ff257_video-saude-status-parte1.mp4) |
+| `ajuda/saude-fiscal-promo/video-saude-status-parte2.mp4` | 19.8 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/ab8242b5de68e599d813e0cc6a0cd597_video-saude-status-parte2.mp4) |
+| `ajuda/saude-fiscal-promo/video-saude-status.mp4` | 49.6 MB | 2026-12-23 | [baixar](https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/e098a63cdf4c759f2ba963667291d700_video-saude-status.mp4) |

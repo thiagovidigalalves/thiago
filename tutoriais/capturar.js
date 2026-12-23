@@ -432,7 +432,7 @@ async function instalarFuncionarios(context, page) {
   mapa.sort((x, y) => y[0].length - x[0].length); // nomes longos primeiro
   const js = `(() => { const MAPA = ${JSON.stringify(mapa)}; const norm = s => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
     const esc = s => s.replace(/[.*+?^${'$'}{}()|[\\]\\\\]/g, '\\\\$&'); const RX = MAPA.map(([k, v]) => [new RegExp('(?<![a-z0-9])' + esc(k) + '(?![a-z0-9])', 'g'), v]);
-    function sub(t) { if (!t || t.length < 3) return t; let n = norm(t), out = t, achou = false; const hits = [];
+    function sub(t) { if (!t || t.length < 3) return t; if ((window.__manter || []).some((m) => t.includes(m))) return t; let n = norm(t), out = t, achou = false; const hits = [];
       for (const [rx, v] of RX) { rx.lastIndex = 0; let m; while ((m = rx.exec(n))) hits.push([m.index, m[0].length, v]); }
       if (!hits.length) return t; hits.sort((a, b) => a[0] - b[0] || b[1] - a[1]); const usados = []; let fim = -1;
       for (const h of hits) if (h[0] >= fim) { usados.push(h); fim = h[0] + h[1]; }

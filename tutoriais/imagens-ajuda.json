@@ -1678,5 +1678,105 @@
  "img-web/alterar-preco-produto/passo-9.webp": {
   "sha": "9c49623a13911e2c0fda971bb2abb9b02f3cfddb",
   "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/8941b927a9285b67f01c46bc699acfcf_passo-9.webp"
+ },
+ "img-web/guardiao-do-caixa/passo-1.webp": {
+  "sha": "72992244e520085e01b899d3d590126cafecd500",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/f2ff986a2d489b424d4d827e39821d75_passo-1.webp"
+ },
+ "img-web/guardiao-do-caixa/passo-2.webp": {
+  "sha": "bc49abfe7dfc68858fde1f6e5375e74c49d5ea36",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/f7ac07135592eca559eb99d25994232a_passo-2.webp"
+ },
+ "img-web/guardiao-do-caixa/passo-3.webp": {
+  "sha": "2ccbd3d4f9f4b378f7b736b87a81cc15d94a8063",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/6ec6e7250855972746d1d991a1b3ef51_passo-3.webp"
+ },
+ "img-web/guardiao-do-caixa/passo-4.webp": {
+  "sha": "136d09d5d0ad01adbb333a8e9ee7f7ef929ae1c6",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/258ed2bfff7fea4b61f7d7ac5b34b1a8_passo-4.webp"
+ },
+ "img-web/guardiao-do-caixa/passo-5.webp": {
+  "sha": "19b83d72d6380e924e1bbf2efc2dc1c66235de9b",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/02d42a07284491171ab4861273dadb00_passo-5.webp"
+ },
+ "img-web/guardiao-do-caixa/passo-6.webp": {
+  "sha": "9848f8e4d26ed722d43f13c3ddbeaedadeb269d2",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/d4b71da63ca40c352d2c18730ab9c797_passo-6.webp"
+ },
+ "img-web/guardiao-do-caixa/passo-7.webp": {
+  "sha": "823a864322e7aad670eb036a01555109ca4033b8",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/3c685c5d4ef69c0f5cf2394c7de20390_passo-7.webp"
+ },
+ "img-web/loja-online/passo-1.webp": {
+  "sha": "87b9b8f12f44ca87b83b4b8cc88ecf2fdf4823cf",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/cc9d31a9141bbf6c5ca8ebef20018b18_passo-1.webp"
+ },
+ "img-web/loja-online/passo-10.webp": {
+  "sha": "dccaf7fa751b39a695346b7157aa2f590e0a6818",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/e48185244f4e187e487a004e06035063_passo-10.webp"
+ },
+ "img-web/loja-online/passo-11.webp": {
+  "sha": "0d3f1dadbad779f7ea2f71fb3d80c40ac1214abc",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/88eae527ad489db16ba3c93dcd676ce4_passo-11.webp"
+ },
+ "img-web/loja-online/passo-2.webp": {
+  "sha": "6fbd3e4810cdf441f7d8d1398786f1a93ade65ff",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/d519456b36d42abafd3ee9aa95c0ed04_passo-2.webp"
+ },
+ "img-web/loja-online/passo-3.webp": {
+  "sha": "1b829828eb10ff103339830410d3b90ee3dbfbe3",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/a98735e2f99c63f55b7eba96b101a02a_passo-3.webp"
+ },
+ "img-web/loja-online/passo-4.webp": {
+  "sha": "79740a736c95fc24e85b68140ff7c14886a27d34",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/a4225e329d1a1b96dae907e9d560cd1c_passo-4.webp"
+ },
+ "img-web/loja-online/passo-5.webp": {
+  "sha": "f7c1434ff8c80bf42b9ea5258f002b3342a85e4a",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/c579e1dbbf2c7f1a770459e4756ffbbb_passo-5.webp"
+ },
+ "img-web/loja-online/passo-6.webp": {
+  "sha": "3466590eea16d88e88ccedb2f042752a6083a8f7",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/0043e5ea18d9bfbaafe3d232f9041b6a_passo-6.webp"
+ },
+ "img-web/loja-online/passo-7.webp": {
+  "sha": "49ec12b853ca662f1fb446effd957c09c8d6c6d8",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/0ea742b517f791bca2c5297bd6f6d4d5_passo-7.webp"
+ },
+ "img-web/loja-online/passo-8.webp": {
+  "sha": "bbdb086e93f814d7f2f33167e4e8ecc4bb44a0fb",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/b6448afe647b2a9c5bfb728089094073_passo-8.webp"
+ },
+ "img-web/loja-online/passo-9.webp": {
+  "sha": "fbcfef71c6af6bb6c68de18b39af366a31d1ad55",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/bde548dc4a66de8cca1b1d5c42761b8e_passo-9.webp"
+ },
+ "img-web/trazer-cliente-de-volta/passo-1.webp": {
+  "sha": "10b60b2126fb3960d1c04fa5c6c57f700d4ce959",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/6f8c7f904a880f818c71eaa07851a25d_passo-1.webp"
+ },
+ "img-web/trazer-cliente-de-volta/passo-2.webp": {
+  "sha": "18e41fd34d9d6e7d304f971bdf82a06c3865fe27",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/dbe8d78b4a478a1710c626f2d4104b4a_passo-2.webp"
+ },
+ "img-web/trazer-cliente-de-volta/passo-3.webp": {
+  "sha": "b072dfbaba3f7f1cbc4039d437e3d44db1e941fd",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/654b1c61092f6b5aa7cdf6033f51d92b_passo-3.webp"
+ },
+ "img-web/trazer-cliente-de-volta/passo-4.webp": {
+  "sha": "7ec847d3ded4da22460bf05fe108ffd25a4cea42",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/7190ad48cdf89adc35a286b2bd64e73d_passo-4.webp"
+ },
+ "img-web/trazer-cliente-de-volta/passo-5.webp": {
+  "sha": "0642a074f2eeec86c09bd774e185d537aaf47c14",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/5a4b951b1cfef26f87a0b823a12ac275_passo-5.webp"
+ },
+ "img-web/trazer-cliente-de-volta/passo-6.webp": {
+  "sha": "5360fb3708553e2df089f1f25c6057216b1fd765",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/e9d7dd39479e781fa81dc34e75117425_passo-6.webp"
+ },
+ "img-web/trazer-cliente-de-volta/passo-7.webp": {
+  "sha": "a4ad34495b10ae6b1be94a0dea1f518c9cf0bb72",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/80d5c28b11fd42e01ffdaf19c8b08093_passo-7.webp"
  }
 }

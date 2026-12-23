@@ -95,6 +95,31 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
 6. `node tutoriais/gerar-ajuda.js`, republique a Central no MESMO link
    (https://claude.ai/artifact/MRUQr3ptkgF2jGomadCt3K), atualize `tutoriais/estado.json`, commit e push.
 
+## REGRA PERMANENTE: PACOTE COMPLETO DE UM MÓDULO/TELA NOVA (pedido do dono, 23/12/2026)
+Tela nova do sistema só está "com ajuda" quando TUDO abaixo existe (o dono quer que caia na ajuda de forma inteligente, sem ele pedir peça por peça).
+Ver quais telas faltam: rotas de `src/App.jsx` (Base44) que não aparecem em `assunto.rotas` / `ir` de nenhum roteiro (script de conferência em `tutoriais/conferir.js`).
+Checklist (os 3 primeiros do lote de 23/12: `guardiao-do-caixa`, `trazer-cliente-de-volta`, `loja-online` seguiram isto):
+1. **Roteiro** `tutoriais/roteiros/NN-nome.js` (paisagem, ver `.claude/agents/tutorial.md`): copie os textos EXATOS da tela (sonda: `playwright` com a sessão `tutoriais/.sessao.json`, empresa `?empresa=EMP_DEMOTHGE_STOR01`).
+   Cada passo leva `texto` (Central e Ajuda do sistema) E `fala` (voz do vídeo, frases curtas de conversa). Último passo termina com "Qualquer dúvida, é só chamar no grupo de suporte."
+   `assunto: { chave, acoes, rotas }` é o que liga o vídeo ao Thiaguinho ("Me explica" / "Faz comigo" / "🎬 Ver vídeo"): ponha palavras que o cliente fala e TODAS as rotas da tela.
+   Só LEITURA quando o botão manda mensagem, emite nota, salva configuração ou mexe em pedido: o robô só marca e navega (`seguro: true` só para abrir/trocar aba). Dado que escapa (telefone cru, nome real): `borrar: 'css'` no passo e no roteiro. `valoresReais: true` quando os números da tela precisam bater entre si.
+2. **Teste**: `node tutoriais/testar-roteiro.js <id>` (todos os passos ✔ antes de gravar).
+3. **Prints**: `node tutoriais/capturar.js <id>`; ABRA as imagens e confira privacidade e bolinhas.
+4. **Vídeo** (só com o dono pedindo, como agora): `node tutoriais/video.js <id>` → `ajuda/videos/<id>.mp4`; confira; mande ao dono com SendUserFile.
+5. **Publicar no Thiaguinho**: `node tutoriais/publicar-video.js <id>` (+ cópia leve `ajuda/videos-web/`).
+6. **Ajuda de DENTRO do sistema** (app Base44 `6a8469ea2eec118b03c63b1e`, NÃO publicar o app, o dono publica): texto = `node tutoriais/ajuda-sistema.js <saida.js> <id...>` → vira `base44/shared/tutoriaisAjuda/p8.js` (p8 = lote 23/12; próximos: p9...) e `import` + `TUTORIAIS` em `index.js`;
+   cada tela vai em `rotas.js` (`ROTA_TUTORIAL`: é por ela que "Me ajuda nesta tela" do Thiaguinho acha o tutorial e o vídeo); `tests/ajuda-central.test.mjs` (quantidade de tutoriais, 2 linhas); prints: `node tutoriais/gerar-ajuda.js` (gera `ajuda/img-web`) e
+   `node tutoriais/publicar-imagens-ajuda.js` e o mapa novo vai no app (`imagens8.js` com só as imagens do lote, importado no `index.js`; ou copie `tutoriais/imagens-ajuda.js` inteiro para `imagens.js`).
+   O vídeo aparece sozinho no topo do tutorial (id `tut-<id>`) e em `/ajuda?videos=1` assim que o `publicar-video.js` grava.
+7. **Central dos clientes**: `node tutoriais/gerar-ajuda.js` e republicar no MESMO link (limite 256 MB: publicar só os arquivos novos com `files`), `tutoriais/estado.json`, commit e push.
+8. Anote aqui (linha curta) o que foi feito e o que ficou faltando.
+- Pedido do dono (23/12/2026): "Me explica", "Faz comigo", prints e vídeos devem funcionar para TODA tela, e valer como suporte (resposta pronta no Thiaguinho, sem chamar a equipe).
+- Vídeo completo (deitado, voz dele, efeitos) é para as PÁGINAS dos módulos; os curtos de status/propaganda vêm depois, só quando ele pedir.
+
+- LOTE 23/12/2026 (feito): `guardiao-do-caixa`, `trazer-cliente-de-volta`, `loja-online` com roteiro, prints, vídeo completo, Thiaguinho, Ajuda do sistema (`p8.js`, `imagens8.js`, `rotas.js`, teste = 85; app NÃO publicado, o dono publica) e Central gerada (republicar no mesmo link só com os arquivos novos). Falta: vídeo de status do Guardião do Caixa (até 1 min, pedido do dono), `os-retirada` sem vídeo e ~140 rotas do App.jsx sem roteiro (radar de clientes, juntar clientes, cheques, contratos, rastreio de produto, restaurante, petshop, ponto...).
+- `capturar.js`: a lista `manter` do roteiro agora também vale para o mecanismo de nomes de funcionários (endereço da loja virava nome de pessoa).
+- PROPAGANDAS GUARDADAS: `node tutoriais/guardar-propagandas.js [pasta]` sobe os mp4 de status (fora do git) para os arquivos do sistema e anota o link em `docs/PROPAGANDAS.md` e `tutoriais/propagandas.json`. Rodar sempre que uma propaganda nova ficar pronta.
+
 ## Vídeos
 - SÓ GRAVAR QUANDO O DONO MANDAR (pedido do dono, 24/11/2026): NÃO gravar vídeo por conta própria (nem fila, nem regravação,
   nem pedido que chega de outro agente/sessão). O dono muda as telas e o vídeo feito antes gasta crédito à toa. Só grava
