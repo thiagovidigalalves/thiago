@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TH Atendimento v5 (propaganda, status) — o dono + conversa real do WhatsApp</title>
+<meta name="tamanho" content="1080x1920">
+<!-- 22-23/12/2026. Visual: logo → dono falando (vídeo dele) → conversa REAL de teste do WhatsApp, só com os cortes que importam (sem a espera da IA) → fecho.
+     Quadros: atende2/q/zap (celular, 24 fps) e atende2/q/dono (24 fps), gerados por atende2/preparar.py. Tempos: atende2/tempos.json.
+     O ÁUDIO é montado por atende2/montar-audio.js (voz original do dono + falas dele no WhatsApp + narração ElevenLabs + música + efeitos). Esta página só gera a imagem. -->
+<style>
+  :root{--bg:#03130f;--zap:#25d366;--claro:#d9ffe8;--ouro:#ffd36a;--azul:#4da3ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:"Inter",system-ui,sans-serif;color:#fff}
+  #fundo{position:fixed;inset:0;background:radial-gradient(1000px 900px at 85% 6%,rgba(37,211,102,.34),transparent 62%),radial-gradient(900px 900px at 8% 95%,rgba(7,94,84,.55),transparent 60%),linear-gradient(180deg,#07241d,#03130f 60%,#010806)}
+  #grade{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 75%)}
+  #part{position:fixed;inset:0}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
+  #flash.on{animation:fl .35s ease-out}
+  @keyframes fl{0%{opacity:.55}100%{opacity:0}}
+  #progresso{position:fixed;left:0;bottom:0;height:8px;width:0;background:linear-gradient(90deg,var(--zap),var(--ouro));z-index:70}
+  .cena{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .cena.on{opacity:1}
+  @keyframes sobe{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.55)}70%{transform:scale(1.07)}100%{opacity:1;transform:none}}
+  @keyframes anel{from{transform:scale(.8);opacity:.9}to{transform:scale(2.2);opacity:0}}
+  @keyframes brilha{0%{left:-40%}100%{left:140%}}
+
+  /* ===== intro ===== */
+  #intro{background:radial-gradient(700px 700px at 50% 45%,rgba(37,211,102,.35),transparent 65%)}
+  #intro .lg{position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;opacity:0}
+  #intro .lg img{width:820px;filter:drop-shadow(0 10px 50px rgba(0,0,0,.8)) drop-shadow(0 0 60px rgba(77,163,255,.45))}
+  #intro.on .lg{animation:pop 1s .1s cubic-bezier(.2,.9,.3,1) forwards}
+  #intro .r{position:absolute;left:50%;top:790px;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;border:4px solid rgba(37,211,102,.7);opacity:0}
+  #intro.on .r{animation:anel 2s .3s 1}
+  #intro.on .r+.r{animation:anel 2s .9s 1}
+  #intro .t1{position:absolute;left:0;right:0;top:1090px;text-align:center;font:900 78px "Inter";letter-spacing:.02em;opacity:0}
+  #intro .t1 em{font-style:normal;color:var(--zap)}
+  #intro.on .t1{animation:sobe .8s 1.1s forwards}
+  #intro .t2{position:absolute;left:80px;right:80px;top:1200px;text-align:center;font:700 40px/1.3 "Inter";color:var(--claro);opacity:0}
+  #intro.on .t2{animation:sobe .8s 1.7s forwards}
+
+  /* ===== dono ===== */
+  #dono canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 40%}
+  #dono .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,19,15,.55) 0,transparent 22%,transparent 55%,rgba(3,19,15,.88) 100%)}
+  #dono .lgp{position:absolute;right:46px;top:60px;width:300px;opacity:0;filter:drop-shadow(0 4px 20px rgba(0,0,0,.8))}
+  #dono.on .lgp{animation:sobe .8s .4s forwards}
+  #dono .nome{position:absolute;left:50px;top:1360px;background:rgba(3,19,15,.78);border-left:8px solid var(--zap);padding:14px 28px;border-radius:12px;font:900 40px "Inter";opacity:0}
+  #dono .nome small{display:block;font:600 28px "Inter";color:var(--claro);margin-top:2px}
+  #dono.on .nome{animation:sobe .7s .8s forwards}
+  #leg{position:absolute;left:40px;right:40px;top:1500px;text-align:center;font:900 76px/1.12 "Inter";text-shadow:0 6px 30px rgba(0,0,0,.9);min-height:260px}
+  #leg b{color:var(--zap)}
+  #leg span{display:inline-block;animation:pop .35s forwards}
+  .selo{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:1150px;background:linear-gradient(90deg,#16a34a,#25d366);color:#04281c;font:900 44px "Inter";padding:14px 40px;border-radius:50px;box-shadow:0 14px 40px rgba(37,211,102,.5);opacity:0;white-space:nowrap}
+  #dono.on .selo{animation:pop .7s 5.2s forwards}
+
+  /* ===== celular ===== */
+  #zap .tit{position:absolute;left:30px;right:30px;top:96px;text-align:center;font:900 70px/1.05 "Inter";letter-spacing:-.02em;filter:drop-shadow(0 8px 30px rgba(0,0,0,.8));min-height:150px}
+  #zap .tit em{font-style:normal;background:linear-gradient(90deg,#fff,#8dffb9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #zap .tit span{display:block;animation:sobe .45s forwards}
+  #zap .lgz{position:absolute;left:46px;top:30px;width:190px;opacity:.95;filter:drop-shadow(0 4px 14px rgba(0,0,0,.8))}
+  #zap .aura{position:absolute;left:150px;top:260px;width:780px;height:1560px;border-radius:90px;background:radial-gradient(closest-side,rgba(37,211,102,.5),transparent);filter:blur(30px);animation:resp 2.4s infinite}
+  @keyframes resp{50%{opacity:.55;transform:scale(1.03)}}
+  #zap .cel{position:absolute;left:206px;top:318px;width:668px;height:1486px;padding:14px;border-radius:64px;background:linear-gradient(145deg,#2a3a47,#0d141a);box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 0 3px #43586a inset,0 0 90px rgba(37,211,102,.4);transition:transform .18s}
+  #zap .cel canvas{width:640px;height:1458px;display:block;border-radius:50px;object-fit:fill}
+  #zap .cel.pulso{transform:scale(1.025)}
+  .badge{position:absolute;background:#fff;color:#0b2b4d;border-radius:30px;padding:16px 28px;font:900 48px/1.1 "Inter";box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 60px rgba(37,211,102,.4);opacity:0;z-index:5;white-space:nowrap}
+  .badge small{display:block;font:700 26px "Inter";color:#4d6a8a;margin-bottom:2px;letter-spacing:.03em}
+  .badge.v{background:linear-gradient(135deg,#16a34a,#25d366);color:#04281c}.badge.v small{color:#04281c}
+  .badge.on{animation:pop .6s forwards}
+  .badge.off{opacity:0;transition:opacity .2s}
+  #cap{position:absolute;left:40px;right:40px;top:1790px;display:flex;justify-content:center;z-index:6}
+  #cap div{max-width:1000px;text-align:center;font:800 40px/1.2 "Inter";padding:16px 32px;border-radius:40px;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:sobe .4s forwards}
+  #cap .ia{background:rgba(255,255,255,.96);color:#0b2b4d}
+  #cap .eu{background:#005c4b;color:#e9edef;border-top-right-radius:10px}
+  #cap .eu small{display:block;font:800 22px "Inter";color:#8de6c4;margin-bottom:2px}
+
+  /* ===== fecho ===== */
+  #fim .bgc{position:absolute;inset:0;filter:blur(18px) brightness(.5);transform:scale(1.15)}
+  #fim .bgc canvas{width:1080px;height:1920px}
+  #fim .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,19,15,.8),rgba(3,19,15,.55) 50%,rgba(3,19,15,.9))}
+  #fim .lg{position:absolute;left:0;right:0;top:130px;display:flex;justify-content:center;opacity:0}
+  #fim .lg img{width:600px;filter:drop-shadow(0 8px 40px rgba(0,0,0,.8))}
+  #fim.on .lg{animation:pop .8s .2s forwards}
+  #fim .sel{position:absolute;left:0;right:0;top:420px;text-align:center;opacity:0}
+  #fim .sel span{display:inline-block;background:rgba(37,211,102,.25);border:3px solid #25d366;color:#d9ffe8;font:800 44px "Inter";padding:12px 36px;border-radius:50px}
+  #fim.on .sel{animation:sobe .7s .6s forwards}
+  #fim .big{position:absolute;left:40px;right:40px;top:560px;text-align:center;font:900 112px/1.04 "Inter";letter-spacing:-.025em;opacity:0;text-shadow:0 10px 40px rgba(0,0,0,.7)}
+  #fim .big em{font-style:normal;background:linear-gradient(90deg,#8dffb9,#25d366);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #fim.on .big{animation:pop .9s .9s forwards}
+  #fim .chips{position:absolute;left:50px;right:50px;top:1010px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .chip{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:40px;font:800 38px "Inter";padding:12px 28px;opacity:0}
+  .chip.az{border-color:var(--azul);background:rgba(77,163,255,.18)}
+  #fim.on .chip{animation:pop .5s var(--d) forwards}
+  #fim .sub{position:absolute;left:40px;right:40px;top:1370px;text-align:center;font:800 54px/1.2 "Inter";opacity:0}
+  #fim.on .sub{animation:sobe .8s 3.1s forwards}
+  #fim .fone{position:absolute;left:100px;right:100px;top:1560px;text-align:center;font:900 62px "Inter";white-space:nowrap;padding:26px;border-radius:999px;background:linear-gradient(90deg,#16a34a,#25d366);color:#04281c;box-shadow:0 20px 60px rgba(37,211,102,.5);opacity:0;overflow:hidden}
+  #fim .fone:after{content:"";position:absolute;top:0;bottom:0;width:20%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:brilha 2s 4.4s infinite}
+  #fim.on .fone{animation:pop .8s 3.8s forwards}
+  #fim .aviso{position:absolute;left:60px;right:60px;top:1790px;text-align:center;font:500 27px "Inter";color:rgba(255,255,255,.62);opacity:0}
+  #fim.on .aviso{animation:sobe .8s 4.6s forwards}
+</style>
+</head>
+<body>
+<div id="fundo"></div><div id="grade"></div><canvas id="part" width="1080" height="1920"></canvas>
+
+<section class="cena" id="intro"><div class="r"></div><div class="r"></div><div class="lg"><img src="logo.png" alt=""></div>
+  <div class="t1">TH <em>ATENDIMENTO</em></div><div class="t2">A novidade do WhatsApp que traz seu cliente de volta</div></section>
+
+<section class="cena" id="dono"><canvas id="cvd" width="1080" height="1920"></canvas><div class="veu"></div><img class="lgp" src="logo.png" alt="">
+  <div class="nome">Thiago<small>Thiago Informática</small></div><div id="leg"></div><div class="selo">🔥 Novidade no WhatsApp</div></section>
+
+<section class="cena" id="zap"><div class="aura"></div><img class="lgz" src="logo.png" alt=""><div class="tit" id="tit"></div>
+  <div class="cel" id="cel"><canvas id="cvz" width="576" height="1280"></canvas></div>
+  <div class="badge" id="b1" style="right:24px;top:760px"></div><div class="badge v" id="b2" style="left:24px;top:1010px"></div><div class="badge" id="b3" style="right:24px;top:1290px"></div>
+  <div id="cap"></div></section>
+
+<section class="cena" id="fim"><div class="bgc"><canvas id="cvf" width="1080" height="1920"></canvas></div><div class="veu"></div>
+  <div class="lg"><img src="logo.png" alt=""></div><div class="sel"><span>💬 TH Atendimento</span></div>
+  <div class="big">WhatsApp<br>respondendo<br><em>a qualquer hora</em></div>
+  <div class="chips"><div class="chip" style="--d:1.5s">🛒 Produtos e fotos</div><div class="chip" style="--d:1.8s">💰 Dívida e Pix</div><div class="chip" style="--d:2.1s">📒 Baixa automática</div><div class="chip az" style="--d:2.4s">👤 Passa pra equipe</div></div>
+  <div class="sub">Sem perder venda.<br>Sem perder cliente.</div><div class="fone">Peça sua demonstração</div>
+  <div class="aviso">Demonstração real do sistema, com dados de teste.</div></section>
+
+<div id="flash"></div><div id="progresso"></div>
+<script>
+  const T = { P: 10.7, FIM: 51.6, DUR: 61 }, FPS = 24, NZ = 984, ND = 185;
+  window.DURACAO = T.DUR; window.CAPA = 13.2; window.SONS = [];
+  // segmentos do celular (início relativo ao começo do celular, duração) — espelha tempos.json
+  const SEG = { s1:[0,4.6], s2:[4.6,3], s3:[7.6,4], s4:[11.6,6], s5:[17.6,2], s6:[19.6,4.2], s7:[23.8,4], s8:[27.8,2.6], s9:[30.4,7], s10:[37.4,3.5] };
+  const $ = id => document.getElementById(id);
+  const IMG = { z: [], d: [] };
+  const pad = n => String(n).padStart(4, '0');
+  const carregar = (lista, pasta, n) => Array.from({ length: n }, (_, i) => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = `atende2/q/${pasta}/${pad(i + 1)}.jpg`; lista[i] = im; }));
+  window.PRONTO = Promise.all([...carregar(IMG.z, 'zap', NZ), ...carregar(IMG.d, 'dono', ND), new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = 'logo.png'; })]);
+
+  let t0 = null;
+  const agora = () => (performance.now() - t0) / 1000;
+  const cv = $('part'), g = cv.getContext('2d');
+  const P = Array.from({ length: 45 }, () => ({ x: Math.random() * 1080, y: Math.random() * 1920, r: 1 + Math.random() * 2.4, v: .3 + Math.random() * .9, a: .15 + Math.random() * .45 }));
+  const cz = $('cvz').getContext('2d'), cd = $('cvd').getContext('2d'), cf = $('cvf').getContext('2d');
+  (function quadro() {
+    g.clearRect(0, 0, 1080, 1920);
+    for (const p of P) { p.y -= p.v; if (p.y < -10) { p.y = 1930; p.x = Math.random() * 1080; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = `rgba(170,255,200,${p.a})`; g.shadowColor = '#25d366'; g.shadowBlur = 12; g.fill(); }
+    if (t0 !== null) {
+      const t = agora();
+      if (t >= 3 && t < T.P + .1) { const i = Math.max(0, Math.min(ND - 1, Math.floor((t - 3) * FPS))), im = IMG.d[i]; if (im && im.naturalWidth) cd.drawImage(im, 0, 0, 1080, 1920); $('cvd').style.transform = `scale(${1 + (t - 3) * 0.008})`; }
+      if (t >= T.P && t < T.FIM + .1) { const i = Math.max(0, Math.min(NZ - 1, Math.floor((t - T.P) * FPS))), im = IMG.z[i]; if (im && im.naturalWidth) cz.drawImage(im, 0, 0, 576, 1280); }
+      if (t >= T.FIM && !cf.__ok) { const im = IMG.d[ND - 1]; if (im && im.naturalWidth) { cf.drawImage(im, 0, 0, 1080, 1920); cf.__ok = true; } }
+    }
+    requestAnimationFrame(quadro);
+  })();
+
+  const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  const cena = (id) => { for (const c of document.querySelectorAll('.cena')) c.classList.toggle('on', c.id === id); };
+  const em = (t, fn) => setTimeout(fn, t * 1000);
+  const tit = h => { $('tit').innerHTML = `<span>${h}</span>`; };
+  const cap = (h, cls) => { $('cap').innerHTML = h ? `<div class="${cls}">${h}</div>` : ''; };
+  const eu = txt => cap(`<small>🎙️ Thiago</small>${txt}`, 'eu');
+  const ia = txt => cap(`🤖 ${txt}`, 'ia');
+  const badge = (id, h, ate) => { const b = $(id); b.innerHTML = h; b.classList.remove('off'); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); if (ate) em(ate - (agora ? 0 : 0), () => 0); };
+  const tira = id => { const b = $(id); b.classList.remove('on'); b.classList.add('off'); };
+  const pulso = () => { const c = $('cel'); c.classList.add('pulso'); setTimeout(() => c.classList.remove('pulso'), 200); };
+  const noZap = (seg, d, fn) => em(T.P + SEG[seg][0] + d, fn);
+  const corte = (seg) => noZap(seg, 0, () => { flash(); pulso(); });
+
+  // legendas do vídeo do dono (tempos da transcrição, a partir de 3 s)
+  const LEG = [[0, 1.1, 'Amigos e <b>parceiros,</b>'], [1.1, 2.7, 'agora vou <b>demonstrar</b> pra vocês'], [2.7, 5.0, 'como funciona as <b>funcionalidades do WhatsApp,</b>'], [5.0, 7.7, 'aquela que vai trazer <b>seu cliente de volta.</b>']];
+
+  window.comecar = () => {
+    t0 = performance.now();
+    (function barra() { const k = Math.min(1, agora() / T.DUR); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
+    cena('intro');
+    em(3, () => { cena('dono'); flash(); });
+    LEG.forEach(([a, b, h]) => { em(3 + a, () => { $('leg').innerHTML = `<span>${h}</span>`; }); em(3 + b - .02, () => { if (b < 7.7) $('leg').innerHTML = ''; }); });
+    em(T.P - .05, () => { cena('zap'); flash(); });
+    // s1: pergunta (a voz dele diz de 0,4 a 3,0 s do corte)
+    noZap('s1', 0, () => tit('Cliente chama<br>no <em>WhatsApp</em>'));
+    noZap('s1', .4, () => eu('Tá joia. Boa tarde. Tem mouse aí?'));
+    noZap('s1', 3.2, () => cap(''));
+    // s2: IA responde
+    corte('s2'); noZap('s2', 0, () => { tit('A <em>IA responde</em><br>na hora'); ia('Responde sozinha, na hora'); });
+    noZap('s2', .5, () => badge('b1', '<small>TH ATENDIMENTO</small>🤖 Respondeu!'));
+    noZap('s2', 2.9, () => tira('b1'));
+    // s3: pede fotos
+    corte('s3'); noZap('s3', 0, () => { tit('Pede as <em>fotos</em>'); cap(''); });
+    noZap('s3', .6, () => eu('Pode, pode. Me manda as fotos aqui.'));
+    noZap('s3', 3.1, () => cap(''));
+    // s4/s5: foto, preço, estoque
+    corte('s4'); noZap('s4', 0, () => { tit('Foto, <em>preço e estoque</em><br>direto do cadastro'); ia('Manda a foto, o preço e o estoque'); });
+    noZap('s4', 1.4, () => badge('b1', '<small>MOUSE LOGITECH M90</small>R$ 70,00'));
+    noZap('s4', 2.1, () => badge('b3', '<small>📦 ESTOQUE</small>13 unidades'));
+    noZap('s4', 4.9, () => { tira('b1'); tira('b3'); badge('b1', '<small>MOUSE LOGITECH M190</small>R$ 120,00'); badge('b3', '<small>📦 ESTOQUE</small>14 unidades'); });
+    corte('s5'); noZap('s5', 1.9, () => { tira('b1'); tira('b3'); });
+    // s6: pergunta a dívida
+    corte('s6'); noZap('s6', 0, () => { tit('Quanto estou<br><em>devendo?</em>'); cap(''); });
+    noZap('s6', .9, () => eu('Tem como cê olhar quanto eu tô devendo aí?'));
+    noZap('s6', 3.6, () => cap(''));
+    // s7: dívida
+    corte('s7'); noZap('s7', 0, () => { tit('Mostra cada<br><em>parcela</em>'); ia('Acha o cliente e mostra o que ele deve'); });
+    noZap('s7', .7, () => { badge('b2', '<small>💰 EM ABERTO</small><span id="cnt">R$ 0,00</span>'); const a = agora(); (function f() { const x = Math.min(1, (agora() - a) / 1.2); const e = $('cnt'); if (e) e.textContent = 'R$ ' + (91 * x).toFixed(2).replace('.', ','); if (x < 1) requestAnimationFrame(f); })(); });
+    noZap('s7', 2.0, () => badge('b1', '<small>PARCELA ATRASADA</small>R$ 87,50'));
+    noZap('s7', 3.9, () => { tira('b1'); tira('b2'); });
+    // s8: pede o Pix
+    corte('s8'); noZap('s8', 0, () => { tit('Me manda<br>o <em>Pix</em>'); cap(''); });
+    noZap('s8', .4, () => eu('Me manda o Pix aí pra mim pagar.'));
+    noZap('s8', 2.4, () => cap(''));
+    // s9: página com QR
+    corte('s9'); noZap('s9', 0, () => { tit('Escolhe as parcelas<br>e paga com <em>Pix</em>'); ia('Pix com QR Code, direto do banco da loja'); });
+    noZap('s9', 3.4, () => badge('b1', '<small>💠 PIX · QR CODE</small>R$ 87,50'));
+    noZap('s9', 6.8, () => tira('b1'));
+    // s10: link no WhatsApp + baixa
+    corte('s10'); noZap('s10', 0, () => { tit('Link do Pix<br>no <em>WhatsApp</em>'); ia('E o sistema dá baixa sozinho'); });
+    noZap('s10', .8, () => badge('b2', '<small>📒 FINANCEIRO</small>Baixa automática ✅'));
+    em(T.FIM - .05, () => { cena('fim'); flash(); cap(''); tira('b2'); });
+  };
+</script>
+</body>
+</html>

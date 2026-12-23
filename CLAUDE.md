@@ -201,3 +201,8 @@ começar qualquer sessão neste repositório**, faça a conferência completa. N
   Carlos, Valdir e Telma Exemplo (notinhas criadas em `FinanceAccount`, origem manual); a gravação dá baixa nelas, então PARA REGRAVAR recriar as notinhas (e uma Telma nova se o histórico poluir).
   Nome com primeiro nome comum (ex.: "Rafael Exemplo") é trocado pela máscara ao digitar na busca: usar primeiros nomes raros. Passo vindo do PDV usa `semMenu: true`.
   Falta: prints + tutorial na Central e na Ajuda do sistema (p*.js/rotas/teste), e destacar a linha "Reparcelamento" no passo 8 (o `marcar` não achou o alvo).
+
+- TH ATENDIMENTO v5 (23/12/2026): propaganda `promo-atende2-status` com os vídeos REAIS do dono (`tutoriais/animacoes/atende2/src/dono.mp4` e `whats.mp4`). Animação `tutoriais/animacoes/promo-atende2-status.html`;
+  cortes do WhatsApp (sem a espera da IA), máscara do QR/Doc/link e quadros por `tutoriais/animacoes/atende2/preparar.py` (lista `SEG`, `tempos.json`); áudio por `atende2/montar-audio.js`
+  (voz ORIGINAL do dono + áudios dele no WhatsApp + narração clonada + música com duck + efeitos), porque o `animar.js` só mistura falas geradas. Gerar: `python3 preparar.py`, `ANIMAR_HQ=1 node tutoriais/animar.js promo-atende2-status`
+  (saída mudo) e `node tutoriais/animacoes/atende2/montar-audio.js <mudo.mp4> ajuda/atende-promo/promo-atende2-status.mp4`. 61 s; cortes `-parte1` (30,5 s) e `-parte2`. mp4 fora do git. Nome "THIAGO" no print do WhatsApp continua aparecendo (é o contato do teste dele).
