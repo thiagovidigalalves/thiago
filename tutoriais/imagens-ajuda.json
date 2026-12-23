@@ -1806,5 +1806,37 @@
  "img-web/os-retirada-varias/passo-1.webp": {
   "sha": "7df55ba42e7397e3aacd2f8c78c53c72a9fbf5d4",
   "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/237ad913e03daec069bcac00eea9f190_passo-1.webp"
+ },
+ "img-web/receber-x-pagar/passo-1.webp": {
+  "sha": "391fdffa4283cbdb928b3b80e1ca441a5b297fef",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/791e5b68dbb5c5dc521ce4e09eec6176_passo-1.webp"
+ },
+ "img-web/receber-x-pagar/passo-2.webp": {
+  "sha": "2972a993b589c86c8692e158e3fbf31097b6fe61",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/39903efa77e9eba88eef72313364f341_passo-2.webp"
+ },
+ "img-web/receber-x-pagar/passo-3.webp": {
+  "sha": "9d7c3bc5a05a5b7961e177b75a02003f770f036b",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/d6e6dd116190859ee5c845a5b0020321_passo-3.webp"
+ },
+ "img-web/receber-x-pagar/passo-4.webp": {
+  "sha": "ac49844d8446c840f2fda0565c7f1be0de285294",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/2aea2492b12792f69a53150c1a1e5404_passo-4.webp"
+ },
+ "img-web/receber-x-pagar/passo-5.webp": {
+  "sha": "94aee90a6e09c5fd7df5978bc249103389287c36",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/5a88acd14c80881670b985a74672c526_passo-5.webp"
+ },
+ "img-web/receber-x-pagar/passo-6.webp": {
+  "sha": "30a678d78509fe3442a29d37805cdd644e4e3c52",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/8c3b5cfb125fa33e97aea4d5ff31e58c_passo-6.webp"
+ },
+ "img-web/receber-x-pagar-semana/passo-1.webp": {
+  "sha": "43652487f55c92c1bc3355067c71db11d4217da7",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/9f5751840d53f5f3b64ce71c967e72e8_passo-1.webp"
+ },
+ "img-web/receber-x-pagar-semanas/passo-1.webp": {
+  "sha": "37348c46c380d01f96d31544fedc3ef8c2533ea4",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/2d34055fdb6957e0aa3e2c39d26e746d_passo-1.webp"
  }
 }
