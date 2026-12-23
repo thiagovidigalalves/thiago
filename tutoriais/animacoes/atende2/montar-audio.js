@@ -25,7 +25,9 @@ const entradas = [], filtros = [], voz = [], fx = [];
 let n = 1;
 const add = (arq, t, vol, lista, extra = '') => { const k = n++; entradas.push('-i', arq); const ms = Math.round(t * 1000); filtros.push(`[${k}:a]${extra}adelay=${ms}|${ms},volume=${vol}[a${k}]`); lista.push(`[a${k}]`); };
 add(path.join(AU, 'dono.wav'), 3.0, 1.0, voz, 'highpass=f=70,');
-for (const id of Object.keys(T.segs)) add(path.join(AU, id + '.wav'), seg(id), 1.0, voz, 'highpass=f=70,');
+// os áudios do dono no WhatsApp (s1, s3, s6, s8) foram trocados pela voz de IA (pedido do dono, 23/12/2026); os demais cortes ficam sem áudio original
+const PERGUNTAS = [['s1', .4, 'Tá joia. Boa tarde. Tem mouse aí?'], ['s3', .6, 'Pode, pode. Me manda as fotos aqui.'], ['s6', .9, 'Tem como você olhar quanto eu tô devendo aí?'], ['s8', .4, 'Me manda o Pix aí pra mim pagar.']];
+for (const [id, d, txt] of PERGUNTAS) { const f = falar(txt); add(f.arquivo, seg(id) + d, 1.0, voz); console.log(`pergunta ${id}: ${f.dur.toFixed(1)}s (janela ${T.segs[id].dur}s)`); }
 const dur = {};
 for (const [t, txt] of NARRA) { const f = falar(txt); add(f.arquivo, t, 1.0, voz); console.log(`narração @${t.toFixed(1)}s: ${f.dur.toFixed(1)}s`); }
 for (const [t, som, vol] of FX) { const f = path.join(SONS, som + '.mp3'); if (fs.existsSync(f)) add(f, t, vol * 0.6, fx); }
