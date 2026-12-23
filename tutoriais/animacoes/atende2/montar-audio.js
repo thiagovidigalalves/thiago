@@ -6,6 +6,12 @@
 const path = require('path'), fs = require('fs');
 const { execFileSync } = require('child_process');
 const { falar } = require('../../video-voz.js');
+// voz do CLIENTE que pergunta (pedido do dono, 23/12/2026: não pode ser a voz dele). Carrega de novo o módulo com outra voz.
+const VOZ_CLIENTE = process.env.VOZ_CLIENTE || 'JWL4Gsr1uBONNeQF3VsB'; // "Mateus - Brazilian Young Narrator"
+const voz_antiga = process.env.ELEVENLABS_VOZ; process.env.ELEVENLABS_VOZ = VOZ_CLIENTE;
+delete require.cache[require.resolve('../../video-voz.js')];
+const falarCliente = require('../../video-voz.js').falar;
+if (voz_antiga === undefined) delete process.env.ELEVENLABS_VOZ; else process.env.ELEVENLABS_VOZ = voz_antiga;
 const AQUI = __dirname, AU = path.join(AQUI, 'audio'), SONS = path.join(AQUI, '..', '..', 'audio');
 const T = JSON.parse(fs.readFileSync(path.join(AQUI, 'tempos.json'), 'utf8'));
 const P = 10.7, FIM = 51.6, DUR = 61;
@@ -27,7 +33,7 @@ const add = (arq, t, vol, lista, extra = '') => { const k = n++; entradas.push('
 add(path.join(AU, 'dono.wav'), 3.0, 1.0, voz, 'highpass=f=70,');
 // os áudios do dono no WhatsApp (s1, s3, s6, s8) foram trocados pela voz de IA (pedido do dono, 23/12/2026); os demais cortes ficam sem áudio original
 const PERGUNTAS = [['s1', .4, 'Tá joia. Boa tarde. Tem mouse aí?'], ['s3', .6, 'Pode, pode. Me manda as fotos aqui.'], ['s6', .9, 'Tem como você olhar quanto eu tô devendo aí?'], ['s8', .4, 'Me manda o Pix aí pra mim pagar.']];
-for (const [id, d, txt] of PERGUNTAS) { const f = falar(txt); add(f.arquivo, seg(id) + d, 1.0, voz); console.log(`pergunta ${id}: ${f.dur.toFixed(1)}s (janela ${T.segs[id].dur}s)`); }
+for (const [id, d, txt] of PERGUNTAS) { const f = falarCliente(txt); add(f.arquivo, seg(id) + d, 1.0, voz); console.log(`pergunta ${id}: ${f.dur.toFixed(1)}s (janela ${T.segs[id].dur}s)`); }
 const dur = {};
 for (const [t, txt] of NARRA) { const f = falar(txt); add(f.arquivo, t, 1.0, voz); console.log(`narração @${t.toFixed(1)}s: ${f.dur.toFixed(1)}s`); }
 for (const [t, som, vol] of FX) { const f = path.join(SONS, som + '.mp3'); if (fs.existsSync(f)) add(f, t, vol * 0.6, fx); }
