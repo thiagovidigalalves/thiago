@@ -536,7 +536,7 @@ async function main() {
   let logado = null;
   const relatorio = [];
 
-  const empPadrao = process.env.TUTORIAL_VER_EMPRESA;
+  const empPadrao = process.env.TUTORIAL_VER_EMPRESA || EMPRESA_DEMO; // padrão SEMPRE a Demonstração (nunca cair em empresa real)
   for (const r of roteiros) {
     // Roteiro pode pedir outra empresa (autorizada pelo dono), ex.: Entrada de NF-e usa a Thiago Informática, que tem notas.
     process.env.TUTORIAL_VER_EMPRESA = r.empresa || empPadrao || '';

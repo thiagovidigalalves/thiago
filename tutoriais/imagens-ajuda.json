@@ -1778,5 +1778,33 @@
  "img-web/trazer-cliente-de-volta/passo-7.webp": {
   "sha": "a4ad34495b10ae6b1be94a0dea1f518c9cf0bb72",
   "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/80d5c28b11fd42e01ffdaf19c8b08093_passo-7.webp"
+ },
+ "img-web/os-retirada/passo-1.webp": {
+  "sha": "71d7be620bef887106114163cf2b7c68e130d760",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/5096446edeba70e115fbf324676723ca_passo-1.webp"
+ },
+ "img-web/os-retirada/passo-2.webp": {
+  "sha": "2e622856e1f26c5f08279af9821d517f31233ef6",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/8e33fac5eab632a330dc88459a299a7e_passo-2.webp"
+ },
+ "img-web/os-retirada/passo-3.webp": {
+  "sha": "c27b28cc970eecc63669f531a9d82a2871c8cc28",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/a5e0085ae0b4ff00b22308fd5972251b_passo-3.webp"
+ },
+ "img-web/os-retirada/passo-4.webp": {
+  "sha": "8269afee12aeb7759cfb27fc57175b36023c8f3f",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/0b31c523729418bc7037904c5c1b396f_passo-4.webp"
+ },
+ "img-web/os-retirada/passo-5.webp": {
+  "sha": "e1fcdd3ab3d604a27be8f9b8a09c362c78f8d498",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/d9e3716d5a8ba1824609c4958e3ea15c_passo-5.webp"
+ },
+ "img-web/os-retirada-mensagem/passo-1.webp": {
+  "sha": "522e75c1ba1c13d0c0a6e6af0f177a954da7ba1a",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/ddf7913d1e38899a4c17be0e734acaa0_passo-1.webp"
+ },
+ "img-web/os-retirada-varias/passo-1.webp": {
+  "sha": "7df55ba42e7397e3aacd2f8c78c53c72a9fbf5d4",
+  "url": "https://base44.app/api/apps/6a8469ea2eec118b03c63b1e/files/mp/public/6a8469ea2eec118b03c63b1e/237ad913e03daec069bcac00eea9f190_passo-1.webp"
  }
 }
