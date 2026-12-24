@@ -56,7 +56,7 @@
   .ativa#c0 .big{animation:pop .9s .2s cubic-bezier(.2,.9,.3,1) forwards}.ativa#c0 .sub{animation:sobe .9s 1.0s forwards}
   .etq{position:absolute;padding:26px 40px;border-radius:30px;font:900 76px "Inter";box-shadow:0 24px 70px rgba(0,0,0,.6);opacity:0;z-index:2}
   .etq small{display:block;font:600 30px "Inter";opacity:.85;margin-bottom:4px}
-  .etq.v{background:linear-gradient(135deg,#ff4d6d,#a3153b);color:#fff;border:3px solid rgba(255,200,210,.6)}
+  .etq.v{background:linear-gradient(135deg,#ffb020,#c77700);color:#fff;border:3px solid rgba(255,230,170,.6)}
   .etq.g{background:linear-gradient(135deg,#27d6a0,#0e7f63);color:#fff;border:3px solid rgba(190,255,230,.6)}
   .ativa#c0 .etq{animation:pop .8s forwards}
   #c0 .e1{left:70px;top:760px;transform:rotate(-7deg);animation-delay:.9s!important}#c0 .e2{right:60px;top:1010px;transform:rotate(6deg);animation-delay:1.6s!important}
@@ -78,9 +78,9 @@
 <div id="logo" style="opacity:0"><img src="logo.png" alt=""></div>
 
 <section class="cena" id="c0">
-  <div class="big">Um olhar a mais<br>no seu <em>caixa</em><br>sem acusar ninguém.</div>
-  <div class="etq v e1"><small>Caixa</small>Venda excluída · conferir</div>
-  <div class="etq v e2"><small>Caixa</small>Desconto alto · conferir</div>
+  <div class="big">Um assistente<br>de olho no <em>caixa</em><br>pra você.</div>
+  <div class="etq v e1"><small>Caixa</small>Venda excluída · aviso</div>
+  <div class="etq v e2"><small>Caixa</small>Desconto alto · aviso</div>
   <div class="etq g e3"><small>Com o Guardião</small>Tudo conferido ✔</div>
   <div class="sub">Guardião do Caixa · THGestor</div></section>
 
@@ -90,31 +90,31 @@
 
 <section class="cena" id="c2"><div class="tit">Cada sinal com a <em>prova</em><small>quem fez · quando · quanto</small></div>
   <div class="mon" style="top:420px"><div class="moldura"><canvas id="cv2" width="960" height="1000" style="height:1012px"></canvas></div></div>
-  <div class="cap" style="top:1510px"><div class="chip" style="border-color:#ff8aa0">🔴 Para conferir primeiro</div><div class="chip verde">🧾 Venda, hora e valor</div></div></section>
+  <div class="cap" style="top:1510px"><div class="chip" style="border-color:#ff8aa0">🔔 Aviso em destaque</div><div class="chip verde">🧾 Venda, hora e valor</div></div></section>
 
 <section class="cena" id="c3"><div class="tit">Avisa no <em>WhatsApp</em><small>você escolhe o que vigiar</small></div>
   <div class="mon" style="top:420px"><div class="moldura"><canvas id="cv3" width="960" height="1000" style="height:1012px"></canvas></div></div>
   <div class="cap" style="top:1510px"><div class="chip verde">💬 Avisar no WhatsApp</div><div class="chip">⏱️ De hora em hora</div><div class="chip">Calmo · Normal · Rigoroso</div></div></section>
 
-<section class="cena" id="c4"><div class="tit">Conferiu? <em>Conferir agora</em><small>um sinal pra você olhar, não acusação</small></div>
+<section class="cena" id="c4"><div class="tit">Conferiu? <em>Conferir agora</em><small>um aviso pra você acompanhar</small></div>
   <div class="mon" style="top:420px"><div class="moldura"><canvas id="cv4" width="960" height="1000" style="height:1012px"></canvas></div></div>
   <div class="cap" style="top:1510px"><div class="chip">🔄 Conferir agora</div><div class="chip verde">👍 Foi normal: ele aprende</div></div></section>
 
 <section class="cena" id="c5">
   <div class="logofim"><img src="logo.png" alt=""></div>
-  <div class="big">Acompanhe o caixa<br><em>sem susto.</em></div><div class="sub">Mais uma funcionalidade do TH Gestor</div><div class="fone">Peça sua demonstração</div></section>
+  <div class="big">Caixa em alerta,<br><em>sem susto.</em></div><div class="sub">Mais uma funcionalidade do TH Gestor</div><div class="fone">Peça sua demonstração</div></section>
 
 <div id="vinheta"></div><div id="flash"></div><div id="progresso"></div>
 <script>
   const F = JSON.parse(`[
- "Já pensou em ter um olhar a mais no seu caixa? Sem acusar ninguém, só pra você ficar tranquilo.",
- "O Guardião do Caixa compara cada dia com o normal de cada pessoa, e mostra só o que saiu do comum. Não é acusação, é só pra você conferir.",
- "Venda excluída, desconto alto, retirada. Cada aviso vem com os detalhes: quem fez, quando e quanto, pra você olhar com calma.",
- "Se algo fugir do normal, ele avisa no seu WhatsApp. Confere de hora em hora, e você escolhe o que acompanhar.",
- "Quer olhar na hora? É só conferir agora. É só um aviso pra você ver. Se foi normal, ele aprende e não avisa mais.",
- "Mais uma funcionalidade do TH Gestor, pra você acompanhar o caixa sem ficar de olho o dia inteiro. Chama a Thiago Informática e peça uma demonstração."
+ "Quer acompanhar o seu caixa sem precisar ficar de olho o dia inteiro?",
+ "O Guardião do Caixa é um assistente inteligente. Ele aprende o ritmo normal de cada dia e te mostra só o que fugiu do comum.",
+ "Venda excluída, desconto alto, retirada. Cada aviso vem com os detalhes: quem fez, quando e quanto. Você vê e decide.",
+ "Se algo sair do normal, ele manda um aviso no seu WhatsApp. Ele confere de hora em hora, e você escolhe o que acompanhar.",
+ "Quer olhar na hora? É só conferir agora. Se estava tudo certo, é só marcar como normal, e ele aprende.",
+ "Mais uma funcionalidade do TH Gestor, pra você acompanhar o caixa e ficar sempre em alerta. Chama a Thiago Informática e peça uma demonstração."
 ]`);
-  const DUR = [5.56, 8.99, 9.17, 6.69, 7.71, 8.59];
+  const DUR = [3.97, 7.97, 9.4, 7.24, 6.84, 8.59];
   const VOZ = 0.3;
   const compr = DUR.map((d, k) => +Math.max(d + 0.6, ((CLIPS['c' + k] || {}).dur || 0) + 0.4).toFixed(2));
   const ini = [0]; for (let k = 1; k < compr.length; k++) ini.push(+(ini[k - 1] + compr[k - 1]).toFixed(2));
