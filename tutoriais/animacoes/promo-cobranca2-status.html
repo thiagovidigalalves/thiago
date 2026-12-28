@@ -120,13 +120,13 @@
 <script>
   const DUR = 30, FPS = 30;
   window.DURACAO = DUR; window.CAPA = 3; window.MUSICA = 'musica-empolgante'; window.VOL_MUSICA = 0.5; window.DUCK = true;
-  const FALA = [[0.25, 'Fim de mês. Quem está devendo?'], [3.5, 'No TH Gestor você vê quem deve, e cobra no WhatsApp.'], [6.3, 'O cliente recebe, e paga na hora, com Pix.'], [9.3, 'E vai atrás de quem sumiu.'],
-    [11.8, 'Quando o cliente chama no WhatsApp,'], [14.9, 'o TH Atendimento responde sozinho, com foto, preço e estoque.'], [19.2, 'Enquanto você atende no balcão.'], [22.3, 'E até o Pix.'], [24.6, 'Mais tempo pra vender.'], [27.45, 'TH Gestor. Peça sua demonstração.']];
+  const FALA = [[0.2, 'Fim de mês. Quem está devendo?'], [3.1, 'Veja quem deve, e cobre no WhatsApp.'], [6.5, 'O cliente recebe, e paga com Pix.'], [9.7, 'E vai atrás de quem sumiu.'],
+    [12.2, 'Cliente chama no WhatsApp,'], [14.6, 'e a IA responde sozinha, com foto, preço e estoque.'], [19.2, 'Enquanto você atende no balcão.'], [21.9, 'E até o Pix.'], [23.7, 'Mais tempo pra vender.'], [26.2, 'TH Gestor. Peça sua demonstração.']];
   window.SONS = [...FALA.map(([t, fala]) => ({ t, fala })),
-    { t: 3.25, som: 'toque', vol: .7 }, { t: 5.95, som: 'toque', vol: .7 }, { t: 9.15, som: 'toque', vol: .7 }, { t: 11.55, som: 'toque', vol: .7 }, { t: 14.75, som: 'toque', vol: .7 }, { t: 18.95, som: 'toque', vol: .7 }, { t: 22.15, som: 'toque', vol: .7 }, { t: 24.15, som: 'toque', vol: .7 }, { t: 27.15, som: 'impacto', vol: .6 },
-    { t: 4.9, som: 'clique', vol: .9 }, { t: 5.1, som: 'pop', vol: .6 }, { t: 7.4, som: 'zap', vol: .6 }, { t: 15.8, som: 'pop', vol: .5 }, { t: 17.2, som: 'pop', vol: .5 }, { t: 22.7, som: 'moeda', vol: .6 }, { t: 23.2, som: 'fx-ding', vol: .6 }, { t: 28.2, som: 'sino', vol: .7 }];
-  const LEG = [[0.25, 3.2, 'Fim de mês.<br><b>Quem está devendo?</b>'], [3.5, 6.0, 'Veja <b>quem deve</b><br>e cobre no WhatsApp'], [6.3, 9.0, 'O cliente recebe<br>e <b>paga na hora</b>'], [9.3, 11.5, 'E vai atrás de<br><b>quem sumiu</b>'],
-    [11.8, 14.6, 'Cliente <b>chama no WhatsApp…</b>'], [14.9, 19.0, 'a <b>IA responde sozinha:</b><br>foto, preço e estoque'], [19.2, 22.0, 'Você <b>atende no balcão</b>'], [22.3, 24.1, 'E até o <b>Pix</b>'], [24.6, 27.0, 'Mais tempo<br><b>pra vender</b>']];
+    ...[2.85, 6.25, 9.45, 11.95, 14.35, 18.95, 21.65, 23.45].map(t => ({ t, som: 'toque', vol: .7 })), { t: 25.95, som: 'impacto', vol: .6 },
+    { t: 4.65, som: 'clique', vol: .9 }, { t: 4.8, som: 'pop', vol: .6 }, { t: 7.0, som: 'zap', vol: .6 }, { t: 15.3, som: 'pop', vol: .5 }, { t: 16.6, som: 'pop', vol: .5 }, { t: 22.2, som: 'moeda', vol: .6 }, { t: 22.7, som: 'fx-ding', vol: .6 }, { t: 27.4, som: 'sino', vol: .7 }];
+  const LEG = [[0.2, 2.8, 'Fim de mês.<br><b>Quem está devendo?</b>'], [3.1, 6.1, 'Veja <b>quem deve</b><br>e cobre no WhatsApp'], [6.5, 9.3, 'O cliente recebe<br>e <b>paga com Pix</b>'], [9.7, 11.8, 'E vai atrás de<br><b>quem sumiu</b>'],
+    [12.2, 14.2, 'Cliente <b>chama no WhatsApp</b>'], [14.6, 18.8, 'a <b>IA responde sozinha:</b><br>foto, preço e estoque'], [19.2, 21.5, 'Você <b>atende no balcão</b>'], [21.9, 23.4, 'E até o <b>Pix</b>'], [23.7, 25.7, 'Mais tempo<br><b>pra vender</b>'], [26.2, 29.1, 'TH Gestor<br><b>Peça sua demonstração</b>']];
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(4, '0');
   const N = { a1: 100, a2: 100, a3: 100, a4: 100, a5: 92 };
@@ -144,7 +144,7 @@
   const gz = $('cvz').getContext('2d'), gp = $('cvp').getContext('2d'), gr = $('grao').getContext('2d');
   const BG = { i1: ['a1', 'bg1'], i2: ['a2', 'bg2'], i3: ['a3', 'bg3'], i4: ['a4', 'bg4'] };
   // linha do tempo: [início, fim]
-  const T = { a1: [0, 3.3], i1: [3.3, 6.0], a2: [6.0, 9.2], i2: [9.2, 11.6], a3: [11.6, 14.8], i3: [14.8, 19.0], a4: [19.0, 22.2], i4: [22.2, 24.2], a5: [24.2, 27.2], fim: [27.2, 30] };
+  const T = { a1: [0, 2.9], i1: [2.9, 6.3], a2: [6.3, 9.5], i2: [9.5, 12.0], a3: [12.0, 14.4], i3: [14.4, 19.0], a4: [19.0, 21.7], i4: [21.7, 23.5], a5: [23.5, 26.0], fim: [26.0, 30] };
   const q = (ctx, lista, i, w, h) => { i = Math.max(0, Math.min(lista.length - 1, i)); const im = lista[i]; if (im && im.naturalWidth) ctx.drawImage(im, 0, 0, w, h); };
   const pintados = {};
   (function loop() {
@@ -171,12 +171,12 @@
     for (const k of Object.keys(T)) if (k !== 'a1') em(T[k][0] - .03, () => { cena(k); leak(); });
     LEG.forEach(([a, b, h]) => { em(a, () => { $('leg').innerHTML = `<span>${h}</span>`; }); em(b - .03, () => { $('leg').innerHTML = ''; }); });
     // i1: dedo clica no botão do WhatsApp da primeira linha
-    em(3.4, () => $('p1').classList.add('deriva'));
-    em(T.i1[0] + .9, () => { const d = $('dedob'); d.style.transition = 'none'; d.style.left = '280px'; d.style.top = '520px'; d.style.opacity = 1; void d.offsetWidth; d.style.transition = 'left 1.1s ease-in-out, top 1.1s ease-in-out'; d.style.left = '698px'; d.style.top = '402px'; });
-    em(4.9, () => $('ondab').classList.add('go')); em(5.05, () => badge('bb'));
-    em(9.3, () => $('p2').classList.add('deriva'));
-    em(T.i3[0] + .1, () => $('cel3').classList.add('deriva')); em(15.6, () => badge('z1')); em(16.9, () => { tira('z1'); badge('z2'); });
-    em(T.i4[0] + .1, () => $('cel4').classList.add('deriva')); em(22.9, () => badge('z3'));
+    em(3.0, () => $('p1').classList.add('deriva'));
+    em(T.i1[0] + .6, () => { const d = $('dedob'); d.style.transition = 'none'; d.style.left = '280px'; d.style.top = '520px'; d.style.opacity = 1; void d.offsetWidth; d.style.transition = 'left 1.1s ease-in-out, top 1.1s ease-in-out'; d.style.left = '698px'; d.style.top = '402px'; });
+    em(4.65, () => $('ondab').classList.add('go')); em(4.8, () => badge('bb'));
+    em(9.6, () => $('p2').classList.add('deriva'));
+    em(T.i3[0] + .1, () => $('cel3').classList.add('deriva')); em(15.3, () => badge('z1')); em(16.6, () => { tira('z1'); badge('z2'); });
+    em(T.i4[0] + .1, () => $('cel4').classList.add('deriva')); em(22.2, () => badge('z3'));
     em(T.fim[0] + .1, () => $('aviso').classList.add('on'));
   };
 </script>
