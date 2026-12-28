@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TH Gestor — cobrança + trazer cliente de volta + TH Atendimento (propaganda, status, 30 s)</title>
+<meta name="tamanho" content="1080x1920">
+<!-- 28/12/2026. Teste OpenArt: cenas de IA (Kling 3 Omni, dono de uniforme, cliente) + telas REAIS da Demonstração + conversa real do TH Atendimento.
+     Quadros: cobranca/q/c1..c3 (30 fps, 1080x1920, vêm de ajuda/…/clip/*.mp4), atende2/q/zap (24 fps). Prints limpos: cobranca/central.jpg e trazer.jpg.
+     Voz = clone do dono (ElevenLabs) via window.SONS (fala) + música com duck (animar.js). Área segura: texto entre y=200 e y=1680. -->
+<style>
+  :root{--bg:#04122b;--az:#2b7bff;--vm:#ff3b3b;--ouro:#ffd36a;--zap:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:"Inter",system-ui,sans-serif;color:#fff}
+  .cena{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .cena.on{opacity:1}
+  canvas.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,10,28,.62) 0,transparent 24%,transparent 58%,rgba(2,10,28,.82) 100%)}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
+  #flash.on{animation:fl .3s ease-out}
+  @keyframes fl{0%{opacity:.5}100%{opacity:0}}
+  @keyframes sobe{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+  @keyframes brilha{0%{left:-40%}100%{left:140%}}
+  #progresso{position:fixed;left:0;bottom:0;height:8px;width:0;background:linear-gradient(90deg,var(--az),var(--vm));z-index:70}
+  /* legenda queimada */
+  #leg{position:fixed;left:50px;right:50px;top:1530px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:50;font:900 62px/1.12 "Inter";text-shadow:0 5px 26px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+  #leg span{animation:pop .3s forwards} #leg b{color:var(--ouro)}
+  /* título */
+  .tit{position:absolute;left:50px;right:50px;top:230px;text-align:center;font:900 84px/1.04 "Inter";letter-spacing:-.02em;text-shadow:0 8px 34px rgba(0,0,0,.85);opacity:0}
+  .tit em{font-style:normal;color:var(--ouro)}
+  .cena.on .tit{animation:sobe .6s .1s forwards}
+  .lgp{position:absolute;left:50px;top:70px;width:250px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.85))}
+  /* telas */
+  .bgtela{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(36px) brightness(.5) saturate(1.3)}
+  .bgtela:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,43,.78),rgba(4,18,43,.9))}
+  .tela{position:absolute;left:50px;width:980px;overflow:hidden;border-radius:30px;background:#fff;box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 0 3px rgba(255,255,255,.18);opacity:0}
+  .tela img{position:absolute;left:-151px;top:0;width:1131px;max-width:none}
+  .cena.on .tela{animation:pop .7s .25s forwards}
+  .chips{position:absolute;left:40px;right:40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .chip{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);border-radius:44px;font:800 42px "Inter";padding:14px 30px;opacity:0;backdrop-filter:blur(6px)}
+  .chip.v{background:rgba(255,59,59,.25);border-color:#ff7b7b}.chip.a{background:rgba(43,123,255,.28);border-color:#6fa8ff}.chip.g{background:rgba(37,211,102,.25);border-color:#25d366}
+  .cena.on .chip{animation:pop .5s var(--d) forwards}
+  .dedo{position:absolute;width:74px;height:74px;left:0;top:0;opacity:0;z-index:5;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+  .onda{position:absolute;width:90px;height:90px;border-radius:50%;border:5px solid #25d366;opacity:0;z-index:4;margin:-45px 0 0 -45px}
+  .onda.go{animation:onda .8s forwards}
+  @keyframes onda{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(2.4)}}
+  /* celular */
+  #zap .aura{position:absolute;left:150px;top:300px;width:780px;height:1300px;border-radius:90px;background:radial-gradient(closest-side,rgba(37,211,102,.45),transparent);filter:blur(30px)}
+  #zap .cel{position:absolute;left:270px;top:255px;width:540px;height:1203px;padding:12px;border-radius:56px;background:linear-gradient(145deg,#2a3a47,#0d141a);box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 0 3px #43586a inset}
+  #zap .cel canvas{width:516px;height:1179px;display:block;border-radius:44px}
+  .badge{position:absolute;background:#fff;color:#0b2b4d;border-radius:28px;padding:14px 26px;font:900 44px/1.1 "Inter";box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 60px rgba(37,211,102,.4);opacity:0;z-index:5;white-space:nowrap}
+  .badge small{display:block;font:700 24px "Inter";color:#4d6a8a;margin-bottom:2px;letter-spacing:.03em}
+  .badge.v{background:linear-gradient(135deg,#16a34a,#25d366);color:#04281c}.badge.v small{color:#04281c}
+  .badge.on{animation:pop .55s forwards}.badge.off{opacity:0;transition:opacity .2s}
+  /* fecho */
+  #fim .lg{position:absolute;left:0;right:0;top:110px;display:flex;justify-content:center;opacity:0}
+  #fim .lg img{width:520px;filter:drop-shadow(0 8px 40px rgba(0,0,0,.9))}
+  #fim.on .lg{animation:pop .8s 1.4s forwards}
+  #fim .cta{position:absolute;left:90px;right:90px;top:1300px;text-align:center;font:900 62px "Inter";white-space:nowrap;padding:26px;border-radius:999px;background:linear-gradient(90deg,#1e63e6,#ff3b3b);color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0;overflow:hidden}
+  #fim .cta:after{content:"";position:absolute;top:0;bottom:0;width:20%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:brilha 2s 3s infinite}
+  #fim.on .cta{animation:pop .8s 2.9s forwards}
+  #aviso{position:fixed;left:60px;right:60px;top:1690px;text-align:center;font:600 28px/1.25 "Inter";color:rgba(255,255,255,.75);opacity:0;z-index:55}
+  #aviso.on{animation:sobe .6s forwards}
+</style>
+</head>
+<body>
+<section class="cena" id="a"><canvas class="full" id="cv1" width="1080" height="1920"></canvas><div class="veu"></div>
+  <div class="tit">Fim de mês…<br><em>e quem te deve?</em></div></section>
+
+<section class="cena" id="b"><div class="bgtela" style="background-image:url(cobranca/central.jpg)"></div><img class="lgp" src="logo.png" alt="">
+  <div class="tit">Veja quem está<br><em>devendo</em></div>
+  <div class="tela" id="tb" style="top:520px;height:636px"><img src="cobranca/central.jpg" alt="">
+    <div class="onda" id="ondab" style="left:716px;top:407px"></div>
+    <svg class="dedo" id="dedob" viewBox="0 0 24 24"><path d="M5 2l14 9-6 1.5L16 20l-3 1-3-7.5L5 17z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+  <div class="badge v" id="bb" style="left:380px;top:1200px"><small>CLIENTE EM ATRASO</small>💬 Cobrar no WhatsApp</div>
+  <div class="chips" style="top:1330px"><div class="chip v" style="--d:1.2s">Quem deve</div><div class="chip a" style="--d:1.6s">Há quanto tempo</div><div class="chip g" style="--d:2s">Vários de uma vez</div></div></section>
+
+<section class="cena" id="c"><div class="bgtela" style="background-image:url(cobranca/trazer.jpg)"></div><img class="lgp" src="logo.png" alt="">
+  <div class="tit">Cliente sumiu?<br><em>O sistema vai atrás</em></div>
+  <div class="tela" style="top:520px;height:330px"><img src="cobranca/trazer.jpg" alt="" style="top:-20px"></div>
+  <div class="chips" style="top:910px"><div class="chip a" style="--d:.9s">👋 Cliente sumido</div><div class="chip a" style="--d:1.2s">🔁 Comprar de novo</div><div class="chip a" style="--d:1.5s">📦 Avisos do pedido</div></div>
+  <div class="chips" style="top:1120px"><div class="chip g" style="--d:2s">✋ Manual: você confere</div><div class="chip v" style="--d:2.4s">🤖 Ou envia sozinho</div></div></section>
+
+<section class="cena" id="d"><canvas class="full" id="cv2" width="1080" height="1920"></canvas><div class="veu"></div><img class="lgp" src="logo.png" alt="">
+  <div class="tit">E o cliente<br><em>chama no WhatsApp</em></div></section>
+
+<section class="cena" id="zap"><div class="bgtela" style="background:radial-gradient(900px 900px at 50% 40%,#0c5a45,#03130f)"></div><div class="aura"></div><img class="lgp" src="logo.png" alt="">
+  <div class="cel" id="cel"><canvas id="cvz" width="576" height="1280"></canvas></div>
+  <div class="badge" id="z1" style="right:30px;top:640px"><small>🤖 TH ATENDIMENTO</small>Respondeu na hora</div>
+  <div class="badge v" id="z2" style="left:30px;top:1150px"><small>MOUSE LOGITECH M90</small>R$ 70,00 · 📦 13 em estoque</div>
+  <div class="badge v" id="z3" style="right:30px;top:900px"><small>💰 PIX</small>QR Code na hora</div></section>
+
+<section class="cena" id="fim"><canvas class="full" id="cv3" width="1080" height="1920"></canvas><div class="veu"></div>
+  <div class="lg"><img src="logo.png" alt=""></div><div class="cta">Peça sua demonstração</div></section>
+
+<div id="leg"></div><div id="aviso">Cenas ilustrativas criadas com IA. Telas reais do sistema, com dados fictícios.</div>
+<div id="flash"></div><div id="progresso"></div>
+<script>
+  const DUR = 30, FPS = 30;
+  window.DURACAO = DUR; window.CAPA = 28; window.MUSICA = 'musica-empolgante'; window.VOL_MUSICA = 0.5; window.DUCK = true;
+  // narração (voz clonada do dono) e efeitos
+  const FALA = [[0.3, 'Fim de mês, e cadê quem te deve?'], [3.9, 'O TH Gestor mostra quem está devendo, e cobra no WhatsApp, vários de uma vez.'], [9.6, 'E vai atrás do cliente que sumiu.'],
+    [13.6, 'Quando ele chama no WhatsApp,'], [17.8, 'o TH Atendimento responde na hora, com foto, preço e estoque.'], [22.9, 'E até o Pix.'], [25.3, 'TH Gestor. Peça sua demonstração.']];
+  window.SONS = [...FALA.map(([t, fala]) => ({ t, fala })),
+    { t: 3.55, som: 'toque', vol: .7 }, { t: 9.35, som: 'toque', vol: .7 }, { t: 13.35, som: 'toque', vol: .7 }, { t: 17.55, som: 'toque', vol: .7 }, { t: 24.75, som: 'toque', vol: .8 },
+    { t: 6.3, som: 'clique', vol: .9 }, { t: 6.6, som: 'pop', vol: .6 }, { t: 18.6, som: 'pop', vol: .5 }, { t: 19.9, som: 'pop', vol: .5 }, { t: 22.8, som: 'moeda', vol: .6 }, { t: 23.4, som: 'fx-ding', vol: .6 }, { t: 27.8, som: 'sino', vol: .7 }];
+  const LEG = [[0.3, 3.4, 'Fim de mês, e <b>cadê quem te deve?</b>'], [3.9, 6.4, 'Mostra quem está <b>devendo</b>'], [6.4, 9.3, 'e <b>cobra no WhatsApp,</b><br>vários de uma vez'], [9.6, 11.8, 'E vai atrás do <b>cliente que sumiu</b>'],
+    [13.6, 15.7, 'Quando ele <b>chama no WhatsApp…</b>'], [17.8, 20.6, 'a <b>IA responde na hora,</b>'], [20.6, 22.6, 'com <b>foto, preço e estoque</b>'], [22.9, 24.3, 'E até o <b>Pix</b>'], [25.3, 28.4, 'TH Gestor.<br><b>Peça sua demonstração</b>']];
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(4, '0');
+  const IMG = { c1: [], c2: [], c3: [], z: [] };
+  const NF = { c1: 108, c2: 126, c3: 150 };
+  const ZA = [300, 120], ZB = [810, 54]; // [primeiro quadro, quantidade] do celular (24 fps)
+  const load = (lista, src, i) => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = src; lista[i] = im; });
+  const jobs = [];
+  for (const k of ['c1', 'c2', 'c3']) for (let i = 0; i < NF[k]; i++) jobs.push(load(IMG[k], `cobranca/q/${k}/${pad(i + 1)}.jpg`, i));
+  for (let i = 0; i < ZA[1]; i++) jobs.push(load(IMG.z, `atende2/q/zap/${pad(ZA[0] + i)}.jpg`, i));
+  for (let i = 0; i < ZB[1]; i++) jobs.push(load(IMG.z, `atende2/q/zap/${pad(ZB[0] + i)}.jpg`, ZA[1] + i));
+  jobs.push(new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = 'logo.png'; }));
+  window.PRONTO = Promise.all(jobs);
+
+  let t0 = null; const agora = () => (performance.now() - t0) / 1000;
+  const g1 = $('cv1').getContext('2d'), g2 = $('cv2').getContext('2d'), g3 = $('cv3').getContext('2d'), gz = $('cvz').getContext('2d');
+  const T = { A: [0, 3.6], B: [3.6, 9.4], C: [9.4, 13.4], D: [13.4, 17.6], Z: [17.6, 24.8], F: [24.8, 30] };
+  const quadro = (ctx, lista, i, w, h) => { i = Math.max(0, Math.min(lista.length - 1, i)); const im = lista[i]; if (im && im.naturalWidth) ctx.drawImage(im, 0, 0, w, h); };
+  (function loop() {
+    if (t0 !== null) {
+      const t = agora();
+      if (t < T.A[1]) quadro(g1, IMG.c1, Math.floor(t * FPS), 1080, 1920);
+      else if (t >= T.D[0] && t < T.D[1]) quadro(g2, IMG.c2, Math.floor((t - T.D[0]) * FPS), 1080, 1920);
+      else if (t >= T.Z[0] && t < T.Z[1]) { const r = t - T.Z[0]; const i = r < 5 ? Math.floor(r * 24) : ZA[1] + Math.floor((r - 5) * 24); quadro(gz, IMG.z, i, 576, 1280); }
+      else if (t >= T.F[0]) quadro(g3, IMG.c3, Math.floor((t - T.F[0]) * FPS), 1080, 1920);
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  const flash = () => { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  const cena = id => { for (const c of document.querySelectorAll('.cena')) c.classList.toggle('on', c.id === id); };
+  const em = (t, fn) => setTimeout(fn, t * 1000);
+  const badge = (id, ate) => { const b = $(id); b.classList.remove('off', 'on'); void b.offsetWidth; b.classList.add('on'); };
+  const tira = id => { const b = $(id); b.classList.remove('on'); b.classList.add('off'); };
+
+  window.comecar = () => {
+    t0 = performance.now();
+    (function barra() { const k = Math.min(1, agora() / DUR); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
+    cena('a');
+    LEG.forEach(([a, b, h]) => { em(a, () => { $('leg').innerHTML = `<span>${h}</span>`; }); em(b - .03, () => { $('leg').innerHTML = ''; }); });
+    em(T.B[0] - .05, () => { cena('b'); flash(); });
+    // B: dedo vai até o botão do WhatsApp da primeira linha e clica
+    em(T.B[0] + 1.6, () => { const d = $('dedob'); d.style.transition = 'none'; d.style.left = '300px'; d.style.top = '560px'; d.style.opacity = 1; void d.offsetWidth; d.style.transition = 'left 1.2s ease-in-out, top 1.2s ease-in-out'; d.style.left = '722px'; d.style.top = '413px'; });
+    em(6.3, () => { $('ondab').classList.add('go'); });
+    em(6.5, () => badge('bb'));
+    em(T.C[0] - .05, () => { cena('c'); flash(); $('dedob').style.opacity = 0; });
+    em(T.D[0] - .05, () => { cena('d'); flash(); });
+    em(T.Z[0] - .05, () => { cena('zap'); flash(); });
+    em(18.4, () => badge('z1')); em(19.6, () => { tira('z1'); badge('z2'); });
+    em(22.5, () => { tira('z2'); badge('z3'); });
+    em(T.F[0] - .05, () => { cena('fim'); flash(); tira('z3'); });
+    em(25.6, () => $('aviso').classList.add('on'));
+  };
+</script>
+</body>
+</html>

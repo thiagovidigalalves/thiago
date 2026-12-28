@@ -256,3 +256,8 @@ Checklist (os 3 primeiros do lote de 23/12: `guardiao-do-caixa`, `trazer-cliente
   camiseta gola polo VERMELHA, manga curta, com detalhes AZUIS na gola e nas barras das mangas, e a LOGO da Thiago Informática no bolso do lado ESQUERDO do peito (ovalada azul e vermelha, "THIAGO INFORMÁTICA SISTEMAS").
 - A logo é `tutoriais/animacoes/logo.png` (transparente, 661x267; o dono confirmou ser a oficial). No OpenArt ela já foi enviada (upload `6dOr8jlDm2iGzxvJmgz3`); em imagem nova, enviar de novo com `openart_upload_sign` + PUT (curl) e passar em `visualReferences` com a imagem da pessoa, pedindo a logo "reproduzida exatamente, pequena, nítida, escrita certa".
 - Cliente (quem compra) NÃO usa uniforme. Conferir a logo e a grafia na imagem gerada antes de animar; se sair torta, regerar a imagem (barato) em vez de animar.
+
+- ANÚNCIO COBRANÇA + TRAZER DE VOLTA + TH ATENDIMENTO (28/12/2026, teste OpenArt, 30 s): `promo-cobranca-status` (animação `tutoriais/animacoes/promo-cobranca-status.html`, quadros em `animacoes/cobranca/q/c1..c3`
+  a partir dos clipes Kling 3 Omni; prints limpos por `TUTORIAL_ROTEIROS=tutoriais/promo-roteiros TUTORIAL_SAIDA=tutoriais/.limpo node tutoriais/capturar.js promo-cobranca`; zap de `atende2/q/zap`).
+  Imagens-base: Nano Banana Pro image2image com o quadro do vídeo do dono (boné verde-oliva + polo + logo) e a logo como 2ª referência; clipes `kling-3-omni` image2video, 5 s, `pro`, sem som (175 créditos cada). Gerar: `ANIMAR_HQ=1 node tutoriais/animar.js promo-cobranca-status`
+  e reencode `-b:v 9M -minrate 9M -maxrate 9M -bufsize 18M -x264-params nal-hrd=cbr`. mp4 em `ajuda/cobranca-promo/` (fora do git). Gasto ~1.000 créditos OpenArt. Sem telefone no CTA (dono confirma o número antes).
