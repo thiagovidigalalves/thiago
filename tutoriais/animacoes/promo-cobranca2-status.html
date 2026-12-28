@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TH Gestor — anúncio cinematográfico v2 (cenas de IA em sequência + telas reais em 3D), 30 s</title>
+<meta name="tamanho" content="1080x1920">
+<!-- 28/12/2026. História: funcionária vê quem deve e cobra → cliente recebe e paga → cliente sumido → cliente chama no WhatsApp → IA responde enquanto o funcionário atende → loja cheia → marca.
+     Quadros: cobranca/q/a1..a5 (30 fps). As telas reais flutuam em 3D sobre o último quadro da cena anterior (desfocado). Grão de filme, vinheta, clarão de luz nos cortes.
+     Voz = clone do dono (window.SONS fala), música com duck. Área segura: texto entre y=220 e y=1680. -->
+<style>
+  :root{--bg:#04122b;--az:#2b7bff;--vm:#ff3b3b;--ouro:#ffd36a;--zap:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Inter",system-ui,sans-serif;color:#fff}
+  .cena{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .cena.on{opacity:1}
+  canvas.full{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:contrast(1.07) saturate(1.1)}
+  .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,22,.5) 0,transparent 20%,transparent 60%,rgba(2,8,22,.78) 100%)}
+  #vig{position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+  #grao{position:fixed;left:0;top:0;width:1080px;height:1920px;z-index:41;pointer-events:none;opacity:.11;mix-blend-mode:overlay}
+  #leak{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;background:radial-gradient(700px 900px at 80% 20%,rgba(255,160,60,.75),rgba(255,70,40,.25) 50%,transparent 70%)}
+  #leak.on{animation:leak .5s ease-out}
+  @keyframes leak{0%{opacity:.85}100%{opacity:0}}
+  @keyframes sobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.7)}70%{transform:scale(1.05)}100%{opacity:1;transform:none}}
+  @keyframes brilha{0%{left:-40%}100%{left:140%}}
+  #progresso{position:fixed;left:0;bottom:0;height:7px;width:0;background:linear-gradient(90deg,var(--az),var(--vm));z-index:70}
+  #leg{position:fixed;left:50px;right:50px;top:1500px;height:160px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:50;font:900 60px/1.12 "Inter";text-shadow:0 5px 26px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+  #leg span{animation:pop .3s forwards} #leg b{color:var(--ouro)}
+  .lgp{position:absolute;left:50px;top:90px;width:230px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.85));z-index:30}
+  .rot{position:absolute;left:0;right:0;top:250px;text-align:center;z-index:30;opacity:0}
+  .rot span{display:inline-block;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);border-radius:50px;font:800 44px "Inter";padding:14px 38px;letter-spacing:.02em}
+  .cena.on .rot{animation:sobe .6s .15s forwards}
+  /* inserts em 3D */
+  .ins .bg{position:absolute;inset:-80px;filter:blur(30px) brightness(.45) saturate(1.25)}
+  .ins .bg canvas{width:1240px;height:2080px}
+  .ins .vidro{position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 45%,rgba(43,123,255,.22),transparent 70%)}
+  .palco{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1900px}
+  .painel{position:absolute;left:70px;width:940px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 70px 120px rgba(0,0,0,.8),0 0 0 3px rgba(255,255,255,.22),0 0 90px rgba(43,123,255,.35);transform-origin:50% 50%;opacity:0}
+  .painel img{position:absolute;left:-145px;top:0;width:1085px;max-width:none}
+  .painel:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 35%,transparent 70%,rgba(255,255,255,.1))}
+  .cena.on .painel{animation:entra .9s .05s forwards}
+  @keyframes entra{from{opacity:0;transform:rotateY(-32deg) rotateX(14deg) translateY(120px) scale(.86)}to{opacity:1;transform:rotateY(-12deg) rotateX(5deg) scale(1)}}
+  .deriva{animation:deriva 3.2s ease-in-out forwards}
+  @keyframes deriva{from{transform:rotateY(-12deg) rotateX(5deg)}to{transform:rotateY(-4deg) rotateX(2deg) translateY(-10px)}}
+  .dedo{position:absolute;width:70px;height:70px;left:0;top:0;opacity:0;z-index:5;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+  .onda{position:absolute;width:90px;height:90px;border-radius:50%;border:5px solid #25d366;opacity:0;z-index:4;margin:-45px 0 0 -45px}
+  .onda.go{animation:onda .8s forwards}
+  @keyframes onda{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(2.4)}}
+  .badge{position:absolute;background:linear-gradient(135deg,#16a34a,#25d366);color:#04281c;border-radius:28px;padding:14px 26px;font:900 44px/1.1 "Inter";box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 60px rgba(37,211,102,.4);opacity:0;z-index:8;white-space:nowrap}
+  .badge small{display:block;font:700 24px "Inter";margin-bottom:2px;letter-spacing:.03em}
+  .badge.br{background:#fff;color:#0b2b4d}.badge.br small{color:#4d6a8a}
+  .badge.on{animation:pop .55s forwards}.badge.off{opacity:0;transition:opacity .2s}
+  .chips{position:absolute;left:40px;right:40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;z-index:9}
+  .chip{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);border-radius:44px;font:800 40px "Inter";padding:12px 28px;opacity:0;backdrop-filter:blur(6px)}
+  .chip.a{background:rgba(43,123,255,.3);border-color:#6fa8ff}.chip.g{background:rgba(37,211,102,.28);border-color:#25d366}
+  .cena.on .chip{animation:pop .5s var(--d) forwards}
+  .cel{position:absolute;left:290px;top:300px;width:500px;height:1080px;padding:12px;border-radius:56px;background:linear-gradient(145deg,#2a3a47,#0d141a);box-shadow:0 70px 120px rgba(0,0,0,.85),0 0 0 3px #43586a inset,0 0 90px rgba(37,211,102,.35);opacity:0}
+  .cel canvas{width:476px;height:1056px;display:block;border-radius:44px}
+  .cena.on .cel{animation:entra2 .9s .05s forwards}
+  @keyframes entra2{from{opacity:0;transform:rotateY(34deg) rotateX(10deg) translateY(120px) scale(.86)}to{opacity:1;transform:rotateY(12deg) rotateX(4deg) scale(1)}}
+  .cel.deriva{animation:deriva2 4.4s ease-in-out forwards}
+  @keyframes deriva2{from{transform:rotateY(12deg) rotateX(4deg)}to{transform:rotateY(3deg) rotateX(1deg) translateY(-10px)}}
+  /* fim */
+  #fim{background:radial-gradient(900px 900px at 50% 30%,rgba(43,123,255,.45),transparent 65%),radial-gradient(900px 900px at 80% 90%,rgba(255,59,59,.3),transparent 60%),#04122b}
+  #fim .raios{position:absolute;inset:-200px;background:conic-gradient(from 0deg at 50% 30%,transparent 0 20deg,rgba(255,255,255,.07) 30deg,transparent 40deg 80deg,rgba(255,255,255,.06) 95deg,transparent 110deg 200deg,rgba(255,255,255,.07) 215deg,transparent 230deg);animation:gira 14s linear infinite}
+  @keyframes gira{to{transform:rotate(40deg)}}
+  #fim .lg{position:absolute;left:0;right:0;top:330px;display:flex;justify-content:center;opacity:0}
+  #fim .lg img{width:760px;filter:drop-shadow(0 8px 40px rgba(0,0,0,.9))}
+  #fim.on .lg{animation:pop .8s .1s forwards}
+  #fim .big{position:absolute;left:50px;right:50px;top:780px;text-align:center;font:900 72px/1.1 "Inter";letter-spacing:-.02em;opacity:0;text-shadow:0 8px 34px rgba(0,0,0,.7)}
+  #fim .big em{font-style:normal;background:linear-gradient(90deg,#8dffb9,#25d366);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #fim.on .big{animation:sobe .7s .4s forwards}
+  #fim .cta{position:absolute;left:90px;right:90px;top:1130px;text-align:center;font:900 62px "Inter";white-space:nowrap;padding:26px;border-radius:999px;background:linear-gradient(90deg,#1e63e6,#ff3b3b);box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0;overflow:hidden}
+  #fim .cta:after{content:"";position:absolute;top:0;bottom:0;width:20%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:brilha 1.6s 1.4s infinite}
+  #fim.on .cta{animation:pop .7s 1s forwards}
+  #aviso{position:fixed;left:60px;right:60px;top:1690px;text-align:center;font:600 27px/1.25 "Inter";color:rgba(255,255,255,.78);opacity:0;z-index:55}
+  #aviso.on{animation:sobe .6s forwards}
+</style>
+</head>
+<body>
+<section class="cena" id="a1"><canvas class="full" id="cva1" width="1080" height="1920"></canvas><div class="veu"></div><img class="lgp" src="logo.png" alt=""></section>
+
+<section class="cena ins" id="i1"><div class="bg"><canvas id="bg1" width="620" height="1040"></canvas></div><div class="vidro"></div><img class="lgp" src="logo.png" alt="">
+  <div class="rot"><span>💬 Central de cobrança</span></div>
+  <div class="palco"><div class="painel" id="p1" style="top:560px;height:600px"><img src="cobranca/central.jpg" alt="">
+    <div class="onda" id="ondab" style="left:692px;top:396px"></div>
+    <svg class="dedo" id="dedob" viewBox="0 0 24 24"><path d="M5 2l14 9-6 1.5L16 20l-3 1-3-7.5L5 17z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div></div>
+  <div class="badge" id="bb" style="left:300px;top:1230px"><small>CLIENTE EM ATRASO</small>💬 Cobrar no WhatsApp</div></section>
+
+<section class="cena" id="a2"><canvas class="full" id="cva2" width="1080" height="1920"></canvas><div class="veu"></div><img class="lgp" src="logo.png" alt=""></section>
+
+<section class="cena ins" id="i2"><div class="bg"><canvas id="bg2" width="620" height="1040"></canvas></div><div class="vidro"></div><img class="lgp" src="logo.png" alt="">
+  <div class="rot"><span>👋 Trazer o cliente de volta</span></div>
+  <div class="palco"><div class="painel" id="p2" style="top:600px;height:300px"><img src="cobranca/trazer.jpg" alt="" style="top:-14px"></div></div>
+  <div class="chips" style="top:1000px"><div class="chip a" style="--d:.8s">Cliente sumido</div><div class="chip a" style="--d:1.05s">Comprar de novo</div><div class="chip a" style="--d:1.3s">Avisos do pedido</div></div>
+  <div class="chips" style="top:1170px"><div class="chip g" style="--d:1.6s">✋ Manual: você confere</div></div></section>
+
+<section class="cena" id="a3"><canvas class="full" id="cva3" width="1080" height="1920"></canvas><div class="veu"></div><img class="lgp" src="logo.png" alt=""></section>
+
+<section class="cena ins" id="i3"><div class="bg"><canvas id="bg3" width="620" height="1040"></canvas></div><div class="vidro"></div><img class="lgp" src="logo.png" alt="">
+  <div class="rot"><span>🤖 TH Atendimento</span></div>
+  <div class="palco"><div class="cel" id="cel3"><canvas id="cvz" width="576" height="1280"></canvas></div></div>
+  <div class="badge br" id="z1" style="right:40px;top:520px"><small>🤖 TH ATENDIMENTO</small>Respondeu na hora</div>
+  <div class="badge" id="z2" style="left:40px;top:1230px"><small>MOUSE LOGITECH M90</small>R$ 70,00 · 📦 13 em estoque</div></section>
+
+<section class="cena" id="a4"><canvas class="full" id="cva4" width="1080" height="1920"></canvas><div class="veu"></div><img class="lgp" src="logo.png" alt=""></section>
+
+<section class="cena ins" id="i4"><div class="bg"><canvas id="bg4" width="620" height="1040"></canvas></div><div class="vidro"></div><img class="lgp" src="logo.png" alt="">
+  <div class="rot"><span>💰 Pix na hora</span></div>
+  <div class="palco"><div class="cel" id="cel4"><canvas id="cvp" width="576" height="1280"></canvas></div></div>
+  <div class="badge" id="z3" style="right:40px;top:1230px"><small>💰 PIX</small>QR Code na hora</div></section>
+
+<section class="cena" id="a5"><canvas class="full" id="cva5" width="1080" height="1920"></canvas><div class="veu"></div><img class="lgp" src="logo.png" alt=""></section>
+
+<section class="cena" id="fim"><div class="raios"></div><div class="lg"><img src="logo.png" alt=""></div>
+  <div class="big">Cobrança, cliente de volta<br>e atendimento<br><em>no WhatsApp</em></div><div class="cta">Peça sua demonstração</div></section>
+
+<div id="leg"></div><div id="aviso">Cenas ilustrativas criadas com IA. Telas reais do sistema, com dados fictícios.</div>
+<div id="vig"></div><canvas id="grao" width="270" height="480"></canvas><div id="leak"></div><div id="progresso"></div>
+<script>
+  const DUR = 30, FPS = 30;
+  window.DURACAO = DUR; window.CAPA = 3; window.MUSICA = 'musica-empolgante'; window.VOL_MUSICA = 0.5; window.DUCK = true;
+  const FALA = [[0.25, 'Fim de mês. Quem está devendo?'], [3.5, 'No TH Gestor você vê quem deve, e cobra no WhatsApp.'], [6.3, 'O cliente recebe, e paga na hora, com Pix.'], [9.3, 'E vai atrás de quem sumiu.'],
+    [11.8, 'Quando o cliente chama no WhatsApp,'], [14.9, 'o TH Atendimento responde sozinho, com foto, preço e estoque.'], [19.2, 'Enquanto você atende no balcão.'], [22.3, 'E até o Pix.'], [24.6, 'Mais tempo pra vender.'], [27.45, 'TH Gestor. Peça sua demonstração.']];
+  window.SONS = [...FALA.map(([t, fala]) => ({ t, fala })),
+    { t: 3.25, som: 'toque', vol: .7 }, { t: 5.95, som: 'toque', vol: .7 }, { t: 9.15, som: 'toque', vol: .7 }, { t: 11.55, som: 'toque', vol: .7 }, { t: 14.75, som: 'toque', vol: .7 }, { t: 18.95, som: 'toque', vol: .7 }, { t: 22.15, som: 'toque', vol: .7 }, { t: 24.15, som: 'toque', vol: .7 }, { t: 27.15, som: 'impacto', vol: .6 },
+    { t: 4.9, som: 'clique', vol: .9 }, { t: 5.1, som: 'pop', vol: .6 }, { t: 7.4, som: 'zap', vol: .6 }, { t: 15.8, som: 'pop', vol: .5 }, { t: 17.2, som: 'pop', vol: .5 }, { t: 22.7, som: 'moeda', vol: .6 }, { t: 23.2, som: 'fx-ding', vol: .6 }, { t: 28.2, som: 'sino', vol: .7 }];
+  const LEG = [[0.25, 3.2, 'Fim de mês.<br><b>Quem está devendo?</b>'], [3.5, 6.0, 'Veja <b>quem deve</b><br>e cobre no WhatsApp'], [6.3, 9.0, 'O cliente recebe<br>e <b>paga na hora</b>'], [9.3, 11.5, 'E vai atrás de<br><b>quem sumiu</b>'],
+    [11.8, 14.6, 'Cliente <b>chama no WhatsApp…</b>'], [14.9, 19.0, 'a <b>IA responde sozinha:</b><br>foto, preço e estoque'], [19.2, 22.0, 'Você <b>atende no balcão</b>'], [22.3, 24.1, 'E até o <b>Pix</b>'], [24.6, 27.0, 'Mais tempo<br><b>pra vender</b>']];
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(4, '0');
+  const N = { a1: 100, a2: 100, a3: 100, a4: 100, a5: 92 };
+  const IMG = { a1: [], a2: [], a3: [], a4: [], a5: [], z: [] };
+  const ZA = [300, 126], ZB = [810, 54];
+  const load = (lista, src, i) => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = src; lista[i] = im; });
+  const jobs = [];
+  for (const k of Object.keys(N)) for (let i = 0; i < N[k]; i++) jobs.push(load(IMG[k], `cobranca/q/${k}/${pad(i + 1)}.jpg`, i));
+  for (let i = 0; i < ZA[1]; i++) jobs.push(load(IMG.z, `atende2/q/zap/${pad(ZA[0] + i)}.jpg`, i));
+  for (let i = 0; i < ZB[1]; i++) jobs.push(load(IMG.z, `atende2/q/zap/${pad(ZB[0] + i)}.jpg`, ZA[1] + i));
+  jobs.push(new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = 'logo.png'; }));
+  window.PRONTO = Promise.all(jobs);
+  let t0 = null; const agora = () => (performance.now() - t0) / 1000;
+  const C = {}; for (const k of ['a1', 'a2', 'a3', 'a4', 'a5']) C[k] = $('cva' + k.slice(1)).getContext('2d');
+  const gz = $('cvz').getContext('2d'), gp = $('cvp').getContext('2d'), gr = $('grao').getContext('2d');
+  const BG = { i1: ['a1', 'bg1'], i2: ['a2', 'bg2'], i3: ['a3', 'bg3'], i4: ['a4', 'bg4'] };
+  // linha do tempo: [início, fim]
+  const T = { a1: [0, 3.3], i1: [3.3, 6.0], a2: [6.0, 9.2], i2: [9.2, 11.6], a3: [11.6, 14.8], i3: [14.8, 19.0], a4: [19.0, 22.2], i4: [22.2, 24.2], a5: [24.2, 27.2], fim: [27.2, 30] };
+  const q = (ctx, lista, i, w, h) => { i = Math.max(0, Math.min(lista.length - 1, i)); const im = lista[i]; if (im && im.naturalWidth) ctx.drawImage(im, 0, 0, w, h); };
+  const pintados = {};
+  (function loop() {
+    if (t0 !== null) {
+      const t = agora();
+      for (const k of ['a1', 'a2', 'a3', 'a4', 'a5']) if (t >= T[k][0] && t < T[k][1]) q(C[k], IMG[k], Math.floor((t - T[k][0]) * FPS), 1080, 1920);
+      for (const [ins, [clip, bg]] of Object.entries(BG)) if (t >= T[ins][0] && !pintados[ins]) { const cx = $(bg).getContext('2d'); const im = IMG[clip][N[clip] - 1]; if (im && im.naturalWidth) { cx.drawImage(im, 0, 0, 620, 1040); pintados[ins] = 1; } }
+      if (t >= T.i3[0] && t < T.i3[1]) { const r = t - T.i3[0]; q(gz, IMG.z, r < 5 ? Math.floor(r * 24) : ZA[1] + Math.floor((r - 5) * 24), 576, 1280); }
+      if (t >= T.i4[0] && t < T.i4[1]) q(gp, IMG.z, ZA[1] + Math.floor((t - T.i4[0]) * 24), 576, 1280);
+      // grão de filme
+      const id = gr.createImageData(270, 480), d = id.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } gr.putImageData(id, 0, 0);
+    }
+    requestAnimationFrame(loop);
+  })();
+  const leak = () => { const f = $('leak'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  const cena = id => { for (const c of document.querySelectorAll('.cena')) c.classList.toggle('on', c.id === id); };
+  const em = (t, fn) => setTimeout(fn, t * 1000);
+  const badge = id => { const b = $(id); b.classList.remove('off', 'on'); void b.offsetWidth; b.classList.add('on'); };
+  const tira = id => { const b = $(id); b.classList.remove('on'); b.classList.add('off'); };
+  window.comecar = () => {
+    t0 = performance.now();
+    (function barra() { const k = Math.min(1, agora() / DUR); $('progresso').style.width = (k * 100) + '%'; if (k < 1) requestAnimationFrame(barra); })();
+    cena('a1');
+    for (const k of Object.keys(T)) if (k !== 'a1') em(T[k][0] - .03, () => { cena(k); leak(); });
+    LEG.forEach(([a, b, h]) => { em(a, () => { $('leg').innerHTML = `<span>${h}</span>`; }); em(b - .03, () => { $('leg').innerHTML = ''; }); });
+    // i1: dedo clica no botão do WhatsApp da primeira linha
+    em(3.4, () => $('p1').classList.add('deriva'));
+    em(T.i1[0] + .9, () => { const d = $('dedob'); d.style.transition = 'none'; d.style.left = '280px'; d.style.top = '520px'; d.style.opacity = 1; void d.offsetWidth; d.style.transition = 'left 1.1s ease-in-out, top 1.1s ease-in-out'; d.style.left = '698px'; d.style.top = '402px'; });
+    em(4.9, () => $('ondab').classList.add('go')); em(5.05, () => badge('bb'));
+    em(9.3, () => $('p2').classList.add('deriva'));
+    em(T.i3[0] + .1, () => $('cel3').classList.add('deriva')); em(15.6, () => badge('z1')); em(16.9, () => { tira('z1'); badge('z2'); });
+    em(T.i4[0] + .1, () => $('cel4').classList.add('deriva')); em(22.9, () => badge('z3'));
+    em(T.fim[0] + .1, () => $('aviso').classList.add('on'));
+  };
+</script>
+</body>
+</html>
