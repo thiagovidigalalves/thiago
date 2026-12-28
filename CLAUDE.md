@@ -250,3 +250,9 @@ Checklist (os 3 primeiros do lote de 23/12: `guardiao-do-caixa`, `trazer-cliente
   Não afirmar nada que não seja verdade no sistema (anúncio patrocinado é revisado); dados fictícios e aviso de conteúdo simulado onde houver cena de IA.
 - ECONOMIA DE CRÉDITO: gerar no OpenArt SÓ as cenas curtas (5 a 8 s) que precisam de IA, testar roteiro/enquadramento com modelo barato (imagem ou Vivix W1) antes de gastar no modelo premium, nunca refazer cena sem necessidade, e JUNTAR tudo aqui no robô (tela real do sistema, voz dele do ElevenLabs, música, efeitos, cortes). Estimar com `openart_model_cost` antes; perguntar onde salvar antes da 1ª geração do chat.
 - Voz sempre a dele (ElevenLabs, clone profissional). Imagens: OpenArt (os créditos do ElevenLabs ficam para a voz).
+
+## REGRA PERMANENTE: UNIFORME DA THIAGO INFORMÁTICA / TH GESTOR NAS CENAS DE IA (pedido do dono, 28/12/2026)
+- Toda cena de IA da Thiago Informática / TH Gestor (propaganda, anúncio, qualquer vídeo ou imagem) em que apareça um FUNCIONÁRIO ou o dono/atendente da loja usa este uniforme:
+  camiseta gola polo VERMELHA, manga curta, com detalhes AZUIS na gola e nas barras das mangas, e a LOGO da Thiago Informática no bolso do lado ESQUERDO do peito (ovalada azul e vermelha, "THIAGO INFORMÁTICA SISTEMAS").
+- A logo é `tutoriais/animacoes/logo.png` (transparente, 661x267; o dono confirmou ser a oficial). No OpenArt ela já foi enviada (upload `6dOr8jlDm2iGzxvJmgz3`); em imagem nova, enviar de novo com `openart_upload_sign` + PUT (curl) e passar em `visualReferences` com a imagem da pessoa, pedindo a logo "reproduzida exatamente, pequena, nítida, escrita certa".
+- Cliente (quem compra) NÃO usa uniforme. Conferir a logo e a grafia na imagem gerada antes de animar; se sair torta, regerar a imagem (barato) em vez de animar.
