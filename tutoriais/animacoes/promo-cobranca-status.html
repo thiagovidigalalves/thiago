@@ -17,7 +17,7 @@
   .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,10,28,.62) 0,transparent 24%,transparent 58%,rgba(2,10,28,.82) 100%)}
   #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
   #flash.on{animation:fl .3s ease-out}
-  @keyframes fl{0%{opacity:.5}100%{opacity:0}}
+  @keyframes fl{0%{opacity:.22}100%{opacity:0}}
   @keyframes sobe{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
   @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
   @keyframes brilha{0%{left:-40%}100%{left:140%}}
@@ -53,12 +53,19 @@
   .badge.v{background:linear-gradient(135deg,#16a34a,#25d366);color:#04281c}.badge.v small{color:#04281c}
   .badge.on{animation:pop .55s forwards}.badge.off{opacity:0;transition:opacity .2s}
   /* fecho */
-  #fim .lg{position:absolute;left:0;right:0;top:110px;display:flex;justify-content:center;opacity:0}
-  #fim .lg img{width:520px;filter:drop-shadow(0 8px 40px rgba(0,0,0,.9))}
-  #fim.on .lg{animation:pop .8s 1.4s forwards}
-  #fim .cta{position:absolute;left:90px;right:90px;top:1300px;text-align:center;font:900 62px "Inter";white-space:nowrap;padding:26px;border-radius:999px;background:linear-gradient(90deg,#1e63e6,#ff3b3b);color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0;overflow:hidden}
+  #fim{background:radial-gradient(900px 900px at 50% 30%,rgba(43,123,255,.45),transparent 65%),radial-gradient(900px 900px at 80% 90%,rgba(255,59,59,.3),transparent 60%),#04122b}
+  #fim .raios{position:absolute;inset:-200px;background:conic-gradient(from 0deg at 50% 30%,transparent 0 20deg,rgba(255,255,255,.07) 30deg,transparent 40deg 80deg,rgba(255,255,255,.06) 95deg,transparent 110deg 200deg,rgba(255,255,255,.07) 215deg,transparent 230deg);animation:gira 14s linear infinite}
+  @keyframes gira{to{transform:rotate(40deg)}}
+  #fim .big{position:absolute;left:50px;right:50px;top:760px;text-align:center;font:900 74px/1.1 "Inter";letter-spacing:-.02em;opacity:0;text-shadow:0 8px 34px rgba(0,0,0,.7)}
+  #fim .big em{font-style:normal;background:linear-gradient(90deg,#8dffb9,#25d366);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #fim.on .big{animation:sobe .8s .6s forwards}
+  #fim .fchips{position:absolute;left:40px;right:40px;top:1030px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  #fim .lg{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;opacity:0}
+  #fim .lg img{width:760px;filter:drop-shadow(0 8px 40px rgba(0,0,0,.9))}
+  #fim.on .lg{animation:pop .8s .2s forwards}
+  #fim .cta{position:absolute;left:90px;right:90px;top:1330px;text-align:center;font:900 62px "Inter";white-space:nowrap;padding:26px;border-radius:999px;background:linear-gradient(90deg,#1e63e6,#ff3b3b);color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0;overflow:hidden}
   #fim .cta:after{content:"";position:absolute;top:0;bottom:0;width:20%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:brilha 2s 3s infinite}
-  #fim.on .cta{animation:pop .8s 2.9s forwards}
+  #fim.on .cta{animation:pop .8s 2.4s forwards}
   #aviso{position:fixed;left:60px;right:60px;top:1690px;text-align:center;font:600 28px/1.25 "Inter";color:rgba(255,255,255,.75);opacity:0;z-index:55}
   #aviso.on{animation:sobe .6s forwards}
 </style>
@@ -90,8 +97,11 @@
   <div class="badge v" id="z2" style="left:30px;top:1150px"><small>MOUSE LOGITECH M90</small>R$ 70,00 · 📦 13 em estoque</div>
   <div class="badge v" id="z3" style="right:30px;top:900px"><small>💰 PIX</small>QR Code na hora</div></section>
 
-<section class="cena" id="fim"><canvas class="full" id="cv3" width="1080" height="1920"></canvas><div class="veu"></div>
-  <div class="lg"><img src="logo.png" alt=""></div><div class="cta">Peça sua demonstração</div></section>
+<section class="cena" id="fim"><div class="raios"></div>
+  <div class="lg"><img src="logo.png" alt=""></div>
+  <div class="big">Cobrança, cliente de volta<br>e atendimento<br><em>no WhatsApp</em></div>
+  <div class="fchips"><div class="chip v" style="--d:1.2s">💬 Cobra no WhatsApp</div><div class="chip a" style="--d:1.5s">🔁 Traz o cliente de volta</div><div class="chip g" style="--d:1.8s">🤖 Responde na hora</div></div>
+  <div class="cta">Peça sua demonstração</div></section>
 
 <div id="leg"></div><div id="aviso">Cenas ilustrativas criadas com IA. Telas reais do sistema, com dados fictícios.</div>
 <div id="flash"></div><div id="progresso"></div>
@@ -105,7 +115,7 @@
     { t: 3.55, som: 'toque', vol: .7 }, { t: 9.35, som: 'toque', vol: .7 }, { t: 13.35, som: 'toque', vol: .7 }, { t: 17.55, som: 'toque', vol: .7 }, { t: 24.75, som: 'toque', vol: .8 },
     { t: 6.3, som: 'clique', vol: .9 }, { t: 6.6, som: 'pop', vol: .6 }, { t: 18.6, som: 'pop', vol: .5 }, { t: 19.9, som: 'pop', vol: .5 }, { t: 22.8, som: 'moeda', vol: .6 }, { t: 23.4, som: 'fx-ding', vol: .6 }, { t: 27.8, som: 'sino', vol: .7 }];
   const LEG = [[0.3, 3.4, 'Fim de mês, e <b>cadê quem te deve?</b>'], [3.9, 6.4, 'Mostra quem está <b>devendo</b>'], [6.4, 9.3, 'e <b>cobra no WhatsApp,</b><br>vários de uma vez'], [9.6, 11.8, 'E vai atrás do <b>cliente que sumiu</b>'],
-    [13.6, 15.7, 'Quando ele <b>chama no WhatsApp…</b>'], [17.8, 20.6, 'a <b>IA responde na hora,</b>'], [20.6, 22.6, 'com <b>foto, preço e estoque</b>'], [22.9, 24.3, 'E até o <b>Pix</b>'], [25.3, 28.4, 'TH Gestor.<br><b>Peça sua demonstração</b>']];
+    [13.6, 15.7, 'Quando ele <b>chama no WhatsApp…</b>'], [17.8, 20.6, 'a <b>IA responde na hora,</b>'], [20.6, 22.6, 'com <b>foto, preço e estoque</b>'], [22.9, 24.3, 'E até o <b>Pix</b>']];
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(4, '0');
   const IMG = { c1: [], c2: [], c3: [], z: [] };
@@ -113,14 +123,14 @@
   const ZA = [300, 120], ZB = [810, 54]; // [primeiro quadro, quantidade] do celular (24 fps)
   const load = (lista, src, i) => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = src; lista[i] = im; });
   const jobs = [];
-  for (const k of ['c1', 'c2', 'c3']) for (let i = 0; i < NF[k]; i++) jobs.push(load(IMG[k], `cobranca/q/${k}/${pad(i + 1)}.jpg`, i));
+  for (const k of ['c1', 'c2']) for (let i = 0; i < NF[k]; i++) jobs.push(load(IMG[k], `cobranca/q/${k}/${pad(i + 1)}.jpg`, i));
   for (let i = 0; i < ZA[1]; i++) jobs.push(load(IMG.z, `atende2/q/zap/${pad(ZA[0] + i)}.jpg`, i));
   for (let i = 0; i < ZB[1]; i++) jobs.push(load(IMG.z, `atende2/q/zap/${pad(ZB[0] + i)}.jpg`, ZA[1] + i));
   jobs.push(new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = 'logo.png'; }));
   window.PRONTO = Promise.all(jobs);
 
   let t0 = null; const agora = () => (performance.now() - t0) / 1000;
-  const g1 = $('cv1').getContext('2d'), g2 = $('cv2').getContext('2d'), g3 = $('cv3').getContext('2d'), gz = $('cvz').getContext('2d');
+  const g1 = $('cv1').getContext('2d'), g2 = $('cv2').getContext('2d'), gz = $('cvz').getContext('2d');
   const T = { A: [0, 3.6], B: [3.6, 9.4], C: [9.4, 13.4], D: [13.4, 17.6], Z: [17.6, 24.8], F: [24.8, 30] };
   const quadro = (ctx, lista, i, w, h) => { i = Math.max(0, Math.min(lista.length - 1, i)); const im = lista[i]; if (im && im.naturalWidth) ctx.drawImage(im, 0, 0, w, h); };
   (function loop() {
@@ -129,7 +139,7 @@
       if (t < T.A[1]) quadro(g1, IMG.c1, Math.floor(t * FPS), 1080, 1920);
       else if (t >= T.D[0] && t < T.D[1]) quadro(g2, IMG.c2, Math.floor((t - T.D[0]) * FPS), 1080, 1920);
       else if (t >= T.Z[0] && t < T.Z[1]) { const r = t - T.Z[0]; const i = r < 5 ? Math.floor(r * 24) : ZA[1] + Math.floor((r - 5) * 24); quadro(gz, IMG.z, i, 576, 1280); }
-      else if (t >= T.F[0]) quadro(g3, IMG.c3, Math.floor((t - T.F[0]) * FPS), 1080, 1920);
+      
     }
     requestAnimationFrame(loop);
   })();
